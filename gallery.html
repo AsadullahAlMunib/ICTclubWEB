@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery · ICT Club</title>
+<meta name="description" content="ICT Club — Learn, build, and grow together.">
+<script src="assets/js/vendor/tailwind-browser.js"></script>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-role="guest" data-page="gallery.html" data-title="Gallery">
+<header class="pub-nav">
+  <div class="pub-wrap" style="display:flex;align-items:center;gap:14px;height:60px">
+    <a href="index.html" style="display:flex;align-items:center;gap:10px;color:var(--text)">
+      <span class="logo-mark">I</span><b style="font-size:16px">ICT Club</b></a>
+    <nav class="hidden md:flex" style="gap:4px;margin-left:18px" aria-label="Public">
+      <a class="btn btn-ghost btn-sm" href="about.html">About</a>
+      <a class="btn btn-ghost btn-sm" href="events.html">Events</a>
+      <a class="btn btn-ghost btn-sm" href="projects.html">Projects</a>
+      <a class="btn btn-ghost btn-sm" href="blog.html">Blog</a>
+      <a class="btn btn-ghost btn-sm" href="notices.html">Notices</a>
+      <a class="btn btn-ghost btn-sm" href="alumni.html">Alumni</a>
+    </nav>
+    <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+      <button class="icon-btn" onclick="toggleTheme()" aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+      <a class="btn" href="login.html">Log in</a>
+      <a class="btn btn-primary" href="join.html">Join us</a>
+    </div>
+  </div>
+</header>
+<main><section class="pub-wrap" style="padding-top:52px;padding-bottom:8px">
+          <span class="eyebrow rise">ICT Club</span>
+          <h1 class="rise rise-1" style="font-size:clamp(28px,4.4vw,42px);margin:10px 0 8px;letter-spacing:-.02em">Gallery</h1>
+          <p class="muted rise rise-2" style="font-size:16px;max-width:640px;margin:0">Moments from club life.</p>
+        </section>
+<section class="section pub-wrap"><div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"><figure class="card hover-lift" style="overflow:hidden;margin:0">
+      <div style="height:170px;background:var(--surface-2);display:flex;align-items:center;justify-content:center">
+        <i data-lucide="bot" style="width:44px;height:44px;color:var(--faint)"></i></div>
+      <figcaption class="card-pad" style="padding:14px 16px"><b>Robotics Workshop</b>
+        <div class="faint" style="font-size:12.5px">December 2025 · 24 photos</div></figcaption></figure><figure class="card hover-lift" style="overflow:hidden;margin:0">
+      <div style="height:170px;background:var(--surface-2);display:flex;align-items:center;justify-content:center">
+        <i data-lucide="trophy" style="width:44px;height:44px;color:var(--faint)"></i></div>
+      <figcaption class="card-pad" style="padding:14px 16px"><b>Programming Contest</b>
+        <div class="faint" style="font-size:12.5px">November 2025 · 31 photos</div></figcaption></figure><figure class="card hover-lift" style="overflow:hidden;margin:0">
+      <div style="height:170px;background:var(--surface-2);display:flex;align-items:center;justify-content:center">
+        <i data-lucide="presentation" style="width:44px;height:44px;color:var(--faint)"></i></div>
+      <figcaption class="card-pad" style="padding:14px 16px"><b>Project Showcase</b>
+        <div class="faint" style="font-size:12.5px">October 2025 · 42 photos</div></figcaption></figure><figure class="card hover-lift" style="overflow:hidden;margin:0">
+      <div style="height:170px;background:var(--surface-2);display:flex;align-items:center;justify-content:center">
+        <i data-lucide="brain-circuit" style="width:44px;height:44px;color:var(--faint)"></i></div>
+      <figcaption class="card-pad" style="padding:14px 16px"><b>AI Seminar</b>
+        <div class="faint" style="font-size:12.5px">September 2025 · 18 photos</div></figcaption></figure><figure class="card hover-lift" style="overflow:hidden;margin:0">
+      <div style="height:170px;background:var(--surface-2);display:flex;align-items:center;justify-content:center">
+        <i data-lucide="users" style="width:44px;height:44px;color:var(--faint)"></i></div>
+      <figcaption class="card-pad" style="padding:14px 16px"><b>Club Orientation</b>
+        <div class="faint" style="font-size:12.5px">August 2025 · 27 photos</div></figcaption></figure><figure class="card hover-lift" style="overflow:hidden;margin:0">
+      <div style="height:170px;background:var(--surface-2);display:flex;align-items:center;justify-content:center">
+        <i data-lucide="flask-conical" style="width:44px;height:44px;color:var(--faint)"></i></div>
+      <figcaption class="card-pad" style="padding:14px 16px"><b>Lab Sessions</b>
+        <div class="faint" style="font-size:12.5px">All year · 56 photos</div></figcaption></figure></div><p class="faint" style="margin-top:14px;font-size:12.5px">Demo albums — real photos will appear here.</p></section>
+</main>
+<footer class="pub">
+  <div class="pub-wrap" style="display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between">
+    <div><b style="color:var(--text)">ICT Club</b>
+      <div style="font-size:13px;margin-top:4px">Learn, build, and grow together · Demo preview</div></div>
+    <nav style="display:flex;gap:16px;flex-wrap:wrap" aria-label="Footer">
+      <a href="about.html">About</a><a href="committee.html">Committee</a>
+      <a href="events.html">Events</a><a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a><a href="faq.html">FAQ</a>
+      <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/js/vendor/alpine.min.js" defer></script>
+<script src="assets/js/vendor/lucide.min.js"></script>
+<script src="assets/js/demo-data.js"></script>
+<script src="assets/js/layout.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

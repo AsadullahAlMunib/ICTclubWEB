@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Profile · ICT Club</title>
+<meta name="description" content="ICT Club — Learn, build, and grow together.">
+<script src="../assets/js/vendor/tailwind-browser.js"></script>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body data-role="member" data-page="profile.html" data-title="My Profile" data-prefix="../">
+<div class="shell">
+  <div id="sidebar"></div>
+  <div class="main">
+    <div id="topbar"></div>
+    <main class="content">
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between">
+        <div><h1 class="page-title">My Profile</h1><p class="page-sub">Your account and privacy</p></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"></div>
+      </div>
+      
+<div class="card card-pad rise" style="margin-top:18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+  <span class="avatar" style="width:64px;height:64px;font-size:22px">TA</span>
+  <div><h3 style="font-size:18px">Tanvir Ahmed</h3>
+  <p class="sub">Member · ICT Club · Member since 2024</p>
+  <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
+    <span class="tag">Programming</span><span class="tag">Robotics</span><span class="tag">Web</span></div></div>
+  <span style="flex:1"></span>
+  <button class="btn" data-demo-action="Change photo"><i data-lucide="camera"></i>Change photo</button>
+</div>
+<form class="card card-pad rise rise-1" style="max-width:640px;margin-top:18px"
+      onsubmit="event.preventDefault();toast('Saved — demo only, nothing was sent')">
+      <label class="lbl" style="margin-top:14px">Full name</label><input class="input" type="text" value="Tanvir Ahmed"><label class="lbl" style="margin-top:14px">Email</label><input class="input" type="email" value="demo@ictclub.example"><label class="lbl" style="margin-top:14px">Phone</label><input class="input" type="tel" value="+880 1XXX-XXXXXX"><label class="lbl" style="margin-top:14px">Class / batch</label><input class="input" type="text" value="Class 10 · A"><label class="lbl" style="margin-top:14px">About</label><textarea class="input" rows="4">Student, tech enthusiast, and ICT Club member.</textarea>
+      <div style="display:flex;gap:8px;margin-top:20px;flex-wrap:wrap">
+        <button class="btn btn-primary" type="submit"><i data-lucide="check"></i>Save changes</button>
+        <button class="btn" type="reset">Reset</button>
+      </div><p class="faint" style="font-size:12.5px;margin-top:14px">Demo profile — changes are not saved yet.</p></form>
+<div class="card card-pad rise rise-1" style="max-width:640px;margin-top:18px"><h3>Privacy</h3><div class="row-item" x-data="{on:false}">
+          <div style="flex:1"><b>Show phone to members</b><div class="muted" style="font-size:12.5px">Other members can see your phone number</div></div>
+          <button type="button" class="btn btn-sm" :class="on ? 'btn-primary' : ''"
+                  @click="on=!on;toast(on?'Turned on — demo':'Turned off — demo')"
+                  x-text="on ? 'On' : 'Off'"></button></div><div class="row-item" x-data="{on:true}">
+          <div style="flex:1"><b>Show email to members</b><div class="muted" style="font-size:12.5px">Other members can see your email address</div></div>
+          <button type="button" class="btn btn-sm" :class="on ? 'btn-primary' : ''"
+                  @click="on=!on;toast(on?'Turned on — demo':'Turned off — demo')"
+                  x-text="on ? 'On' : 'Off'"></button></div><div class="row-item" x-data="{on:true}">
+          <div style="flex:1"><b>Email notifications</b><div class="muted" style="font-size:12.5px">Get club updates by email</div></div>
+          <button type="button" class="btn btn-sm" :class="on ? 'btn-primary' : ''"
+                  @click="on=!on;toast(on?'Turned on — demo':'Turned off — demo')"
+                  x-text="on ? 'On' : 'Off'"></button></div></div>
+    </main>
+  </div>
+</div>
+
+<script src="../assets/js/vendor/alpine.min.js" defer></script>
+<script src="../assets/js/vendor/lucide.min.js"></script>
+<script src="../assets/js/demo-data.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

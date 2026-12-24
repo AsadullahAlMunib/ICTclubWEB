@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Dashboard · ICT Club</title>
+<meta name="description" content="ICT Club — Learn, build, and grow together।">
+<script src="../assets/js/vendor/tailwind-browser.js"></script>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body data-role="member" data-page="index.html" data-title="My Dashboard" data-prefix="../">
+<div class="shell">
+  <div id="sidebar"></div>
+  <div class="main">
+    <div id="topbar"></div>
+    <main class="content">
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between">
+        <div><h1 class="page-title">My Dashboard</h1>
+        <p class="page-sub">Your club life at a glance</p></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-primary" href="events.html"><i data-lucide="calendar-days"></i>Browse events</a></div>
+      </div>
+      <div class="grid grid-cols-2 xl:grid-cols-4 gap-4" style="margin:20px 0"><div class="card card-pad metric rise ">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+        <div class="label">My attendance</div>
+        <span class="icon-tile tile-blue" style="width:36px;height:36px;border-radius:10px">
+          <i data-lucide="users" style="width:18px;height:18px"></i></span></div>
+      <div class="value num"><span data-count="92" data-suffix="%">0</span></div>
+      <div class="hint"><span class="delta up">▲ 4%</span> this semester</div></div><div class="card card-pad metric rise rise-1">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+        <div class="label">Registered events</div>
+        <span class="icon-tile tile-orange" style="width:36px;height:36px;border-radius:10px">
+          <i data-lucide="calendar-days" style="width:18px;height:18px"></i></span></div>
+      <div class="value num">3</div>
+      <div class="hint">next on 28 December</div></div><div class="card card-pad metric rise rise-2">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+        <div class="label">My badges</div>
+        <span class="icon-tile tile-green" style="width:36px;height:36px;border-radius:10px">
+          <i data-lucide="calendar-check" style="width:18px;height:18px"></i></span></div>
+      <div class="value num">7</div>
+      <div class="hint">3 more for Gold</div></div><div class="card card-pad metric rise rise-3">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+        <div class="label">Courses in progress</div>
+        <span class="icon-tile tile-amber" style="width:36px;height:36px;border-radius:10px">
+          <i data-lucide="inbox" style="width:18px;height:18px"></i></span></div>
+      <div class="value num">2</div>
+      <div class="hint">Python and Robotics</div></div></div><div class="grid lg:grid-cols-3 gap-4" style="margin-top:16px"><div class="lg:col-span-2">
+<div class="card rise rise-2" style="overflow:hidden">
+  <div class="card-pad" style="padding-bottom:6px"><h3>Upcoming events</h3>
+  <p class="sub">Registration and approval status</p></div>
+  <div class="table-wrap" style="border:0;border-radius:0">
+  <table class="tbl"><thead><tr><th>Event</th><th>Date</th><th>Venue</th><th>Seats</th><th>Status</th></tr></thead>
+  <tbody id="events-body"></tbody></table></div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+const badge = s => ({published:'badge-success',pending:'badge-warning',draft:'badge-neutral'}[s]||'badge-neutral');
+const label = s => ({published:'Published',pending:'Pending approvals',draft:'Draft'}[s]||s);
+document.getElementById('events-body').innerHTML = DEMO.events.map(e =>
+  `<tr><td><b>${e.title}</b> <span class="tag">${e.tag}</span></td><td>${e.date}</td>
+   <td>${e.venue}</td><td class="num">${e.seats}</td>
+   <td><span class="badge ${badge(e.status)}">${label(e.status)}</span></td></tr>`).join('');
+});
+</script></div><div>
+<div class="card card-pad rise rise-3">
+  <h3>Recent activity</h3><p class="sub">Latest updates from the club</p>
+  <div style="margin-top:8px" id="activity"></div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+document.getElementById('activity').innerHTML = DEMO.activity.map(a =>
+  `<div class="row-item"><span class="dot" style="background:${a.color}"></span>
+   <div><div>${a.text}</div><div class="faint" style="font-size:12px">${a.when}</div></div></div>`).join('');
+});
+</script></div></div>
+    </main>
+  </div>
+</div>
+
+<script src="../assets/js/vendor/alpine.min.js" defer></script>
+<script src="../assets/js/vendor/lucide.min.js"></script>
+<script src="../assets/js/demo-data.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

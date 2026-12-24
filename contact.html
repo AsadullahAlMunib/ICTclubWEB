@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · ICT Club</title>
+<meta name="description" content="ICT Club — Learn, build, and grow together.">
+<script src="assets/js/vendor/tailwind-browser.js"></script>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-role="guest" data-page="contact.html" data-title="Contact">
+<header class="pub-nav">
+  <div class="pub-wrap" style="display:flex;align-items:center;gap:14px;height:60px">
+    <a href="index.html" style="display:flex;align-items:center;gap:10px;color:var(--text)">
+      <span class="logo-mark">I</span><b style="font-size:16px">ICT Club</b></a>
+    <nav class="hidden md:flex" style="gap:4px;margin-left:18px" aria-label="Public">
+      <a class="btn btn-ghost btn-sm" href="about.html">About</a>
+      <a class="btn btn-ghost btn-sm" href="events.html">Events</a>
+      <a class="btn btn-ghost btn-sm" href="projects.html">Projects</a>
+      <a class="btn btn-ghost btn-sm" href="blog.html">Blog</a>
+      <a class="btn btn-ghost btn-sm" href="notices.html">Notices</a>
+      <a class="btn btn-ghost btn-sm" href="alumni.html">Alumni</a>
+    </nav>
+    <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+      <button class="icon-btn" onclick="toggleTheme()" aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+      <a class="btn" href="login.html">Log in</a>
+      <a class="btn btn-primary" href="join.html">Join us</a>
+    </div>
+  </div>
+</header>
+<main><section class="pub-wrap" style="padding-top:52px;padding-bottom:8px">
+          <span class="eyebrow rise">ICT Club</span>
+          <h1 class="rise rise-1" style="font-size:clamp(28px,4.4vw,42px);margin:10px 0 8px;letter-spacing:-.02em">Contact</h1>
+          <p class="muted rise rise-2" style="font-size:16px;max-width:640px;margin:0">Questions, ideas, or sponsorship — write to us.</p>
+        </section>
+<section class="section pub-wrap">
+<div class="grid lg:grid-cols-3 gap-4">
+  <div class="lg:col-span-2">
+    <form class="card card-pad" onsubmit="event.preventDefault();toast('Message sent — demo only')">
+      <h3>Send a message</h3><p class="sub">We usually reply within a day.</p>
+      <label class="lbl" style="margin-top:16px">Your name</label><input class="input" required>
+      <label class="lbl" style="margin-top:14px">Email</label><input class="input" type="email" required>
+      <label class="lbl" style="margin-top:14px">Subject</label>
+      <select class="input"><option>General question</option><option>Membership</option>
+      <option>Events</option><option>Sponsorship</option><option>Other</option></select>
+      <label class="lbl" style="margin-top:14px">Message</label>
+      <textarea class="input" rows="5" required></textarea>
+      <button class="btn btn-primary" type="submit" style="margin-top:18px">
+        <i data-lucide="send"></i>Send message</button>
+    </form>
+  </div>
+  <div class="card card-pad" style="align-self:start"><h3>Find us</h3>
+    <div class="row-item"><i data-lucide="map-pin" style="width:18px;height:18px;color:var(--muted)"></i>
+      <div>ICT Lab, Demo Institution</div></div>
+    <div class="row-item"><i data-lucide="mail" style="width:18px;height:18px;color:var(--muted)"></i>
+      <div>hello@ictclub.example</div></div>
+    <div class="row-item"><i data-lucide="clock" style="width:18px;height:18px;color:var(--muted)"></i>
+      <div>Sessions: Sat & Tue, 3–5 PM</div></div>
+  </div>
+</div></section>
+</main>
+<footer class="pub">
+  <div class="pub-wrap" style="display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between">
+    <div><b style="color:var(--text)">ICT Club</b>
+      <div style="font-size:13px;margin-top:4px">Learn, build, and grow together · Demo preview</div></div>
+    <nav style="display:flex;gap:16px;flex-wrap:wrap" aria-label="Footer">
+      <a href="about.html">About</a><a href="committee.html">Committee</a>
+      <a href="events.html">Events</a><a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a><a href="faq.html">FAQ</a>
+      <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/js/vendor/alpine.min.js" defer></script>
+<script src="assets/js/vendor/lucide.min.js"></script>
+<script src="assets/js/demo-data.js"></script>
+<script src="assets/js/layout.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

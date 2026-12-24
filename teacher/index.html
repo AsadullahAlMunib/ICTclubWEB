@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teacher Dashboard · ICT Club</title>
+<meta name="description" content="ICT Club — Learn, build, and grow together।">
+<script src="../assets/js/vendor/tailwind-browser.js"></script>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body data-role="teacher" data-page="index.html" data-title="Teacher Dashboard" data-prefix="../">
+<div class="shell">
+  <div id="sidebar"></div>
+  <div class="main">
+    <div id="topbar"></div>
+    <main class="content">
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between">
+        <div><h1 class="page-title">Teacher Dashboard</h1>
+        <p class="page-sub">Courses, exams and student progress</p></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-primary" href="courses.html"><i data-lucide="plus"></i>New course</a></div>
+      </div>
+      <div class="grid grid-cols-2 xl:grid-cols-4 gap-4" style="margin:20px 0"><div class="card card-pad metric rise ">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+        <div class="label">My courses</div>
+        <span class="icon-tile tile-blue" style="width:36px;height:36px;border-radius:10px">
+          <i data-lucide="users" style="width:18px;height:18px"></i></span></div>
+      <div class="value num">3</div>
+      <div class="hint">113 students in total</div></div><div class="card card-pad metric rise rise-1">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+        <div class="label">Submissions to grade</div>
+        <span class="icon-tile tile-orange" style="width:36px;height:36px;border-radius:10px">
+          <i data-lucide="calendar-days" style="width:18px;height:18px"></i></span></div>
+      <div class="value num">27</div>
+      <div class="hint">assignment submissions</div></div><div class="card card-pad metric rise rise-2">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+        <div class="label">Upcoming exams</div>
+        <span class="icon-tile tile-green" style="width:36px;height:36px;border-radius:10px">
+          <i data-lucide="calendar-check" style="width:18px;height:18px"></i></span></div>
+      <div class="value num">2</div>
+      <div class="hint">from 30 December</div></div><div class="card card-pad metric rise rise-3">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+        <div class="label">Mentored projects</div>
+        <span class="icon-tile tile-amber" style="width:36px;height:36px;border-radius:10px">
+          <i data-lucide="inbox" style="width:18px;height:18px"></i></span></div>
+      <div class="value num">4</div>
+      <div class="hint">2 close to demo</div></div></div><div class="grid lg:grid-cols-3 gap-4" style="margin-top:16px"><div class="lg:col-span-2">
+<div class="card card-pad rise rise-2"><h3>My courses</h3><p class="sub">Progress at a glance</p>
+<div id="courses" style="margin-top:10px"></div></div>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+document.getElementById('courses').innerHTML = DEMO.courses.map(c =>
+ `<div style="padding:10px 0;border-bottom:1px solid var(--border)">
+   <div style="display:flex;justify-content:space-between;gap:10px"><b>${c.title}</b>
+   <span class="muted num">${c.students} students</span></div>
+   <div class="progress" style="margin-top:8px"><i style="width:${c.progress}%"></i></div>
+   <div class="faint" style="font-size:12px;margin-top:4px">Syllabus ${c.progress}% complete</div></div>`).join('');
+});
+</script></div><div>
+<div class="card card-pad rise rise-3">
+  <h3>Recent activity</h3><p class="sub">Latest updates from the club</p>
+  <div style="margin-top:8px" id="activity"></div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+document.getElementById('activity').innerHTML = DEMO.activity.map(a =>
+  `<div class="row-item"><span class="dot" style="background:${a.color}"></span>
+   <div><div>${a.text}</div><div class="faint" style="font-size:12px">${a.when}</div></div></div>`).join('');
+});
+</script></div></div>
+    </main>
+  </div>
+</div>
+
+<script src="../assets/js/vendor/alpine.min.js" defer></script>
+<script src="../assets/js/vendor/lucide.min.js"></script>
+<script src="../assets/js/demo-data.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

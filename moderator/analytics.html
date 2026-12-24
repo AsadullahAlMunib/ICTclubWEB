@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytics · ICT Club</title>
+<meta name="description" content="ICT Club — Learn, build, and grow together.">
+<script src="../assets/js/vendor/tailwind-browser.js"></script>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body data-role="moderator" data-page="analytics.html" data-title="Analytics" data-prefix="../">
+<div class="shell">
+  <div id="sidebar"></div>
+  <div class="main">
+    <div id="topbar"></div>
+    <main class="content">
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between">
+        <div><h1 class="page-title">Analytics</h1><p class="page-sub">Club numbers at a glance · Demo data</p></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"></div>
+      </div>
+      
+<div class="grid grid-cols-2 xl:grid-cols-4 gap-4" style="margin:20px 0">
+  <div class="card card-pad metric"><div class="label">Total members</div><div class="value num">148</div><div class="hint"><span class="delta up">▲ 14</span> vs last month</div></div>
+  <div class="card card-pad metric"><div class="label">Attendance rate</div><div class="value num">86%</div><div class="hint"><span class="delta up">▲ 3%</span> weekly average</div></div>
+  <div class="card card-pad metric"><div class="label">Event registrations</div><div class="value num">231</div><div class="hint">this month</div></div>
+  <div class="card card-pad metric"><div class="label">Blog views</div><div class="value num">4,208</div><div class="hint"><span class="delta up">▲ 18%</span> vs last month</div></div>
+</div>
+<div class="grid lg:grid-cols-3 gap-4">
+  <div class="card card-pad lg:col-span-2"><h3>Member growth</h3><p class="sub">Last 6 months · Demo data</p>
+    <svg viewBox="0 0 640 200" style="width:100%;height:auto;margin-top:10px" role="img" aria-label="Member growth chart">
+      <g stroke="var(--border)"><line x1="44" y1="30" x2="624" y2="30"/><line x1="44" y1="80" x2="624" y2="80"/>
+      <line x1="44" y1="130" x2="624" y2="130"/><line x1="44" y1="170" x2="624" y2="170"/></g>
+      <path d="M44 132 L160 118 L276 104 L392 88 L508 64 L624 40 L624 170 L44 170 Z" fill="var(--info-bg)"/>
+      <path d="M44 132 L160 118 L276 104 L392 88 L508 64 L624 40" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="624" cy="40" r="4.5" fill="var(--primary)"/>
+      <g fill="var(--faint)" font-size="11"><text x="44" y="192">Jul</text><text x="160" y="192">Aug</text>
+      <text x="276" y="192">Sep</text><text x="392" y="192">Oct</text><text x="508" y="192">Nov</text><text x="600" y="192">Dec</text></g>
+    </svg></div>
+  <div class="card card-pad"><h3>Members by class</h3><p class="sub">Demo distribution</p>
+    <div style="margin-top:12px">
+      <div style="display:flex;justify-content:space-between"><span>Class 10</span><b class="num">52</b></div>
+      <div class="progress" style="margin:6px 0 14px"><i style="width:88%"></i></div>
+      <div style="display:flex;justify-content:space-between"><span>Class 9</span><b class="num">44</b></div>
+      <div class="progress" style="margin:6px 0 14px"><i style="width:74%"></i></div>
+      <div style="display:flex;justify-content:space-between"><span>Class 8</span><b class="num">31</b></div>
+      <div class="progress" style="margin:6px 0 14px"><i style="width:52%"></i></div>
+      <div style="display:flex;justify-content:space-between"><span>Class 7</span><b class="num">21</b></div>
+      <div class="progress" style="margin:6px 0 4px"><i style="width:35%"></i></div>
+    </div></div>
+</div>
+    </main>
+  </div>
+</div>
+
+<script src="../assets/js/vendor/alpine.min.js" defer></script>
+<script src="../assets/js/vendor/lucide.min.js"></script>
+<script src="../assets/js/demo-data.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

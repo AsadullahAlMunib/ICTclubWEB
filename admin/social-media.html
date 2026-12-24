@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social Media · ICT Club</title>
+<meta name="description" content="ICT Club — Learn, build, and grow together.">
+<script src="../assets/js/vendor/tailwind-browser.js"></script>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body data-role="admin" data-page="social-media.html" data-title="Social Media" data-prefix="../">
+<div class="shell">
+  <div id="sidebar"></div>
+  <div class="main">
+    <div id="topbar"></div>
+    <main class="content">
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between">
+        <div><h1 class="page-title">Social Media</h1><p class="page-sub">Social Media · Demo data</p></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"></div>
+      </div>
+      <form class="card card-pad rise rise-1" style="max-width:640px;margin-top:18px"
+      onsubmit="event.preventDefault();toast('Saved — demo only, nothing was sent')">
+      <label class="lbl" style="margin-top:14px">Name</label><input class="input" type="text" value="Social Media"><label class="lbl" style="margin-top:14px">Status</label><select class="input"><option>Enabled</option><option>Disabled</option></select><label class="lbl" style="margin-top:14px">Notes</label><textarea class="input" rows="4">Demo configuration. Secrets are never stored in the page.</textarea>
+      <div style="display:flex;gap:8px;margin-top:20px;flex-wrap:wrap">
+        <button class="btn btn-primary" type="submit"><i data-lucide="check"></i>Save changes</button>
+        <button class="btn" type="reset">Reset</button>
+      </div><p class="faint" style="font-size:12.5px;margin-top:14px">Demo settings — connect the backend to make these live.</p></form>
+    </main>
+  </div>
+</div>
+
+<script src="../assets/js/vendor/alpine.min.js" defer></script>
+<script src="../assets/js/vendor/lucide.min.js"></script>
+<script src="../assets/js/demo-data.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

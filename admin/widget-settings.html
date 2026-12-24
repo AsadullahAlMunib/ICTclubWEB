@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Widgets · ICT Club</title>
+<meta name="description" content="ICT Club — Learn, build, and grow together.">
+<script src="../assets/js/vendor/tailwind-browser.js"></script>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body data-role="admin" data-page="widget-settings.html" data-title="Widgets" data-prefix="../">
+<div class="shell">
+  <div id="sidebar"></div>
+  <div class="main">
+    <div id="topbar"></div>
+    <main class="content">
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between">
+        <div><h1 class="page-title">Widgets</h1><p class="page-sub">Widgets · Demo data</p></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"></div>
+      </div>
+      <div class="card card-pad rise rise-1" style="max-width:640px;margin-top:18px"><h3>Widgets</h3><div class="row-item" x-data="{on:false}">
+          <div style="flex:1"><b>Dark mode by default</b><div class="muted" style="font-size:12.5px">Start in dark theme on this device</div></div>
+          <button type="button" class="btn btn-sm" :class="on ? 'btn-primary' : ''"
+                  @click="on=!on;toast(on?'Turned on — demo':'Turned off — demo')"
+                  x-text="on ? 'On' : 'Off'"></button></div><div class="row-item" x-data="{on:true}">
+          <div style="flex:1"><b>Email notifications</b><div class="muted" style="font-size:12.5px">Club updates and reminders by email</div></div>
+          <button type="button" class="btn btn-sm" :class="on ? 'btn-primary' : ''"
+                  @click="on=!on;toast(on?'Turned on — demo':'Turned off — demo')"
+                  x-text="on ? 'On' : 'Off'"></button></div><div class="row-item" x-data="{on:true}">
+          <div style="flex:1"><b>Weekly digest</b><div class="muted" style="font-size:12.5px">One summary email every Friday</div></div>
+          <button type="button" class="btn btn-sm" :class="on ? 'btn-primary' : ''"
+                  @click="on=!on;toast(on?'Turned on — demo':'Turned off — demo')"
+                  x-text="on ? 'On' : 'Off'"></button></div><div class="row-item" x-data="{on:false}">
+          <div style="flex:1"><b>Public profile</b><div class="muted" style="font-size:12.5px">Show my profile on the public members page</div></div>
+          <button type="button" class="btn btn-sm" :class="on ? 'btn-primary' : ''"
+                  @click="on=!on;toast(on?'Turned on — demo':'Turned off — demo')"
+                  x-text="on ? 'On' : 'Off'"></button></div></div>
+    </main>
+  </div>
+</div>
+
+<script src="../assets/js/vendor/alpine.min.js" defer></script>
+<script src="../assets/js/vendor/lucide.min.js"></script>
+<script src="../assets/js/demo-data.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guest Sessions · ICT Club</title>
+<meta name="description" content="ICT Club — Learn, build, and grow together.">
+<script src="../assets/js/vendor/tailwind-browser.js"></script>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body data-role="alumni" data-page="sessions.html" data-title="Guest Sessions" data-prefix="../">
+<div class="shell">
+  <div id="sidebar"></div>
+  <div class="main">
+    <div id="topbar"></div>
+    <main class="content">
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between">
+        <div><h1 class="page-title">Guest Sessions</h1><p class="page-sub">Offer a guest session or workshop</p></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"></div>
+      </div>
+      <form class="card card-pad rise rise-1" style="max-width:640px;margin-top:18px"
+      onsubmit="event.preventDefault();toast('Saved — demo only, nothing was sent')">
+      <label class="lbl" style="margin-top:14px">Session title</label><input class="input" type="text" value=""><label class="lbl" style="margin-top:14px">Topic</label><select class="input"><option>Programming</option><option>Robotics</option><option>AI</option><option>Career</option><option>Other</option></select><label class="lbl" style="margin-top:14px">Preferred date</label><input class="input" type="date" value=""><label class="lbl" style="margin-top:14px">About the session</label><textarea class="input" rows="4"></textarea>
+      <div style="display:flex;gap:8px;margin-top:20px;flex-wrap:wrap">
+        <button class="btn btn-primary" type="submit"><i data-lucide="check"></i>Send proposal</button>
+        <button class="btn" type="reset">Reset</button>
+      </div><p class="faint" style="font-size:12.5px;margin-top:14px">Proposals are reviewed by Admin/Moderator before scheduling.</p></form>
+    </main>
+  </div>
+</div>
+
+<script src="../assets/js/vendor/alpine.min.js" defer></script>
+<script src="../assets/js/vendor/lucide.min.js"></script>
+<script src="../assets/js/demo-data.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

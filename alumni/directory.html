@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alumni Directory · ICT Club</title>
+<meta name="description" content="ICT Club — Learn, build, and grow together.">
+<script src="../assets/js/vendor/tailwind-browser.js"></script>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body data-role="alumni" data-page="directory.html" data-title="Alumni Directory" data-prefix="../">
+<div class="shell">
+  <div id="sidebar"></div>
+  <div class="main">
+    <div id="topbar"></div>
+    <main class="content">
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between">
+        <div><h1 class="page-title">Alumni Directory</h1><p class="page-sub">Former members, with consent-based contact</p></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 14px">
+      <div class="search" style="margin:0"><i data-lucide="search"></i>
+        <input type="search" placeholder="Search…" aria-label="Search" style="width:210px"></div>
+      <select class="input" style="width:auto" aria-label="Filter"><option>All batches</option><option>2024</option><option>2023</option><option>2022</option></select>
+      <span style="flex:1"></span></div><div class="table-wrap rise rise-1"><table class="tbl"><thead><tr><th>Alumnus</th><th>Batch</th><th>Now</th><th>Contact visibility</th><th>Actions</th></tr></thead><tbody><tr><td><div style="display:flex;gap:10px;align-items:center"><span class="avatar" style="width:32px;height:32px;font-size:12px">SA</span><b>Sharmin Akter</b></div></td><td>Batch 2023</td><td>Software Engineer</td><td><span class="badge badge-success">Visible</span></td><td><button class="btn btn-sm" data-demo-action="View">View</button></td></tr><tr><td><div style="display:flex;gap:10px;align-items:center"><span class="avatar" style="width:32px;height:32px;font-size:12px">RU</span><b>Rahim Uddin</b></div></td><td>Batch 2022</td><td>University student</td><td><span class="badge badge-success">Visible</span></td><td><button class="btn btn-sm" data-demo-action="View">View</button></td></tr><tr><td><div style="display:flex;gap:10px;align-items:center"><span class="avatar" style="width:32px;height:32px;font-size:12px">PD</span><b>Priya Das</b></div></td><td>Batch 2024</td><td>Freelance designer</td><td><span class="badge badge-success">Visible</span></td><td><button class="btn btn-sm" data-demo-action="View">View</button></td></tr></tbody></table></div><p class="faint" style="font-size:12.5px;margin-top:10px">Showing 3 demo records</p><p class="faint" style="font-size:12.5px">Contact details are shown only with each alumnus's consent.</p>
+    </main>
+  </div>
+</div>
+
+<script src="../assets/js/vendor/alpine.min.js" defer></script>
+<script src="../assets/js/vendor/lucide.min.js"></script>
+<script src="../assets/js/demo-data.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

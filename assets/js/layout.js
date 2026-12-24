@@ -1,0 +1,124 @@
+/* Shared app shell: sidebar + topbar rendered from one menu config per role.
+   Each page sets <body data-role="admin" data-page="index.html" data-title="...">
+   and provides <div id="sidebar"></div> ... <div id="topbar"></div>. */
+(function () {
+  const MENUS = {
+    admin: [
+      ["Overview", [["index.html","layout-dashboard","Dashboard"],["analytics.html","bar-chart-3","Analytics"],["statistics.html","chart-pie","Statistics"]]],
+      ["User Management", [["users.html","users","Users"],["registration-requests.html","user-plus","Registration Requests","9"],["deactivated-users.html","user-x","Deactivated Users"],["activity-logs.html","history","Activity Logs"]]],
+      ["Content", [["blogs.html","newspaper","Blogs"],["categories.html","tags","Categories"],["comments.html","message-square","Comments"],["media-library.html","image","Media Library"]]],
+      ["Projects", [["projects.html","folder-kanban","Projects"],["project-categories.html","layers","Project Categories"],["team-assignments.html","users-round","Team Assignments"]]],
+      ["Events", [["events.html","calendar-days","Events"],["event-registrations.html","clipboard-list","Registrations"],["attendance-reports.html","calendar-check","Attendance Reports"],["venue-management.html","map-pin","Venues"]]],
+      ["Academic", [["courses.html","book-open","Courses"],["assignments.html","file-text","Assignments"],["grades.html","graduation-cap","Grades"],["learning-materials.html","library","Learning Materials"],["exams.html","file-question","Exams"]]],
+      ["Resources", [["resources.html","archive","Resources"],["resource-categories.html","folder","Categories"],["download-statistics.html","download","Download Statistics"],["resource-requests.html","inbox","Resource Requests"]]],
+      ["Communication", [["notifications.html","bell","Notifications"],["announcements.html","megaphone","Announcements"],["email-templates.html","mail","Email Templates"],["push-notifications.html","bell-ring","Push Notifications"],["bulk-email.html","mails","Bulk Email"]]],
+      ["System", [["settings.html","settings","Settings"],["email-config.html","mail-cog","Email Config"],["backup.html","database-backup","Backup"],["system-logs.html","scroll-text","System Logs"],["system-health.html","activity","System Health"]]],
+      ["Tools", [["import-export.html","arrow-up-down","Import / Export"],["report-generator.html","file-bar-chart","Report Generator"]]],
+      ["Security", [["security-logs.html","shield-alert","Security Logs"],["permissions.html","key-round","Permissions"],["audit-trail.html","list-checks","Audit Trail"],["access-control.html","lock","Access Control"]]],
+      ["Appearance", [["theme.html","palette","Theme"],["customization.html","sliders-horizontal","Customization"],["menu-management.html","menu","Menu Management"],["widget-settings.html","layout-grid","Widgets"]]],
+      ["Integrations", [["api-management.html","plug","API Management"],["third-party-services.html","blocks","Third-Party Services"],["payment-gateway.html","credit-card","Payment Gateway"],["social-media.html","share-2","Social Media"]]],
+      ["Account", [["profile.html","circle-user-round","My Profile"],["profile-settings.html","user-cog","Profile Settings"]]]
+    ],
+    moderator: [
+      ["Overview", [["index.html","layout-dashboard","Dashboard"],["analytics.html","bar-chart-3","Analytics"]]],
+      ["Approvals", [["approvals.html","check-circle-2","Approval Centre","14"],["registration-requests.html","user-plus","Join Requests","9"]]],
+      ["Content", [["blogs.html","newspaper","Blogs"],["comments.html","message-square","Comments"],["media-library.html","image","Media"]]],
+      ["Club Work", [["events.html","calendar-days","Events"],["attendance.html","calendar-check","Attendance"],["projects.html","folder-kanban","Projects"],["resources.html","archive","Resources"]]],
+      ["Members", [["users.html","users","Members"]]],
+      ["Communication", [["notifications.html","bell","Send Notification"],["announcements.html","megaphone","Announcements"]]],
+      ["Account", [["profile.html","circle-user-round","My Profile"],["settings.html","settings","Settings"]]]
+    ],
+    teacher: [
+      ["Teaching", [["index.html","layout-dashboard","Dashboard"],["courses.html","book-open","Courses"],["assignments.html","file-text","Assignments & Grades"],["exams.html","file-question","Exams"],["students.html","users","All Students"]]],
+      ["Club", [["projects.html","folder-kanban","Projects"],["events.html","calendar-days","Events"],["resources.html","archive","Resources"],["blogs.html","newspaper","Blog Posts"]]],
+      ["Insights", [["analytics.html","bar-chart-3","Analytics"]]],
+      ["Account", [["notifications.html","bell","Notifications"],["profile.html","circle-user-round","My Profile"],["settings.html","settings","Settings"]]]
+    ],
+    member: [
+      ["Menu", [["index.html","layout-dashboard","Dashboard"],["events.html","calendar-days","Events"],["projects.html","folder-kanban","Projects"],["courses.html","book-open","My Courses"],["exams.html","file-question","Exams"],["badges.html","award","Badges"]]],
+      ["Club", [["blog.html","newspaper","Blog"],["resources.html","archive","Resources"],["notices.html","megaphone","Notices"],["members.html","users","Members"]]],
+      ["Account", [["notifications.html","bell","Notifications"],["profile.html","circle-user-round","My Profile"],["settings.html","settings","Settings"]]]
+    ],
+    alumni: [
+      ["Menu", [["index.html","layout-dashboard","Dashboard"],["events.html","calendar-days","Events"],["directory.html","contact-round","Alumni Directory"],["projects.html","folder-kanban","Mentoring"],["blog.html","newspaper","Blog"]]],
+      ["Opportunities", [["jobs.html","briefcase","Jobs & Internships"],["sessions.html","presentation","Guest Sessions"],["resources.html","archive","Resources"]]],
+      ["Account", [["certificates.html","award","My Certificates"],["notifications.html","bell","Notifications"],["profile.html","circle-user-round","My Profile"],["settings.html","settings","Settings"]]]
+    ],
+    guest: [
+      ["Menu", [["index.html","layout-dashboard","Dashboard"],["application.html","file-clock","My Application"],["events.html","calendar-days","Public Events"],["notices.html","megaphone","Notices"]]],
+      ["Account", [["notifications.html","bell","Notifications"],["profile.html","circle-user-round","My Profile"]]]
+    ]
+  };
+
+  const body = document.body;
+  const role = body.dataset.role || "member";
+  const page = body.dataset.page || "index.html";
+  const title = body.dataset.title || "Dashboard";
+  const user = (window.DEMO && DEMO.users[role]) || { name: "Demo User", role: role, initials: "DU" };
+  const prefix = body.dataset.prefix || ""; // "" at root, "../" in role folders
+
+  function sidebarHTML() {
+    const groups = (MENUS[role] || []).map(([group, items]) =>
+      `<p class="nav-group">${group}</p>` + items.map(([href, icon, label, count]) =>
+        `<a href="${href}" class="${href === page ? "active" : ""}">
+           <i data-lucide="${icon}"></i><span>${label}</span>
+           ${count ? `<span class="count num">${count}</span>` : ""}</a>`).join("")
+    ).join("");
+    return `
+    <aside class="sidebar" aria-label="Sidebar">
+      <div class="sidebar-head">
+        <span class="logo-mark">I</span>
+        <div style="line-height:1.2">
+          <div style="font-weight:750">ICT Club</div>
+          <div class="faint" style="font-size:11.5px">${user.role} panel · Demo</div>
+        </div>
+      </div>
+      <nav class="nav">${groups}</nav>
+      <div class="sidebar-foot">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="avatar" style="width:34px;height:34px;font-size:12.5px">${user.initials}</span>
+          <div style="line-height:1.25;min-width:0">
+            <div style="font-weight:650;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${user.name}</div>
+            <div class="faint" style="font-size:11.5px">${user.role}</div>
+          </div>
+          <a class="icon-btn" style="margin-left:auto" href="${prefix}login.html" title="Log out" aria-label="Log out">
+            <i data-lucide="log-out"></i></a>
+        </div>
+      </div>
+    </aside><div class="scrim" onclick="document.body.classList.remove('nav-open')"></div>`;
+  }
+
+  function topbarHTML() {
+    return `
+    <header class="topbar">
+      <button class="icon-btn menu-btn" onclick="document.body.classList.toggle('nav-open')"
+              aria-label="Open menu"><i data-lucide="menu"></i></button>
+      <div class="crumbs">Home / <b>${title}</b></div>
+      <div class="search"><i data-lucide="search"></i>
+        <input type="search" placeholder="Search…" aria-label="Search"></div>
+      <span class="badge badge-warning" title="Design preview with sample data">Demo data</span>
+      <button class="icon-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+        <i data-lucide="moon"></i></button>
+      <a class="icon-btn" href="notifications.html" aria-label="Notifications">
+        <i data-lucide="bell"></i></a>
+    </header>`;
+  }
+
+  window.toggleTheme = function () {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("ict-theme", next); } catch (e) {}
+  };
+  try {
+    const saved = localStorage.getItem("ict-theme");
+    if (saved) document.documentElement.dataset.theme = saved;
+  } catch (e) {}
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const sb = document.getElementById("sidebar");
+    const tb = document.getElementById("topbar");
+    if (sb) sb.innerHTML = sidebarHTML();
+    if (tb) tb.innerHTML = topbarHTML();
+    if (window.lucide) lucide.createIcons();
+  });
+})();
