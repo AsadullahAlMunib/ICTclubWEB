@@ -31,7 +31,18 @@
   const EN = Object.fromEntries(Object.entries(BN).map(([k, v]) => [v, k]));
   let lang = "en";
   try { lang = localStorage.getItem("ict-lang") || "en"; } catch (e) {}
+  function loadBengaliFont() {
+    if (document.getElementById("bengali-font")) return;
+    const link = document.createElement("link");
+    link.id = "bengali-font";
+    link.rel = "stylesheet";
+    const prefix = /\/(admin|member|teacher|moderator|alumni|guest|events|blog|projects|members)\//
+      .test(location.pathname) ? "../" : "";
+    link.href = prefix + "assets/css/fonts-bengali.css";
+    document.head.appendChild(link);
+  }
   function translate(toBn) {
+    if (toBn) loadBengaliFont();
     const dict = toBn ? BN : EN;
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     const nodes = [];

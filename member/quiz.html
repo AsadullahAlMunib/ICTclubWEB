@@ -90,7 +90,6 @@ document.addEventListener('DOMContentLoaded', async function () {
 <script defer src="../assets/js/app.js"></script>
 <script defer src="../assets/js/crud.js"></script>
 <script defer src="../assets/js/forms.js"></script>
-<script defer src="../assets/js/vendor/qrcode.min.js"></script>
 <script defer src="../assets/js/i18n.js"></script>
 <script defer src="../assets/js/palette.js"></script>
 <script defer src="../assets/js/qr.js"></script>
@@ -105,6 +104,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   var need = [];
   if (location.pathname.includes('qr-attendance')) need.push('html5-qrcode.min.js');
   if (location.pathname.includes('blog')) need.push('marked.min.js', 'purify.min.js');
+  if (/events\/|certificates/.test(location.pathname)) need.push('qrcode.min.js');
   need.forEach(function (f) {
     var s = document.createElement('script');
     s.src = '../assets/js/vendor/' + f;
