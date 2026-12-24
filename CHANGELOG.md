@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.4.0] - 2026-12-24
+
+Phase 2 code foundation:
+
+- Eleventy 3.0.0 templates in `src/` with public/dashboard/bare
+  layouts and shared partials; all 196 URLs unchanged.
+- Browser-runtime Tailwind replaced by built minified CSS
+  (287 KB runtime -> 58 KB stylesheet).
+- Repeated inline styles extracted to component classes
+  (3,717 -> 1,286).
+- Data layer: editable `data/*.json`, generated seed, runtime
+  `ClubData` interface ready for the API.
+- Fonts: subset woff2 prepared; embedded base64 CSS kept because
+  binary files cannot be pushed through the connector (see
+  docs/BUILD.md).
+- GitHub Actions Pages workflow prepared (owner adds it; branch
+  deploy keeps working meanwhile).
+
 ## [0.3.0] - 2026-12-24
 
 Phase 1 urgent bugs and security:

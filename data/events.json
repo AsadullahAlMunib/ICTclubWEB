@@ -1,0 +1,34 @@
+[
+  {
+    "title": "Robotics Workshop: Line Follower",
+    "date": "28 Dec, 3:00 PM",
+    "venue": "ICT Lab",
+    "seats": "42/60",
+    "status": "published",
+    "tag": "Workshop"
+  },
+  {
+    "title": "Inter-Class Programming Contest",
+    "date": "4 Jan, 10:00 AM",
+    "venue": "Main Hall",
+    "seats": "78/100",
+    "status": "published",
+    "tag": "Contest"
+  },
+  {
+    "title": "AI & Machine Learning Seminar",
+    "date": "11 Jan, 4:00 PM",
+    "venue": "Seminar Room",
+    "seats": "31/80",
+    "status": "pending",
+    "tag": "Seminar"
+  },
+  {
+    "title": "Annual Project Showcase",
+    "date": "25 Jan, 9:00 AM",
+    "venue": "Auditorium",
+    "seats": "—",
+    "status": "draft",
+    "tag": "Showcase"
+  }
+]

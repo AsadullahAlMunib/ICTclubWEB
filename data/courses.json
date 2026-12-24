@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Python Programming Basics",
+    "teacher": "Dr. Kamrul Hasan",
+    "students": 46,
+    "progress": 68
+  },
+  {
+    "title": "Web Development with HTML/CSS/JS",
+    "teacher": "Ms. Farhana Rahman",
+    "students": 38,
+    "progress": 42
+  },
+  {
+    "title": "Robotics with Arduino",
+    "teacher": "Mr. Tanvir Ahmed",
+    "students": 29,
+    "progress": 85
+  }
+]

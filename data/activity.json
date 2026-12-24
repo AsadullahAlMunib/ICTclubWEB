@@ -1,0 +1,22 @@
+[
+  {
+    "text": "9 new join applications awaiting approval",
+    "when": "1 hour ago",
+    "color": "var(--warning)"
+  },
+  {
+    "text": "42 registrations for the Robotics Workshop",
+    "when": "3 hours ago",
+    "color": "var(--success)"
+  },
+  {
+    "text": "New blog post awaiting approval",
+    "when": "Yesterday",
+    "color": "var(--info)"
+  },
+  {
+    "text": "Weekly attendance rate is 86%",
+    "when": "Yesterday",
+    "color": "var(--accent)"
+  }
+]

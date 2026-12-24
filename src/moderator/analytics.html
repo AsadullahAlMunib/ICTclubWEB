@@ -1,0 +1,120 @@
+---
+layout: layouts/dashboard.njk
+title: "Analytics"
+role: moderator
+pageFile: analytics.html
+prefix: "../"
+permalink: "moderator/analytics.html"
+---
+<div class="page-head-row">
+        <div><h1 class="page-title">Analytics</h1><p class="page-sub">Club numbers at a glance</p></div>
+        <div class="toolbar"></div>
+      </div>
+      
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">
+  <select class="input w-auto" aria-label="Range">
+    <option>Last 6 months</option><option>Last 30 days</option><option>This year</option></select>
+  <span class="u-flex1"></span>
+  <button class="btn" data-demo-action="Export CSV"><i data-lucide="download"></i>Export CSV</button>
+  <button class="btn" data-demo-action="Export PDF"><i data-lucide="file-down"></i>Export PDF</button>
+</div>
+<div class="grid grid-cols-2 xl:grid-cols-4 gap-4" style="margin:16px 0">
+  <div class="card card-pad metric"><div class="label">Total members</div><div class="value num">148</div><div class="hint"><span class="delta up">▲ 14</span> vs last month</div></div>
+  <div class="card card-pad metric"><div class="label">Attendance rate</div><div class="value num">86%</div><div class="hint"><span class="delta up">▲ 3%</span> weekly average</div></div>
+  <div class="card card-pad metric"><div class="label">Event registrations</div><div class="value num">231</div><div class="hint">this month</div></div>
+  <div class="card card-pad metric"><div class="label">Blog views</div><div class="value num">4,208</div><div class="hint"><span class="delta up">▲ 18%</span> vs last month</div></div>
+</div>
+<div class="grid lg:grid-cols-3 gap-4">
+  <div class="card card-pad lg:col-span-2"><h3>Member growth</h3><p class="sub">Last 6 months</p>
+    <svg viewBox="0 0 640 200" style="width:100%;height:auto;margin-top:10px" role="img" aria-label="Member growth chart">
+      <g stroke="var(--border)"><line x1="44" y1="30" x2="624" y2="30"/><line x1="44" y1="80" x2="624" y2="80"/>
+      <line x1="44" y1="130" x2="624" y2="130"/><line x1="44" y1="170" x2="624" y2="170"/></g>
+      <path d="M44 132 L160 118 L276 104 L392 88 L508 64 L624 40 L624 170 L44 170 Z" fill="var(--info-bg)"/>
+      <path d="M44 132 L160 118 L276 104 L392 88 L508 64 L624 40" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="624" cy="40" r="4.5" fill="var(--primary)"/>
+      <g fill="var(--faint)" font-size="11"><text x="44" y="192">Jul</text><text x="160" y="192">Aug</text>
+      <text x="276" y="192">Sep</text><text x="392" y="192">Oct</text><text x="508" y="192">Nov</text><text x="600" y="192">Dec</text></g>
+    </svg></div>
+  <div class="card card-pad" style="display:flex;flex-direction:column;align-items:center">
+    <h3 style="align-self:flex-start">Attendance</h3><p class="sub" style="align-self:flex-start">This semester</p>
+    <div style="margin:14px 0 6px"><svg viewBox="0 0 120 120" style="width:132px;height:132px" role="img" aria-label="Attendance donut">
+      <circle cx="60" cy="60" r="48" fill="none" stroke="var(--surface-2)" stroke-width="14"/>
+      <circle cx="60" cy="60" r="48" fill="none" stroke="var(--primary)" stroke-width="14"
+        stroke-linecap="round" stroke-dasharray="259 302" transform="rotate(-90 60 60)"/>
+      <text x="60" y="58" text-anchor="middle" font-size="22" font-weight="800" fill="var(--text)">86%</text>
+      <text x="60" y="76" text-anchor="middle" font-size="10" fill="var(--faint)">attendance</text></svg></div>
+    <div class="muted fs-125">Present 86% · Absent 14%</div></div>
+</div>
+<div class="grid lg:grid-cols-3 gap-4 mt-16">
+  <div class="card card-pad"><h3>Registrations per month</h3><p class="sub">Event sign-ups</p>
+    <div style="display:flex;align-items:flex-end;gap:10px;height:150px;margin-top:16px"><div class="stat-col">
+          <span class="num faint fs-11">42</span>
+          <div style="width:100%;max-width:44px;height:63.0px;border-radius:6px 6px 0 0;
+               background:var(--primary);opacity:0.45"></div>
+          <span class="faint fs-11">Jul</span></div><div class="stat-col">
+          <span class="num faint fs-11">48</span>
+          <div style="width:100%;max-width:44px;height:72.0px;border-radius:6px 6px 0 0;
+               background:var(--primary);opacity:0.56"></div>
+          <span class="faint fs-11">Aug</span></div><div class="stat-col">
+          <span class="num faint fs-11">45</span>
+          <div style="width:100%;max-width:44px;height:67.5px;border-radius:6px 6px 0 0;
+               background:var(--primary);opacity:0.67"></div>
+          <span class="faint fs-11">Sep</span></div><div class="stat-col">
+          <span class="num faint fs-11">56</span>
+          <div style="width:100%;max-width:44px;height:84.0px;border-radius:6px 6px 0 0;
+               background:var(--primary);opacity:0.78"></div>
+          <span class="faint fs-11">Oct</span></div><div class="stat-col">
+          <span class="num faint fs-11">63</span>
+          <div style="width:100%;max-width:44px;height:94.5px;border-radius:6px 6px 0 0;
+               background:var(--primary);opacity:0.89"></div>
+          <span class="faint fs-11">Nov</span></div><div class="stat-col">
+          <span class="num faint fs-11">71</span>
+          <div style="width:100%;max-width:44px;height:106.5px;border-radius:6px 6px 0 0;
+               background:var(--primary);opacity:1.0"></div>
+          <span class="faint fs-11">Dec</span></div></div></div>
+  <div class="card card-pad"><h3>Join funnel</h3><p class="sub">From visit to member</p>
+    <div class="mt-14"><div style="margin-bottom:12px"><div class="between">
+          <span>Visited join page</span><b class="num">1,240</b></div>
+          <div class="progress" style="margin-top:5px"><i style="width:100%"></i></div></div><div style="margin-bottom:12px"><div class="between">
+          <span>Started application</span><b class="num">386</b></div>
+          <div class="progress" style="margin-top:5px"><i style="width:62%"></i></div></div><div style="margin-bottom:12px"><div class="between">
+          <span>Submitted</span><b class="num">214</b></div>
+          <div class="progress" style="margin-top:5px"><i style="width:38%"></i></div></div><div style="margin-bottom:12px"><div class="between">
+          <span>Approved members</span><b class="num">148</b></div>
+          <div class="progress" style="margin-top:5px"><i style="width:24%"></i></div></div></div></div>
+  <div class="card card-pad"><h3>Top content</h3><p class="sub">Most viewed this month</p>
+    <div class="row-item"><div class="u-flex1">How to build your first website</div><b class="num">1,204</b></div>
+    <div class="row-item"><div class="u-flex1">Robotics Workshop</div><b class="num">986</b></div>
+    <div class="row-item"><div class="u-flex1">Programming Contest</div><b class="num">743</b></div>
+    <div class="row-item"><div class="u-flex1">January schedule notice</div><b class="num">512</b></div>
+    <div class="row-item"><div class="u-flex1">Join page</div><b class="num">1,240</b></div></div>
+</div>
+<div class="grid lg:grid-cols-3 gap-4 mt-16">
+  <div class="card card-pad"><h3>Members by class</h3><p class="sub">By class</p>
+    <div style="margin-top:12px">
+      <div class="between"><span>Class 10</span><b class="num">52</b></div>
+      <div class="progress" style="margin:6px 0 14px"><i style="width:88%"></i></div>
+      <div class="between"><span>Class 9</span><b class="num">44</b></div>
+      <div class="progress" style="margin:6px 0 14px"><i style="width:74%"></i></div>
+      <div class="between"><span>Class 8</span><b class="num">31</b></div>
+      <div class="progress" style="margin:6px 0 14px"><i style="width:52%"></i></div>
+      <div class="between"><span>Class 7</span><b class="num">21</b></div>
+      <div class="progress" style="margin:6px 0 4px"><i style="width:35%"></i></div>
+    </div></div>
+  <div class="card card-pad"><h3>Course completion</h3><p class="sub">Average progress</p>
+    <div style="margin-top:12px">
+      <div class="between"><span>Python Basics</span><b class="num">68%</b></div>
+      <div class="progress" style="margin:6px 0 14px"><i style="width:68%"></i></div>
+      <div class="between"><span>Web Development</span><b class="num">42%</b></div>
+      <div class="progress" style="margin:6px 0 14px"><i style="width:42%"></i></div>
+      <div class="between"><span>Robotics</span><b class="num">85%</b></div>
+      <div class="progress" style="margin:6px 0 4px"><i style="width:85%"></i></div>
+    </div></div>
+  <div class="card card-pad"><h3>Insights</h3><p class="sub">What the numbers suggest</p>
+    <div class="row-item"><span class="dot" style="background:var(--success)"></span>
+      <div>Robotics events fill fastest — add a second session.</div></div>
+    <div class="row-item"><span class="dot" style="background:var(--warning)"></span>
+      <div>Class 8 attendance dipped 6% — check session timing.</div></div>
+    <div class="row-item"><span class="dot dot-info"></span>
+      <div>Blog tutorials drive most join-page visits.</div></div></div>
+</div>

@@ -1,0 +1,59 @@
+---
+layout: layouts/bare.njk
+title: "Log in"
+pageFile: login.html
+prefix: ""
+bodyStyle: "min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px"
+permalink: "login.html"
+---
+<main class="card rise login-split" style="width:100%;max-width:860px;padding:0" x-data="{ role:'member' }">
+  <div class="login-art">
+    <div style="display:flex;align-items:center;gap:10px"><span class="logo-mark">I</span><b class="fs-16">ICT Club</b></div>
+    <div>
+      <h2 style="font-size:30px;line-height:1.2;margin:0 0 10px">Learn, build, and<br>grow together</h2>
+      <p style="opacity:.92;margin:0;max-width:320px">One dashboard for events, courses, exams, projects and your club journey.</p>
+      <div style="display:flex;gap:22px;margin-top:26px">
+        <div><b class="fs-22">148</b><div style="font-size:12px;opacity:.85">Members</div></div>
+        <div><b class="fs-22">62</b><div style="font-size:12px;opacity:.85">Alumni</div></div>
+        <div><b class="fs-22">18</b><div style="font-size:12px;opacity:.85">Events / year</div></div>
+      </div>
+    </div>
+    <div style="font-size:12.5px;opacity:.85">Learn, build, and grow together</div>
+  </div>
+  <div style="padding:30px 28px">
+  <div style="text-align:center">
+    <span class="logo-mark" style="width:44px;height:44px;font-size:21px;border-radius:12px">I</span>
+    <h1 style="font-size:21px;font-weight:750;margin:14px 0 4px">Log in to ICT Club</h1>
+    <p class="muted m0">Pick a role and open its dashboard</p>
+  </div>
+
+  <form style="margin-top:22px" @submit.prevent="location.href = role + '/index.html'">
+    <label class="lbl" for="email">Email</label>
+    <input class="input" id="email" type="email" value="member@ictclub.org" autocomplete="email">
+    <label class="lbl" for="password" class="mt-14">Password</label>
+    <input class="input" id="password" type="password" value="password123" autocomplete="current-password">
+
+    <label class="lbl" style="margin-top:18px">Choose a role</label>
+    <div class="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Role">
+      <template x-for="r in [['admin','Admin'],['moderator','Moderator'],['teacher','Teacher'],
+                              ['member','Member'],['alumni','Alumni'],['guest','Guest']]" :key="r[0]">
+        <button type="button" class="btn" style="justify-content:center"
+                :class="role === r[0] ? 'btn-primary' : ''"
+                @click="role = r[0]" x-text="r[1]"></button>
+      </template>
+    </div>
+
+    <button class="btn btn-primary" type="submit"
+            style="width:100%;justify-content:center;min-height:44px;margin-top:20px">
+      <i data-lucide="log-in"></i><span x-text="role + ' dashboard'"></span>
+    </button>
+  </form>
+
+  <div style="display:flex;justify-content:space-between;margin-top:16px;font-size:13px">
+    <a href="forgot-password.html">Forgot password?</a>
+    <a href="join.html">New here? Join us</a>
+  </div>
+  <p class="faint" style="text-align:center;font-size:12px;margin:18px 0 0">
+    Sign-in opens when the club system goes live.</p>
+  </div>
+</main>

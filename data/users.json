@@ -1,0 +1,32 @@
+{
+  "admin": {
+    "name": "Arif Chowdhury",
+    "role": "Admin",
+    "initials": "AC"
+  },
+  "moderator": {
+    "name": "Nusrat Jahan",
+    "role": "Moderator",
+    "initials": "NJ"
+  },
+  "teacher": {
+    "name": "Dr. Kamrul Hasan",
+    "role": "Teacher",
+    "initials": "KH"
+  },
+  "member": {
+    "name": "Tanvir Ahmed",
+    "role": "Member",
+    "initials": "TA"
+  },
+  "alumni": {
+    "name": "Sharmin Akter",
+    "role": "Alumni",
+    "initials": "SA"
+  },
+  "guest": {
+    "name": "Rafiul Islam",
+    "role": "Guest",
+    "initials": "RI"
+  }
+}

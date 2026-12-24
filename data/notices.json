@@ -1,0 +1,20 @@
+[
+  {
+    "title": "January session schedule published",
+    "when": "Today, 9:30 AM",
+    "audience": "All members",
+    "pinned": true
+  },
+  {
+    "title": "Programming contest registration is open",
+    "when": "Yesterday",
+    "audience": "Public",
+    "pinned": false
+  },
+  {
+    "title": "New ICT Lab usage rules",
+    "when": "2 days ago",
+    "audience": "All members",
+    "pinned": false
+  }
+]

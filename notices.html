@@ -6,16 +6,17 @@
 <script>try{var t=localStorage.getItem('ict-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <title>Notices · ICT Club</title>
 <meta name="description" content="ICT Club — Learn, build, and grow together.">
-<script src="assets/js/vendor/tailwind-browser.js"></script>
 <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/tailwind.css">
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/app.css">
+
 </head>
 <body data-role="guest" data-page="notices.html" data-title="Notices">
 <header class="pub-nav">
   <div class="pub-wrap" style="display:flex;align-items:center;gap:14px;height:60px">
     <a href="index.html" style="display:flex;align-items:center;gap:10px;color:var(--text)">
-      <span class="logo-mark">I</span><b style="font-size:16px">ICT Club</b></a>
+      <span class="logo-mark">I</span><b class="fs-16">ICT Club</b></a>
     <nav class="hidden md:flex" style="gap:4px;margin-left:18px" aria-label="Public">
       <a class="btn btn-ghost btn-sm" href="about.html">About</a>
       <a class="btn btn-ghost btn-sm" href="events.html">Events</a>
@@ -41,21 +42,23 @@
     <a href="faq.html">FAQ</a>
   </nav>
 </header>
+
 <main><section class="pub-wrap" style="padding-top:52px;padding-bottom:8px">
           <span class="eyebrow rise">ICT Club</span>
           <h1 class="rise rise-1" style="font-size:clamp(28px,4.4vw,42px);margin:10px 0 8px;letter-spacing:-.02em">Notices</h1>
           <p class="muted rise rise-2" style="font-size:16px;max-width:640px;margin:0">Official announcements from the club.</p>
         </section>
 <section class="section pub-wrap"><div class="card card-pad" style="max-width:820px"><div class="row-item"><span class="dot" style="background:var(--accent)"></span>
-      <div style="flex:1"><b>January session schedule published</b><div class="muted" style="font-size:12.5px">Today, 9:30 AM · All members</div></div>
+      <div class="u-flex1"><b>January session schedule published</b><div class="muted fs-125">Today, 9:30 AM · All members</div></div>
       <span class="badge badge-info">Pinned</span></div><div class="row-item"><span class="dot" style="background:var(--accent)"></span>
-      <div style="flex:1"><b>Programming contest registration is open</b><div class="muted" style="font-size:12.5px">Yesterday · Public</div></div>
+      <div class="u-flex1"><b>Programming contest registration is open</b><div class="muted fs-125">Yesterday · Public</div></div>
       </div><div class="row-item"><span class="dot" style="background:var(--accent)"></span>
-      <div style="flex:1"><b>New ICT Lab usage rules</b><div class="muted" style="font-size:12.5px">2 days ago · All members</div></div>
+      <div class="u-flex1"><b>New ICT Lab usage rules</b><div class="muted fs-125">2 days ago · All members</div></div>
       </div><div class="row-item"><span class="dot" style="background:var(--accent)"></span>
-      <div style="flex:1"><b>Annual Project Showcase date announced</b><div class="muted" style="font-size:12.5px">1 week ago · Public</div></div>
+      <div class="u-flex1"><b>Annual Project Showcase date announced</b><div class="muted fs-125">1 week ago · Public</div></div>
       </div></div></section>
 </main>
+
 <footer class="pub">
   <div class="pub-wrap" style="display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between">
     <div><b style="color:var(--text)">ICT Club</b>
@@ -64,7 +67,6 @@
       <a href="about.html">About</a><a href="committee.html">Committee</a>
       <a href="events.html">Events</a><a href="blog.html">Blog</a>
       <a href="contact.html">Contact</a><a href="faq.html">FAQ</a>
-      <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>
     </nav>
   </div>
 </footer>
@@ -72,7 +74,9 @@
 <script src="assets/js/vendor/alpine.min.js" defer></script>
 <script src="assets/js/vendor/lucide.min.js"></script>
 <script src="assets/js/demo-data.js"></script>
+<script src="assets/js/data-layer.js"></script>
 <script src="assets/js/layout.js"></script>
 <script src="assets/js/app.js"></script>
+
 </body>
 </html>

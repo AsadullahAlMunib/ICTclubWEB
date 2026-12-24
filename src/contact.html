@@ -1,0 +1,38 @@
+---
+layout: layouts/public.njk
+title: "Contact"
+pageFile: contact.html
+prefix: ""
+permalink: "contact.html"
+---
+<main><section class="pub-wrap" style="padding-top:52px;padding-bottom:8px">
+          <span class="eyebrow rise">ICT Club</span>
+          <h1 class="rise rise-1" style="font-size:clamp(28px,4.4vw,42px);margin:10px 0 8px;letter-spacing:-.02em">Contact</h1>
+          <p class="muted rise rise-2" style="font-size:16px;max-width:640px;margin:0">Questions, ideas, or sponsorship — write to us.</p>
+        </section>
+<section class="section pub-wrap">
+<div class="grid lg:grid-cols-3 gap-4">
+  <div class="lg:col-span-2">
+    <form class="card card-pad" onsubmit="event.preventDefault();toast('Message sent')">
+      <h3>Send a message</h3><p class="sub">We usually reply within a day.</p>
+      <label class="lbl mt-16">Your name</label><input class="input" required>
+      <label class="lbl mt-14">Email</label><input class="input" type="email" required>
+      <label class="lbl mt-14">Subject</label>
+      <select class="input"><option>General question</option><option>Membership</option>
+      <option>Events</option><option>Sponsorship</option><option>Other</option></select>
+      <label class="lbl mt-14">Message</label>
+      <textarea class="input" rows="5" required></textarea>
+      <button class="btn btn-primary" type="submit" style="margin-top:18px">
+        <i data-lucide="send"></i>Send message</button>
+    </form>
+  </div>
+  <div class="card card-pad" style="align-self:start"><h3>Find us</h3>
+    <div class="row-item"><i data-lucide="map-pin" style="width:18px;height:18px;color:var(--muted)"></i>
+      <div>ICT Lab</div></div>
+    <div class="row-item"><i data-lucide="mail" style="width:18px;height:18px;color:var(--muted)"></i>
+      <div>hello@ictclub.org</div></div>
+    <div class="row-item"><i data-lucide="clock" style="width:18px;height:18px;color:var(--muted)"></i>
+      <div>Sessions: Sat & Tue, 3–5 PM</div></div>
+  </div>
+</div></section>
+</main>

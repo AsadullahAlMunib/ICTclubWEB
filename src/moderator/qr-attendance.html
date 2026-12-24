@@ -1,0 +1,27 @@
+---
+layout: layouts/dashboard.njk
+title: "QR Attendance"
+role: moderator
+pageFile: qr-attendance.html
+prefix: "../"
+permalink: "moderator/qr-attendance.html"
+---
+<div class="page-head-row">
+        <div><h1 class="page-title">QR Attendance</h1><p class="page-sub">Scan-to-check-in for sessions</p></div>
+        <div class="toolbar"></div>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-4" style="margin-top:18px">
+          <div class="card card-pad" style="text-align:center;padding:30px 20px">
+            <span class="icon-tile" style="width:64px;height:64px;border-radius:16px">
+              <i data-lucide="qr-code" style="width:34px;height:34px"></i></span>
+            <h3 class="mt-14">Session QR code</h3>
+            <p class="sub">Members scan this at the door. The code refreshes every session
+            so screenshots cannot be reused.</p>
+            <button class="btn btn-primary mt-16" data-demo-action="Generate QR">
+              Generate today's QR</button></div>
+          <div class="card card-pad"><h3>Checked in today</h3><p class="sub">Today's session</p>
+            <div class="row-item"><div class="u-flex1">Farhana Rahman</div><span class="faint">3:02 PM</span></div>
+            <div class="row-item"><div class="u-flex1">Tanvir Ahmed</div><span class="faint">3:05 PM</span></div>
+            <div class="row-item"><div class="u-flex1">Mehedi Hasan</div><span class="faint">3:11 PM</span></div>
+            <p class="faint note-sm">3 of 148 checked in</p></div>
+        </div>

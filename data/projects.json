@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Smart Attendance with QR",
+    "team": "Team Alpha · 4 members",
+    "progress": 80,
+    "status": "In progress"
+  },
+  {
+    "title": "Bangla Voice Assistant",
+    "team": "Team Nova · 3 members",
+    "progress": 55,
+    "status": "In progress"
+  },
+  {
+    "title": "Solar Weather Station",
+    "team": "Team Orbit · 5 members",
+    "progress": 100,
+    "status": "Completed"
+  }
+]

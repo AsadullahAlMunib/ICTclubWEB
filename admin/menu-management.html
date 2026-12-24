@@ -6,10 +6,11 @@
 <script>try{var t=localStorage.getItem('ict-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <title>Menu Management · ICT Club</title>
 <meta name="description" content="ICT Club — Learn, build, and grow together.">
-<script src="../assets/js/vendor/tailwind-browser.js"></script>
 <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/tailwind.css">
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/app.css">
+
 </head>
 <body data-role="admin" data-page="menu-management.html" data-title="Menu Management" data-prefix="../">
 <div class="shell">
@@ -17,25 +18,27 @@
   <div class="main">
     <div id="topbar"></div>
     <main class="content">
-      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between">
+<div class="page-head-row">
         <div><h1 class="page-title">Menu Management</h1><p class="page-sub">Menu Management</p></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap"></div>
+        <div class="toolbar"></div>
       </div>
-      <form class="card card-pad rise rise-1" style="max-width:640px;margin-top:18px"
+      <form class="card card-pad rise rise-1 lead-block"
       onsubmit="event.preventDefault();toast('Saved')">
-      <label class="lbl" style="margin-top:14px">Name</label><input class="input" type="text" value="Menu Management"><label class="lbl" style="margin-top:14px">Status</label><select class="input"><option>Enabled</option><option>Disabled</option></select><label class="lbl" style="margin-top:14px">Notes</label><textarea class="input" rows="4">Secrets are never stored in the page.</textarea>
+      <label class="lbl mt-14">Name</label><input class="input" type="text" value="Menu Management"><label class="lbl mt-14">Status</label><select class="input"><option>Enabled</option><option>Disabled</option></select><label class="lbl mt-14">Notes</label><textarea class="input" rows="4">Secrets are never stored in the page.</textarea>
       <div style="display:flex;gap:8px;margin-top:20px;flex-wrap:wrap">
         <button class="btn btn-primary" type="submit"><i data-lucide="check"></i>Save changes</button>
         <button class="btn" type="reset">Reset</button>
       </div><p class="faint" style="font-size:12.5px;margin-top:14px">Settings apply once the backend is connected.</p></form>
+
     </main>
   </div>
 </div>
-
 <script src="../assets/js/vendor/alpine.min.js" defer></script>
 <script src="../assets/js/vendor/lucide.min.js"></script>
 <script src="../assets/js/demo-data.js"></script>
+<script src="../assets/js/data-layer.js"></script>
 <script src="../assets/js/layout.js"></script>
 <script src="../assets/js/app.js"></script>
+
 </body>
 </html>

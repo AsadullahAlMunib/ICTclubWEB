@@ -1,0 +1,44 @@
+---
+layout: layouts/dashboard.njk
+title: "Guest Dashboard"
+role: guest
+pageFile: index.html
+prefix: "../"
+permalink: "guest/index.html"
+---
+<div class="page-head-row">
+        <div><h1 class="page-title">Guest Dashboard</h1>
+        <p class="page-sub">Application status and public information</p></div>
+        <div class="toolbar"></div>
+      </div>
+      
+<div class="card card-pad rise" style="margin-top:20px;max-width:640px">
+  <span class="badge badge-warning">Application under review</span>
+  <h3 style="margin-top:12px;font-size:17px">Your join application has been received</h3>
+  <p class="muted" style="margin:6px 0 14px">Once a moderator reviews and approves it, your Member dashboard will open —
+  events, courses, exams and resources included. It usually takes 2–3 days.</p>
+  <div class="progress"><i style="width:55%"></i></div>
+  <div style="display:flex;justify-content:space-between;margin-top:8px" class="faint">
+    <span>Submitted ✓</span><span>Under review…</span><span>Approval</span></div>
+  <div style="display:flex;gap:8px;margin-top:18px;flex-wrap:wrap">
+    <a class="btn btn-primary" href="events.html">See public events</a>
+    <a class="btn" href="../index.html">Back to home</a>
+  </div>
+</div><div style="height:16px"></div>
+<div class="card rise rise-2" style="overflow:hidden">
+  <div class="card-pad" style="padding-bottom:6px"><h3>Upcoming events</h3>
+  <p class="sub">Registration and approval status</p></div>
+  <div class="table-wrap" style="border:0;border-radius:0">
+  <table class="tbl"><thead><tr><th>Event</th><th>Date</th><th>Venue</th><th>Seats</th><th>Status</th></tr></thead>
+  <tbody id="events-body"></tbody></table></div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+const badge = s => ({published:'badge-success',pending:'badge-warning',draft:'badge-neutral'}[s]||'badge-neutral');
+const label = s => ({published:'Published',pending:'Pending approvals',draft:'Draft'}[s]||s);
+document.getElementById('events-body').innerHTML = DEMO.events.map(e =>
+  `<tr><td><b>${e.title}</b> <span class="tag">${e.tag}</span></td><td>${e.date}</td>
+   <td>${e.venue}</td><td class="num">${e.seats}</td>
+   <td><span class="badge ${badge(e.status)}">${label(e.status)}</span></td></tr>`).join('');
+});
+</script>

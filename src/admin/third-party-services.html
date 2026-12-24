@@ -1,0 +1,19 @@
+---
+layout: layouts/dashboard.njk
+title: "Third-Party Services"
+role: admin
+pageFile: third-party-services.html
+prefix: "../"
+permalink: "admin/third-party-services.html"
+---
+<div class="page-head-row">
+        <div><h1 class="page-title">Third-Party Services</h1><p class="page-sub">Third-Party Services</p></div>
+        <div class="toolbar"></div>
+      </div>
+      <form class="card card-pad rise rise-1 lead-block"
+      onsubmit="event.preventDefault();toast('Saved')">
+      <label class="lbl mt-14">Name</label><input class="input" type="text" value="Third-Party Services"><label class="lbl mt-14">Status</label><select class="input"><option>Enabled</option><option>Disabled</option></select><label class="lbl mt-14">Notes</label><textarea class="input" rows="4">Secrets are never stored in the page.</textarea>
+      <div style="display:flex;gap:8px;margin-top:20px;flex-wrap:wrap">
+        <button class="btn btn-primary" type="submit"><i data-lucide="check"></i>Save changes</button>
+        <button class="btn" type="reset">Reset</button>
+      </div><p class="faint" style="font-size:12.5px;margin-top:14px">Settings apply once the backend is connected.</p></form>

@@ -1,0 +1,135 @@
+---
+layout: layouts/dashboard.njk
+title: "Alumni Dashboard"
+role: alumni
+pageFile: index.html
+prefix: "../"
+permalink: "alumni/index.html"
+---
+<div class="page-head-row">
+        <div><h1 class="page-title">Alumni Dashboard</h1>
+        <p class="page-sub">Stay connected with the club as an alumnus</p></div>
+        <div class="toolbar"><a class="btn btn-primary" href="sessions.html"><i data-lucide="presentation"></i>Propose a guest session</a></div>
+      </div>
+      <div class="grid grid-cols-2 xl:grid-cols-4 gap-4" style="margin:20px 0"><div class="card card-pad metric rise ">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+        <div class="label">Alumni members</div>
+        <span class="icon-tile tile-blue" style="width:36px;height:36px;border-radius:10px">
+          <i data-lucide="users" style="width:18px;height:18px"></i></span></div>
+      <div class="value num"><span data-count="62">0</span></div>
+      <div class="hint">in the directory</div></div><div class="card card-pad metric rise rise-1">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+        <div class="label">Mentored projects</div>
+        <span class="icon-tile tile-orange" style="width:36px;height:36px;border-radius:10px">
+          <i data-lucide="calendar-days" style="width:18px;height:18px"></i></span></div>
+      <div class="value num">2</div>
+      <div class="hint">Team Alpha and Nova</div></div><div class="card card-pad metric rise rise-2">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+        <div class="label">Alumni events</div>
+        <span class="icon-tile tile-green" style="width:36px;height:36px;border-radius:10px">
+          <i data-lucide="calendar-check" style="width:18px;height:18px"></i></span></div>
+      <div class="value num">1</div>
+      <div class="hint">Showcase on 25 January</div></div><div class="card card-pad metric rise rise-3">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+        <div class="label">My certificates</div>
+        <span class="icon-tile tile-amber" style="width:36px;height:36px;border-radius:10px">
+          <i data-lucide="inbox" style="width:18px;height:18px"></i></span></div>
+      <div class="value num">5</div>
+      <div class="hint">ready to download</div></div></div><h3 style="margin:22px 0 10px">Quick actions</h3>
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"><a class="card card-pad hover-lift" href="directory.html" class="card-link">
+      <span class="icon-tile"><i data-lucide="contact-round"></i></span>
+      <div class="quick-label">Directory</div></a><a class="card card-pad hover-lift" href="events.html" class="card-link">
+      <span class="icon-tile"><i data-lucide="calendar-days"></i></span>
+      <div class="quick-label">Events</div></a><a class="card card-pad hover-lift" href="mentorship.html" class="card-link">
+      <span class="icon-tile"><i data-lucide="handshake"></i></span>
+      <div class="quick-label">Mentoring</div></a><a class="card card-pad hover-lift" href="jobs.html" class="card-link">
+      <span class="icon-tile"><i data-lucide="briefcase"></i></span>
+      <div class="quick-label">Jobs</div></a><a class="card card-pad hover-lift" href="sessions.html" class="card-link">
+      <span class="icon-tile"><i data-lucide="presentation"></i></span>
+      <div class="quick-label">Sessions</div></a><a class="card card-pad hover-lift" href="donations.html" class="card-link">
+      <span class="icon-tile"><i data-lucide="heart-handshake"></i></span>
+      <div class="quick-label">Donations</div></a></div><div class="grid lg:grid-cols-3 gap-4 mt-16"><div class="lg:col-span-2">
+<div class="card rise rise-2" style="overflow:hidden">
+  <div class="card-pad" style="padding-bottom:6px"><h3>Upcoming events</h3>
+  <p class="sub">Registration and approval status</p></div>
+  <div class="table-wrap" style="border:0;border-radius:0">
+  <table class="tbl"><thead><tr><th>Event</th><th>Date</th><th>Venue</th><th>Seats</th><th>Status</th></tr></thead>
+  <tbody id="events-body"></tbody></table></div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+const badge = s => ({published:'badge-success',pending:'badge-warning',draft:'badge-neutral'}[s]||'badge-neutral');
+const label = s => ({published:'Published',pending:'Pending approvals',draft:'Draft'}[s]||s);
+document.getElementById('events-body').innerHTML = DEMO.events.map(e =>
+  `<tr><td><b>${e.title}</b> <span class="tag">${e.tag}</span></td><td>${e.date}</td>
+   <td>${e.venue}</td><td class="num">${e.seats}</td>
+   <td><span class="badge ${badge(e.status)}">${label(e.status)}</span></td></tr>`).join('');
+});
+</script></div><div>
+<div class="card card-pad rise rise-3">
+  <h3>Recent activity</h3><p class="sub">Latest updates from the club</p>
+  <div style="margin-top:8px" id="activity"></div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+document.getElementById('activity').innerHTML = DEMO.activity.map(a =>
+  `<div class="row-item"><span class="dot" style="background:${a.color}"></span>
+   <div><div>${a.text}</div><div class="faint" style="font-size:12px">${a.when}</div></div></div>`).join('');
+});
+</script></div></div>
+<div class="grid lg:grid-cols-3 gap-4 mt-16">
+  <div class="card card-pad rise rise-3">
+    <h3>To-do</h3><p class="sub">Today's short list</p>
+    <div class="mt-10" x-data="{done:[false,false,false]}">
+      <label class="row-item" style="cursor:pointer"><input type="checkbox" x-model="done[0]">
+        <span :style="done[0] ? 'text-decoration:line-through;opacity:.55' : ''">Mentor session with Team Nova</span></label>
+      <label class="row-item" style="cursor:pointer"><input type="checkbox" x-model="done[1]">
+        <span :style="done[1] ? 'text-decoration:line-through;opacity:.55' : ''">Review 2 job posts</span></label>
+      <label class="row-item" style="cursor:pointer"><input type="checkbox" x-model="done[2]">
+        <span :style="done[2] ? 'text-decoration:line-through;opacity:.55' : ''">RSVP: Annual Project Showcase</span></label>
+    </div>
+  </div>
+  <div class="card card-pad rise rise-4">
+    <h3>Upcoming deadlines</h3><p class="sub">Next 14 days</p>
+    <div class="row-item"><div class="date-block" style="width:46px;height:50px"><b class="fs-16">28</b><span>Dec</span></div>
+      <div><b>Robotics Workshop</b><div class="faint fs-125">ICT Lab · 3:00 PM</div></div></div>
+    <div class="row-item"><div class="date-block" style="width:46px;height:50px"><b class="fs-16">30</b><span>Dec</span></div>
+      <div><b>ICT Olympiad Mock Test</b><div class="faint fs-125">Online · 30 questions</div></div></div>
+    <div class="row-item"><div class="date-block" style="width:46px;height:50px"><b class="fs-16">4</b><span>Jan</span></div>
+      <div><b>Programming Contest</b><div class="faint fs-125">Main Hall · 10:00 AM</div></div></div>
+  </div>
+  <div class="card card-pad rise rise-5">
+    <h3>Top members</h3><p class="sub">Leaderboard this month</p>
+    <div class="row-item"><b style="width:22px">1</b><div class="u-flex1">Farhana Rahman</div><b class="num">1,240</b></div>
+    <div class="row-item"><b style="width:22px">2</b><div class="u-flex1">Nusrat Jahan</div><b class="num">1,185</b></div>
+    <div class="row-item"><b style="width:22px">3</b><div class="u-flex1">Tanvir Ahmed</div><b class="num">1,042</b></div>
+    <div class="row-item"><b style="width:22px">4</b><div class="u-flex1">Mehedi Hasan</div><b class="num">936</b></div>
+    <div style="margin-top:12px">
+      <div class="between"><span>Monthly goal: 160 members</span><b class="num">148</b></div>
+      <div class="progress" style="margin-top:6px"><i style="width:92%"></i></div>
+    </div>
+  </div>
+</div>
+<div class="grid lg:grid-cols-3 gap-4 mt-16">
+  <div class="card card-pad rise rise-3">
+    <h3>Attendance this week</h3><p class="sub">Sessions Sat–Thu</p>
+    <div style="display:flex;align-items:flex-end;gap:10px;height:110px;margin-top:14px">
+      <div style="flex:1;text-align:center"><div style="height:78px;background:var(--primary);border-radius:6px 6px 0 0;opacity:.55"></div><span class="faint fs-11">Sat</span></div>
+      <div style="flex:1;text-align:center"><div style="height:64px;background:var(--primary);border-radius:6px 6px 0 0;opacity:.65"></div><span class="faint fs-11">Sun</span></div>
+      <div style="flex:1;text-align:center"><div style="height:88px;background:var(--primary);border-radius:6px 6px 0 0;opacity:.75"></div><span class="faint fs-11">Mon</span></div>
+      <div style="flex:1;text-align:center"><div style="height:96px;background:var(--primary);border-radius:6px 6px 0 0;opacity:.9"></div><span class="faint fs-11">Tue</span></div>
+      <div style="flex:1;text-align:center"><div style="height:72px;background:var(--primary);border-radius:6px 6px 0 0"></div><span class="faint fs-11">Wed</span></div>
+    </div>
+  </div>
+  <div class="card card-pad rise rise-4">
+    <h3>Latest notices</h3><p class="sub">Pinned first</p>
+    <div class="row-item"><span class="dot" style="background:var(--accent)"></span>
+      <div class="u-flex1">January session schedule published</div><span class="badge badge-info">Pinned</span></div>
+    <div class="row-item"><span class="dot dot-info"></span>
+      <div class="u-flex1">Programming contest registration is open</div></div>
+    <div class="row-item"><span class="dot" style="background:var(--muted)"></span>
+      <div class="u-flex1">New ICT Lab usage rules</div></div>
+  </div>
+  <div class="card card-pad rise rise-5">
+    <h3>Mentoring</h3><p class="sub">This month</p><div class="mt-10"><div class="between"><span>Sessions done</span><b class="num">60%</b></div><div class="progress" style="margin:5px 0 12px"><i style="width:60%"></i></div><div class="between"><span>Projects guided</span><b class="num">75%</b></div><div class="progress" style="margin:5px 0 12px"><i style="width:75%"></i></div><div class="between"><span>Events joined</span><b class="num">40%</b></div><div class="progress" style="margin:5px 0 12px"><i style="width:40%"></i></div></div></div>
+</div>

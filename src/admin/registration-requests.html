@@ -1,0 +1,17 @@
+---
+layout: layouts/dashboard.njk
+title: "Registration Requests"
+role: admin
+pageFile: registration-requests.html
+prefix: "../"
+permalink: "admin/registration-requests.html"
+---
+<div class="page-head-row">
+        <div><h1 class="page-title">Registration Requests</h1><p class="page-sub">New join applications to review</p></div>
+        <div class="toolbar"></div>
+      </div>
+      <div class="filter-bar">
+      <div class="search m0"><i data-lucide="search"></i>
+        <input type="search" placeholder="Search…" aria-label="Search" class="w-210"></div>
+      <select class="input w-auto" aria-label="Filter"><option>Pending</option><option>Approved</option><option>Rejected</option></select>
+      <span class="u-flex1"></span></div><div class="table-wrap rise rise-1"><table class="tbl"><thead><tr><th>Applicant</th><th>Class</th><th>Why join</th><th>Applied</th><th>Decision</th></tr></thead><tbody><tr><td><div class="row-flex"><span class="avatar avatar-32">FR</span><b>Farhana Rahman</b></div></td><td>Class 10 · A</td><td>Interested in programming and robotics</td><td>2 days ago</td><td><button class="btn btn-sm btn-primary" data-demo-action="Approve">Approve</button> <button class="btn btn-sm" data-demo-action="Reject">Reject</button></td></tr><tr><td><div class="row-flex"><span class="avatar avatar-32">NJ</span><b>Nusrat Jahan</b></div></td><td>Class 10 · B</td><td>Interested in programming and robotics</td><td>2 days ago</td><td><button class="btn btn-sm btn-primary" data-demo-action="Approve">Approve</button> <button class="btn btn-sm" data-demo-action="Reject">Reject</button></td></tr><tr><td><div class="row-flex"><span class="avatar avatar-32">TA</span><b>Tanvir Ahmed</b></div></td><td>Class 10 · A</td><td>Interested in programming and robotics</td><td>2 days ago</td><td><button class="btn btn-sm btn-primary" data-demo-action="Approve">Approve</button> <button class="btn btn-sm" data-demo-action="Reject">Reject</button></td></tr><tr><td><div class="row-flex"><span class="avatar avatar-32">MH</span><b>Mehedi Hasan</b></div></td><td>Class 9 · A</td><td>Interested in programming and robotics</td><td>2 days ago</td><td><button class="btn btn-sm btn-primary" data-demo-action="Approve">Approve</button> <button class="btn btn-sm" data-demo-action="Reject">Reject</button></td></tr></tbody></table></div><p class="faint note-sm">Showing 4 records</p>

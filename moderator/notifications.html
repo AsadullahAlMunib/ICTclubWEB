@@ -6,10 +6,11 @@
 <script>try{var t=localStorage.getItem('ict-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <title>Send Notification · ICT Club</title>
 <meta name="description" content="ICT Club — Learn, build, and grow together.">
-<script src="../assets/js/vendor/tailwind-browser.js"></script>
 <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/tailwind.css">
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/app.css">
+
 </head>
 <body data-role="moderator" data-page="notifications.html" data-title="Send Notification" data-prefix="../">
 <div class="shell">
@@ -17,31 +18,33 @@
   <div class="main">
     <div id="topbar"></div>
     <main class="content">
-      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between">
+<div class="page-head-row">
         <div><h1 class="page-title">Send Notification</h1><p class="page-sub">Your latest updates</p></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap"></div>
+        <div class="toolbar"></div>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 14px">
-      <div class="search" style="margin:0"><i data-lucide="search"></i>
-        <input type="search" placeholder="Search…" aria-label="Search" style="width:210px"></div>
-      <select class="input" style="width:auto" aria-label="Filter"><option>All</option><option>Unread</option><option>Read</option></select>
-      <span style="flex:1"></span></div><div class="card card-pad rise rise-1" style="margin-top:18px;max-width:760px"><div class="row-item"><span class="dot" style="background:var(--success)"></span>
-      <div style="flex:1"><b>Robotics Workshop registration confirmed</b><div class="muted" style="font-size:12.5px">28 Dec, 3:00 PM · ICT Lab</div></div>
-      <span class="faint" style="font-size:12px;white-space:nowrap">2 hours ago</span></div><div class="row-item"><span class="dot" style="background:var(--info)"></span>
-      <div style="flex:1"><b>New notice: January session schedule</b><div class="muted" style="font-size:12.5px">Published by Admin</div></div>
-      <span class="faint" style="font-size:12px;white-space:nowrap">Yesterday</span></div><div class="row-item"><span class="dot" style="background:var(--warning)"></span>
-      <div style="flex:1"><b>Your blog post is awaiting approval</b><div class="muted" style="font-size:12.5px">A moderator will review it soon</div></div>
-      <span class="faint" style="font-size:12px;white-space:nowrap">Yesterday</span></div><div class="row-item"><span class="dot" style="background:var(--info)"></span>
-      <div style="flex:1"><b>Programming contest registration is open</b><div class="muted" style="font-size:12.5px">4 Jan · Main Hall</div></div>
-      <span class="faint" style="font-size:12px;white-space:nowrap">3 days ago</span></div></div>
+      <div class="filter-bar">
+      <div class="search m0"><i data-lucide="search"></i>
+        <input type="search" placeholder="Search…" aria-label="Search" class="w-210"></div>
+      <select class="input w-auto" aria-label="Filter"><option>All</option><option>Unread</option><option>Read</option></select>
+      <span class="u-flex1"></span></div><div class="card card-pad rise rise-1" style="margin-top:18px;max-width:760px"><div class="row-item"><span class="dot" style="background:var(--success)"></span>
+      <div class="u-flex1"><b>Robotics Workshop registration confirmed</b><div class="muted fs-125">28 Dec, 3:00 PM · ICT Lab</div></div>
+      <span class="faint nowrap-sm">2 hours ago</span></div><div class="row-item"><span class="dot dot-info"></span>
+      <div class="u-flex1"><b>New notice: January session schedule</b><div class="muted fs-125">Published by Admin</div></div>
+      <span class="faint nowrap-sm">Yesterday</span></div><div class="row-item"><span class="dot" style="background:var(--warning)"></span>
+      <div class="u-flex1"><b>Your blog post is awaiting approval</b><div class="muted fs-125">A moderator will review it soon</div></div>
+      <span class="faint nowrap-sm">Yesterday</span></div><div class="row-item"><span class="dot dot-info"></span>
+      <div class="u-flex1"><b>Programming contest registration is open</b><div class="muted fs-125">4 Jan · Main Hall</div></div>
+      <span class="faint nowrap-sm">3 days ago</span></div></div>
+
     </main>
   </div>
 </div>
-
 <script src="../assets/js/vendor/alpine.min.js" defer></script>
 <script src="../assets/js/vendor/lucide.min.js"></script>
 <script src="../assets/js/demo-data.js"></script>
+<script src="../assets/js/data-layer.js"></script>
 <script src="../assets/js/layout.js"></script>
 <script src="../assets/js/app.js"></script>
+
 </body>
 </html>

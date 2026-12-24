@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+{% include "partials/head.njk" %}
+</head>
+<body data-role="{{ role }}" data-page="{{ pageFile }}" data-title="{{ title }}" data-prefix="../">
+<div class="shell">
+  <div id="sidebar"></div>
+  <div class="main">
+    <div id="topbar"></div>
+    <main class="content">
+{{ content | safe }}
+    </main>
+  </div>
+</div>
+{% include "partials/scripts.njk" %}
+</body>
+</html>

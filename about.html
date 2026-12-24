@@ -6,16 +6,17 @@
 <script>try{var t=localStorage.getItem('ict-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <title>About · ICT Club</title>
 <meta name="description" content="ICT Club — Learn, build, and grow together.">
-<script src="assets/js/vendor/tailwind-browser.js"></script>
 <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/tailwind.css">
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/app.css">
+
 </head>
 <body data-role="guest" data-page="about.html" data-title="About">
 <header class="pub-nav">
   <div class="pub-wrap" style="display:flex;align-items:center;gap:14px;height:60px">
     <a href="index.html" style="display:flex;align-items:center;gap:10px;color:var(--text)">
-      <span class="logo-mark">I</span><b style="font-size:16px">ICT Club</b></a>
+      <span class="logo-mark">I</span><b class="fs-16">ICT Club</b></a>
     <nav class="hidden md:flex" style="gap:4px;margin-left:18px" aria-label="Public">
       <a class="btn btn-ghost btn-sm" href="about.html">About</a>
       <a class="btn btn-ghost btn-sm" href="events.html">Events</a>
@@ -41,6 +42,7 @@
     <a href="faq.html">FAQ</a>
   </nav>
 </header>
+
 <main><section class="pub-wrap" style="padding-top:52px;padding-bottom:8px">
           <span class="eyebrow rise">ICT Club</span>
           <h1 class="rise rise-1" style="font-size:clamp(28px,4.4vw,42px);margin:10px 0 8px;letter-spacing:-.02em">About ICT Club</h1>
@@ -58,24 +60,25 @@
     <h2 style="margin-top:26px">What we value</h2>
     <div class="grid sm:grid-cols-2 gap-4" style="margin-top:12px">
       <div class="card card-pad"><span class="icon-tile"><i data-lucide="hammer"></i></span>
-        <h3 style="margin-top:10px">Build first</h3><p class="sub">Real projects teach more than slides.</p></div>
+        <h3 class="mt-10">Build first</h3><p class="sub">Real projects teach more than slides.</p></div>
       <div class="card card-pad"><span class="icon-tile"><i data-lucide="users"></i></span>
-        <h3 style="margin-top:10px">Help each other</h3><p class="sub">Seniors mentor juniors, alumni mentor everyone.</p></div>
+        <h3 class="mt-10">Help each other</h3><p class="sub">Seniors mentor juniors, alumni mentor everyone.</p></div>
       <div class="card card-pad"><span class="icon-tile"><i data-lucide="shield-check"></i></span>
-        <h3 style="margin-top:10px">Stay honest</h3><p class="sub">Credit work, cite sources, no shortcuts.</p></div>
+        <h3 class="mt-10">Stay honest</h3><p class="sub">Credit work, cite sources, no shortcuts.</p></div>
       <div class="card card-pad"><span class="icon-tile"><i data-lucide="rocket"></i></span>
-        <h3 style="margin-top:10px">Keep shipping</h3><p class="sub">Small finished things beat big unfinished plans.</p></div>
+        <h3 class="mt-10">Keep shipping</h3><p class="sub">Small finished things beat big unfinished plans.</p></div>
     </div>
   </div>
   <div class="card card-pad" style="align-self:start"><h3>At a glance</h3>
-    <div class="row-item"><div style="flex:1">Active members</div><b class="num">148</b></div>
-    <div class="row-item"><div style="flex:1">Alumni mentors</div><b class="num">62</b></div>
-    <div class="row-item"><div style="flex:1">Projects completed</div><b class="num">23</b></div>
-    <div class="row-item"><div style="flex:1">Events this year</div><b class="num">18</b></div>
+    <div class="row-item"><div class="u-flex1">Active members</div><b class="num">148</b></div>
+    <div class="row-item"><div class="u-flex1">Alumni mentors</div><b class="num">62</b></div>
+    <div class="row-item"><div class="u-flex1">Projects completed</div><b class="num">23</b></div>
+    <div class="row-item"><div class="u-flex1">Events this year</div><b class="num">18</b></div>
     <a class="btn btn-primary" href="join.html" style="margin-top:14px;width:100%;justify-content:center">Join the club</a>
   </div>
 </div></section>
 </main>
+
 <footer class="pub">
   <div class="pub-wrap" style="display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between">
     <div><b style="color:var(--text)">ICT Club</b>
@@ -84,7 +87,6 @@
       <a href="about.html">About</a><a href="committee.html">Committee</a>
       <a href="events.html">Events</a><a href="blog.html">Blog</a>
       <a href="contact.html">Contact</a><a href="faq.html">FAQ</a>
-      <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>
     </nav>
   </div>
 </footer>
@@ -92,7 +94,9 @@
 <script src="assets/js/vendor/alpine.min.js" defer></script>
 <script src="assets/js/vendor/lucide.min.js"></script>
 <script src="assets/js/demo-data.js"></script>
+<script src="assets/js/data-layer.js"></script>
 <script src="assets/js/layout.js"></script>
 <script src="assets/js/app.js"></script>
+
 </body>
 </html>

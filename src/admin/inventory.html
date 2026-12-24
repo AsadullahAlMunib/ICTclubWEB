@@ -1,0 +1,17 @@
+---
+layout: layouts/dashboard.njk
+title: "Inventory"
+role: admin
+pageFile: inventory.html
+prefix: "../"
+permalink: "admin/inventory.html"
+---
+<div class="page-head-row">
+        <div><h1 class="page-title">Inventory</h1><p class="page-sub">Club equipment and availability</p></div>
+        <div class="toolbar"></div>
+      </div>
+      <div class="filter-bar">
+      <div class="search m0"><i data-lucide="search"></i>
+        <input type="search" placeholder="Search…" aria-label="Search" class="w-210"></div>
+      <select class="input w-auto" aria-label="Filter"><option>All</option><option>Electronics</option><option>Tools</option><option>AV</option></select>
+      <span class="u-flex1"></span><button class="btn btn-primary" data-demo-action="Add item"><i data-lucide="plus"></i>Add item</button></div><div class="table-wrap rise rise-1"><table class="tbl"><thead><tr><th>Item</th><th>Category</th><th>Total</th><th>Availability</th><th>Status</th></tr></thead><tbody><tr><td><b>Arduino Uno R3</b></td><td>Electronics</td><td>18</td><td>12 available</td><td><span class="badge badge-success">OK</span></td></tr><tr><td><b>Ultrasonic sensor HC-SR04</b></td><td>Electronics</td><td>40</td><td>31 available</td><td><span class="badge badge-success">OK</span></td></tr><tr><td><b>Soldering iron</b></td><td>Tools</td><td>6</td><td>2 available</td><td><span class="badge badge-warning">Low</span></td></tr><tr><td><b>Projector</b></td><td>AV</td><td>1</td><td>In use</td><td><span class="badge badge-info">Busy</span></td></tr></tbody></table></div><p class="faint note-sm">Showing 4 records</p>

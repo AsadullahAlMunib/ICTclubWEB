@@ -1,0 +1,25 @@
+---
+layout: layouts/public.njk
+title: "Register"
+pageFile: register.html
+prefix: ""
+permalink: "register.html"
+---
+<main>
+<section class="section pub-wrap">
+<div class="card card-pad" style="max-width:480px;margin:0 auto">
+  <h3 style="font-size:18px">Create your account</h3>
+  <p class="sub">After registering, a moderator approves your membership.</p>
+  <form onsubmit="event.preventDefault();location.href='guest/index.html'">
+    <label class="lbl mt-16">Full name</label><input class="input" required>
+    <label class="lbl mt-14">Email</label><input class="input" type="email" required>
+    <label class="lbl mt-14">Password</label>
+    <input class="input" type="password" required minlength="8">
+    <p class="faint" style="font-size:12px;margin:6px 0 0">At least 8 characters.</p>
+    <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center;min-height:44px;margin-top:18px">
+      Create account</button>
+  </form>
+  <p class="muted" style="text-align:center;margin:16px 0 0;font-size:13px">
+    Already a member? <a href="login.html">Log in</a></p>
+</div></section>
+</main>

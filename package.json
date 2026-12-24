@@ -1,0 +1,17 @@
+{
+  "name": "ict-club-web",
+  "private": true,
+  "version": "0.4.0",
+  "description": "ICT Club public site and role dashboards (Eleventy + Tailwind build, GitHub Pages).",
+  "scripts": {
+    "build:css": "tailwindcss -i assets/css/tailwind-input.css -o assets/css/tailwind.css --minify",
+    "build:seed": "node data/build-seed.mjs",
+    "build": "npm run build:css && npm run build:seed && eleventy && node scripts/sync-root.mjs",
+    "serve": "eleventy --serve",
+    "test": "node --test backend/tests/*.test.js"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.0.0",
+    "@tailwindcss/cli": "4.3.5"
+  }
+}

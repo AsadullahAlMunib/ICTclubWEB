@@ -27,3 +27,8 @@ Open `login.html`, pick a role, and enter that role's dashboard.
 This is a design preview — real sign-in starts when the backend is connected.
 
 Old PHP site is preserved on branch `backup/old-php-site-2026-12-24`.
+
+
+## Build
+
+Eleventy + Tailwind build; see [docs/BUILD.md](docs/BUILD.md). Run `npm install` then `npm run build`.

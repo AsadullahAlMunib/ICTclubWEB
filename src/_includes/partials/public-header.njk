@@ -1,0 +1,29 @@
+<header class="pub-nav">
+  <div class="pub-wrap" style="display:flex;align-items:center;gap:14px;height:60px">
+    <a href="index.html" style="display:flex;align-items:center;gap:10px;color:var(--text)">
+      <span class="logo-mark">I</span><b class="fs-16">ICT Club</b></a>
+    <nav class="hidden md:flex" style="gap:4px;margin-left:18px" aria-label="Public">
+      <a class="btn btn-ghost btn-sm" href="about.html">About</a>
+      <a class="btn btn-ghost btn-sm" href="events.html">Events</a>
+      <a class="btn btn-ghost btn-sm" href="projects.html">Projects</a>
+      <a class="btn btn-ghost btn-sm" href="blog.html">Blog</a>
+      <a class="btn btn-ghost btn-sm" href="notices.html">Notices</a>
+      <a class="btn btn-ghost btn-sm" href="alumni.html">Alumni</a>
+    </nav>
+    <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+      <button class="icon-btn" onclick="toggleTheme()" aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+      <a class="btn" href="login.html">Log in</a>
+      <a class="btn btn-primary" href="join.html">Join us</a>
+      <button class="icon-btn pub-menu-btn" onclick="togglePublicMenu(this)"
+              aria-label="Open menu" aria-expanded="false" aria-controls="pub-drawer">
+        <i data-lucide="menu"></i></button>
+    </div>
+  </div>
+  <nav id="pub-drawer" class="pub-drawer" aria-label="Mobile" hidden>
+    <a href="about.html">About</a><a href="events.html">Events</a>
+    <a href="projects.html">Projects</a><a href="blog.html">Blog</a>
+    <a href="notices.html">Notices</a><a href="alumni.html">Alumni</a>
+    <a href="committee.html">Committee</a><a href="contact.html">Contact</a>
+    <a href="faq.html">FAQ</a>
+  </nav>
+</header>

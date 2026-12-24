@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem('ict-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <title>Guest Dashboard · ICT Club</title>
-<meta name="description" content="ICT Club — Learn, build, and grow together।">
-<script src="../assets/js/vendor/tailwind-browser.js"></script>
+<meta name="description" content="ICT Club — Learn, build, and grow together.">
 <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/tailwind.css">
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/app.css">
+
 </head>
 <body data-role="guest" data-page="index.html" data-title="Guest Dashboard" data-prefix="../">
 <div class="shell">
@@ -17,10 +18,10 @@
   <div class="main">
     <div id="topbar"></div>
     <main class="content">
-      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between">
+<div class="page-head-row">
         <div><h1 class="page-title">Guest Dashboard</h1>
         <p class="page-sub">Application status and public information</p></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap"></div>
+        <div class="toolbar"></div>
       </div>
       
 <div class="card card-pad rise" style="margin-top:20px;max-width:640px">
@@ -53,14 +54,16 @@ document.getElementById('events-body').innerHTML = DEMO.events.map(e =>
    <td><span class="badge ${badge(e.status)}">${label(e.status)}</span></td></tr>`).join('');
 });
 </script>
+
     </main>
   </div>
 </div>
-
 <script src="../assets/js/vendor/alpine.min.js" defer></script>
 <script src="../assets/js/vendor/lucide.min.js"></script>
 <script src="../assets/js/demo-data.js"></script>
+<script src="../assets/js/data-layer.js"></script>
 <script src="../assets/js/layout.js"></script>
 <script src="../assets/js/app.js"></script>
+
 </body>
 </html>

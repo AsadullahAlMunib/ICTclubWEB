@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+{% include "partials/head.njk" %}
+</head>
+<body data-role="guest" data-page="{{ pageFile }}" data-title="{{ title }}">
+{% include "partials/public-header.njk" %}
+{{ content | safe }}
+{% include "partials/public-footer.njk" %}
+{% include "partials/scripts.njk" %}
+</body>
+</html>

@@ -1,0 +1,27 @@
+---
+layout: layouts/dashboard.njk
+title: "Member ID Cards"
+role: admin
+pageFile: id-cards.html
+prefix: "../"
+permalink: "admin/id-cards.html"
+---
+<div class="page-head-row">
+        <div><h1 class="page-title">Member ID Cards</h1><p class="page-sub">Member ID Cards</p></div>
+        <div class="toolbar"></div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-4" style="margin-top:18px">
+          <div class="card card-pad" style="max-width:420px">
+            <div style="display:flex;gap:12px;align-items:center">
+              <span class="logo-mark">I</span><div><b>ICT Club</b>
+              <div class="faint" style="font-size:12px">Member ID Card</div></div></div>
+            <div style="display:flex;gap:14px;align-items:center;margin-top:18px">
+              <span class="avatar" style="width:56px;height:56px;font-size:19px">TA</span>
+              <div><b class="fs-16">Tanvir Ahmed</b>
+                <div class="muted fs-125">Class 10 · A · Roll 12<br>Member since 2024 · ID ICT-2024-012</div></div>
+            </div></div>
+          <div class="card card-pad"><h3>Generate cards</h3>
+            <p class="sub">Print-ready ID cards for all active members, with QR verification.</p>
+            <button class="btn btn-primary mt-14" data-demo-action="Generate ID cards">
+              Generate for 148 members</button></div>
+        </div>

@@ -6,16 +6,17 @@
 <script>try{var t=localStorage.getItem('ict-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <title>Join · ICT Club</title>
 <meta name="description" content="ICT Club — Learn, build, and grow together.">
-<script src="assets/js/vendor/tailwind-browser.js"></script>
 <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/tailwind.css">
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/app.css">
+
 </head>
 <body data-role="guest" data-page="join.html" data-title="Join">
 <header class="pub-nav">
   <div class="pub-wrap" style="display:flex;align-items:center;gap:14px;height:60px">
     <a href="index.html" style="display:flex;align-items:center;gap:10px;color:var(--text)">
-      <span class="logo-mark">I</span><b style="font-size:16px">ICT Club</b></a>
+      <span class="logo-mark">I</span><b class="fs-16">ICT Club</b></a>
     <nav class="hidden md:flex" style="gap:4px;margin-left:18px" aria-label="Public">
       <a class="btn btn-ghost btn-sm" href="about.html">About</a>
       <a class="btn btn-ghost btn-sm" href="events.html">Events</a>
@@ -41,6 +42,7 @@
     <a href="faq.html">FAQ</a>
   </nav>
 </header>
+
 <main><section class="pub-wrap" style="padding-top:52px;padding-bottom:8px">
           <span class="eyebrow rise">ICT Club</span>
           <h1 class="rise rise-1" style="font-size:clamp(28px,4.4vw,42px);margin:10px 0 8px;letter-spacing:-.02em">Join ICT Club</h1>
@@ -52,24 +54,24 @@
     <form class="card card-pad" onsubmit="event.preventDefault();toast('Application received')">
       <h3>Membership application</h3>
       <p class="sub">A moderator reviews every application within 2–3 days.</p>
-      <label class="lbl" style="margin-top:16px">Full name</label>
+      <label class="lbl mt-16">Full name</label>
       <input class="input" required placeholder="Your name">
       <div class="grid sm:grid-cols-2 gap-4">
-        <div><label class="lbl" style="margin-top:14px">Email</label>
+        <div><label class="lbl mt-14">Email</label>
           <input class="input" type="email" required placeholder="you@mail.com"></div>
-        <div><label class="lbl" style="margin-top:14px">Phone</label>
+        <div><label class="lbl mt-14">Phone</label>
           <input class="input" type="tel" placeholder="+880 1XXX-XXXXXX"></div>
-        <div><label class="lbl" style="margin-top:14px">Class</label>
+        <div><label class="lbl mt-14">Class</label>
           <select class="input"><option>Class 7</option><option>Class 8</option>
           <option>Class 9</option><option selected>Class 10</option><option>Alumni</option></select></div>
-        <div><label class="lbl" style="margin-top:14px">Section / roll</label>
+        <div><label class="lbl mt-14">Section / roll</label>
           <input class="input" placeholder="A · 12"></div>
       </div>
-      <label class="lbl" style="margin-top:14px">Interests</label>
+      <label class="lbl mt-14">Interests</label>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
         <span class="tag">Programming</span><span class="tag">Robotics</span>
         <span class="tag">Web</span><span class="tag">AI</span><span class="tag">Design</span></div>
-      <label class="lbl" style="margin-top:14px">Why do you want to join?</label>
+      <label class="lbl mt-14">Why do you want to join?</label>
       <textarea class="input" rows="4" placeholder="Tell us briefly…"></textarea>
       <button class="btn btn-primary" type="submit" style="margin-top:18px;min-height:44px;padding:10px 24px">
         <i data-lucide="send"></i>Submit application</button>
@@ -84,6 +86,7 @@
   </div>
 </div></section>
 </main>
+
 <footer class="pub">
   <div class="pub-wrap" style="display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between">
     <div><b style="color:var(--text)">ICT Club</b>
@@ -92,7 +95,6 @@
       <a href="about.html">About</a><a href="committee.html">Committee</a>
       <a href="events.html">Events</a><a href="blog.html">Blog</a>
       <a href="contact.html">Contact</a><a href="faq.html">FAQ</a>
-      <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>
     </nav>
   </div>
 </footer>
@@ -100,7 +102,9 @@
 <script src="assets/js/vendor/alpine.min.js" defer></script>
 <script src="assets/js/vendor/lucide.min.js"></script>
 <script src="assets/js/demo-data.js"></script>
+<script src="assets/js/data-layer.js"></script>
 <script src="assets/js/layout.js"></script>
 <script src="assets/js/app.js"></script>
+
 </body>
 </html>

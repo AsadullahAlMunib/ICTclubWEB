@@ -1,0 +1,10 @@
+@import "tailwindcss";
+@source "../../*.html";
+@source "../../admin";
+@source "../../moderator";
+@source "../../teacher";
+@source "../../member";
+@source "../../alumni";
+@source "../../guest";
+@source "../js/layout.js";
+@source "../js/app.js";

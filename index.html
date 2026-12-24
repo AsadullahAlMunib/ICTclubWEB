@@ -4,21 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem('ict-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
-<title>ICT Club — Learn, build, and grow together</title>
-<link rel="manifest" href="manifest.webmanifest">
+<title>ICT Club · ICT Club</title>
+<meta name="description" content="ICT Club — Learn, build, and grow together.">
 <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
-<meta name="description" content="Official ICT Club website: events, projects, blog, notices and membership.">
-
-<script src="assets/js/vendor/tailwind-browser.js"></script>
+<link rel="stylesheet" href="assets/css/tailwind.css">
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/app.css">
-</head>
-<body data-role="guest" data-page="index.html" data-title="Home">
 
+</head>
+<body data-role="guest" data-page="index.html" data-title="ICT Club">
 <header class="pub-nav">
   <div class="pub-wrap" style="display:flex;align-items:center;gap:14px;height:60px">
     <a href="index.html" style="display:flex;align-items:center;gap:10px;color:var(--text)">
-      <span class="logo-mark">I</span><b style="font-size:16px">ICT Club</b></a>
+      <span class="logo-mark">I</span><b class="fs-16">ICT Club</b></a>
     <nav class="hidden md:flex" style="gap:4px;margin-left:18px" aria-label="Public">
       <a class="btn btn-ghost btn-sm" href="about.html">About</a>
       <a class="btn btn-ghost btn-sm" href="events.html">Events</a>
@@ -78,10 +76,10 @@
           <div style="padding:18px">
             <div style="display:flex;justify-content:space-between;align-items:center">
               <b>My Dashboard</b><span class="badge badge-success">Attendance 92%</span></div>
-            <div class="grid grid-cols-3 gap-3" style="margin-top:14px">
-              <div class="card card-pad" style="padding:12px"><div class="faint" style="font-size:11px">EVENTS</div><b style="font-size:20px">3</b></div>
-              <div class="card card-pad" style="padding:12px"><div class="faint" style="font-size:11px">BADGES</div><b style="font-size:20px">7</b></div>
-              <div class="card card-pad" style="padding:12px"><div class="faint" style="font-size:11px">COURSES</div><b style="font-size:20px">2</b></div>
+            <div class="grid grid-cols-3 gap-3 mt-14">
+              <div class="card card-pad" style="padding:12px"><div class="faint fs-11">EVENTS</div><b style="font-size:20px">3</b></div>
+              <div class="card card-pad" style="padding:12px"><div class="faint fs-11">BADGES</div><b style="font-size:20px">7</b></div>
+              <div class="card card-pad" style="padding:12px"><div class="faint fs-11">COURSES</div><b style="font-size:20px">2</b></div>
             </div>
             <svg viewBox="0 0 520 130" style="width:100%;height:auto;margin-top:14px">
               <path d="M8 104 L92 88 L176 94 L260 64 L344 52 L428 30 L512 18 L512 122 L8 122 Z" fill="var(--info-bg)"/>
@@ -98,23 +96,23 @@
     </div>
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4 rise rise-4" style="margin-top:52px;text-align:left">
       <div class="card card-pad metric"><span class="icon-tile tile-blue"><i data-lucide="users"></i></span>
-        <div class="value num" style="margin-top:10px"><span data-count="148">0</span></div>
+        <div class="value num mt-10"><span data-count="148">0</span></div>
         <div class="hint">Active members across 6 classes</div></div>
       <div class="card card-pad metric"><span class="icon-tile tile-green"><i data-lucide="graduation-cap"></i></span>
-        <div class="value num" style="margin-top:10px"><span data-count="62">0</span></div>
+        <div class="value num mt-10"><span data-count="62">0</span></div>
         <div class="hint">Alumni connected as mentors</div></div>
       <div class="card card-pad metric"><span class="icon-tile tile-orange"><i data-lucide="folder-kanban"></i></span>
-        <div class="value num" style="margin-top:10px"><span data-count="23">0</span></div>
+        <div class="value num mt-10"><span data-count="23">0</span></div>
         <div class="hint">Projects completed — robotics, web, AI</div></div>
       <div class="card card-pad metric"><span class="icon-tile tile-amber"><i data-lucide="calendar-days"></i></span>
-        <div class="value num" style="margin-top:10px"><span data-count="18">0</span></div>
+        <div class="value num mt-10"><span data-count="18">0</span></div>
         <div class="hint">Events this year, workshops and contests</div></div>
     </div>
   </section>
 
   <section class="section pub-wrap reveal">
     <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
-      <div><h2>Upcoming events</h2><p class="muted" style="margin:0">Open for registration now</p></div>
+      <div><h2>Upcoming events</h2><p class="muted m0">Open for registration now</p></div>
       <a class="btn" href="events.html">All events <i data-lucide="arrow-right"></i></a>
     </div>
     <div class="grid md:grid-cols-3 gap-4" id="home-events" style="margin-top:18px"></div>
@@ -122,19 +120,19 @@
 
   <section class="section pub-wrap reveal">
     <h2>What we do</h2>
-    <p class="muted" style="margin:0">Four tracks, all year round</p>
+    <p class="muted m0">Four tracks, all year round</p>
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4" style="margin-top:18px">
       <div class="card card-pad hover-lift"><span class="icon-tile tile-blue"><i data-lucide="code-2"></i></span>
-        <h3 style="margin-top:10px">Programming</h3>
+        <h3 class="mt-10">Programming</h3>
         <p class="sub">Python, C and regular competitive-programming practice and contests.</p></div>
       <div class="card card-pad hover-lift"><span class="icon-tile tile-orange"><i data-lucide="bot"></i></span>
-        <h3 style="margin-top:10px">Robotics</h3>
+        <h3 class="mt-10">Robotics</h3>
         <p class="sub">Line followers, smart devices and hands-on electronics with Arduino.</p></div>
       <div class="card card-pad hover-lift"><span class="icon-tile tile-green"><i data-lucide="globe"></i></span>
-        <h3 style="margin-top:10px">Web Development</h3>
+        <h3 class="mt-10">Web Development</h3>
         <p class="sub">From HTML, CSS and JavaScript to publishing your own website.</p></div>
       <div class="card card-pad hover-lift"><span class="icon-tile tile-amber"><i data-lucide="brain-circuit"></i></span>
-        <h3 style="margin-top:10px">AI & Data</h3>
+        <h3 class="mt-10">AI & Data</h3>
         <p class="sub">Machine-learning concepts, using AI tools well, and small projects.</p></div>
     </div>
   </section>
@@ -154,7 +152,7 @@
 
   <section class="section pub-wrap reveal">
     <div class="cta-band">
-      <h2 style="margin:0">Want to join the club?</h2>
+      <h2 class="m0">Want to join the club?</h2>
       <p style="max-width:520px;margin:8px auto 18px;opacity:.92">
         Apply and a moderator will review and get back to you. No prior experience needed —
         curiosity is enough.</p>
@@ -163,6 +161,32 @@
     </div>
   </section>
 </main>
+<script>
+document.getElementById('home-events').innerHTML = DEMO.events.filter(e => e.status === 'published').slice(0,3).map(e => {
+  const [day, mon] = e.date.split(' ');
+  return `<article class="card card-pad hover-lift">
+    <div style="display:flex;gap:14px">
+      <div class="date-block"><b>${day}</b><span>${mon}</span></div>
+      <div style="min-width:0"><span class="tag">${e.tag}</span>
+        <h3 style="margin-top:7px">${e.title}</h3>
+        <p class="sub" style="margin-top:4px">${e.date.split(',')[1] || ''} · ${e.venue}<br>Seats filled ${e.seats}</p>
+      </div>
+    </div>
+    <a class="btn btn-sm mt-16" href="event-details.html">Details <i data-lucide="arrow-right"></i></a>
+  </article>`;}).join('');
+document.getElementById('home-blog').innerHTML = DEMO.blog.map(b => `
+  <article class="row-item"><div>
+    <span class="tag">${b.tag}</span>
+    <div style="font-weight:650;margin-top:5px"><a href="blog-post.html" style="color:var(--text)">${b.title}</a></div>
+    <div class="faint fs-125">${b.author} · ${b.when}</div>
+  </div></article>`).join('');
+document.getElementById('home-notices').innerHTML = DEMO.notices.map(n => `
+  <div class="row-item"><span class="dot" style="background:var(--accent)"></span><div>
+    <div style="font-weight:600">${n.title} ${n.pinned ? '<span class="badge badge-info">Pinned</span>' : ''}</div>
+    <div class="faint fs-125">${n.when} · ${n.audience}</div>
+  </div></div>`).join('');
+if (window.lucide) lucide.createIcons();
+</script>
 
 <footer class="pub">
   <div class="pub-wrap" style="display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between">
@@ -179,33 +203,9 @@
 <script src="assets/js/vendor/alpine.min.js" defer></script>
 <script src="assets/js/vendor/lucide.min.js"></script>
 <script src="assets/js/demo-data.js"></script>
+<script src="assets/js/data-layer.js"></script>
 <script src="assets/js/layout.js"></script>
 <script src="assets/js/app.js"></script>
-<script>
-document.getElementById('home-events').innerHTML = DEMO.events.filter(e => e.status === 'published').slice(0,3).map(e => {
-  const [day, mon] = e.date.split(' ');
-  return `<article class="card card-pad hover-lift">
-    <div style="display:flex;gap:14px">
-      <div class="date-block"><b>${day}</b><span>${mon}</span></div>
-      <div style="min-width:0"><span class="tag">${e.tag}</span>
-        <h3 style="margin-top:7px">${e.title}</h3>
-        <p class="sub" style="margin-top:4px">${e.date.split(',')[1] || ''} · ${e.venue}<br>Seats filled ${e.seats}</p>
-      </div>
-    </div>
-    <a class="btn btn-sm" style="margin-top:16px" href="event-details.html">Details <i data-lucide="arrow-right"></i></a>
-  </article>`;}).join('');
-document.getElementById('home-blog').innerHTML = DEMO.blog.map(b => `
-  <article class="row-item"><div>
-    <span class="tag">${b.tag}</span>
-    <div style="font-weight:650;margin-top:5px"><a href="blog-post.html" style="color:var(--text)">${b.title}</a></div>
-    <div class="faint" style="font-size:12.5px">${b.author} · ${b.when}</div>
-  </div></article>`).join('');
-document.getElementById('home-notices').innerHTML = DEMO.notices.map(n => `
-  <div class="row-item"><span class="dot" style="background:var(--accent)"></span><div>
-    <div style="font-weight:600">${n.title} ${n.pinned ? '<span class="badge badge-info">Pinned</span>' : ''}</div>
-    <div class="faint" style="font-size:12.5px">${n.when} · ${n.audience}</div>
-  </div></div>`).join('');
-if (window.lucide) lucide.createIcons();
-</script>
+
 </body>
 </html>

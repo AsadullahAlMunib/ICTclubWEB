@@ -1,0 +1,31 @@
+---
+layout: layouts/dashboard.njk
+title: "Theme"
+role: admin
+pageFile: theme.html
+prefix: "../"
+permalink: "admin/theme.html"
+---
+<div class="page-head-row">
+        <div><h1 class="page-title">Theme</h1><p class="page-sub">Theme</p></div>
+        <div class="toolbar"></div>
+      </div>
+      <div class="card card-pad rise rise-1 lead-block"><h3>Theme</h3><div class="row-item" x-data="{on:false}">
+          <div class="u-flex1"><b>Dark mode</b><div class="muted fs-125">Use the dark theme across the site</div></div>
+          <button type="button" class="btn btn-sm" :class="on ? 'btn-primary' : ''"
+                  @click="on=!on;toast(on?'Turned on':'Turned off')"
+                  x-text="on ? 'On' : 'Off'"></button></div><div class="row-item" x-data="{on:false}">
+          <div class="u-flex1"><b>Compact sidebar</b><div class="muted fs-125">Narrower navigation with icons only</div></div>
+          <button type="button" class="btn btn-sm" :class="on ? 'btn-primary' : ''"
+                  @click="on=!on;toast(on?'Turned on':'Turned off')"
+                  x-text="on ? 'On' : 'Off'"></button></div><div class="row-item" x-data="{on:false}">
+          <div class="u-flex1"><b>Reduce animations</b><div class="muted fs-125">Turn off micro-animations</div></div>
+          <button type="button" class="btn btn-sm" :class="on ? 'btn-primary' : ''"
+                  @click="on=!on;toast(on?'Turned on':'Turned off')"
+                  x-text="on ? 'On' : 'Off'"></button></div></div><form class="card card-pad rise rise-1 lead-block"
+      onsubmit="event.preventDefault();toast('Saved')">
+      <label class="lbl mt-14">Accent colour</label><select class="input"><option>Orange (default)</option><option>Blue</option><option>Green</option><option>Purple</option></select><label class="lbl mt-14">Primary colour</label><select class="input"><option>Blue (default)</option><option>Teal</option><option>Indigo</option></select>
+      <div style="display:flex;gap:8px;margin-top:20px;flex-wrap:wrap">
+        <button class="btn btn-primary" type="submit"><i data-lucide="check"></i>Save changes</button>
+        <button class="btn" type="reset">Reset</button>
+      </div><p class="faint" style="font-size:12.5px;margin-top:14px">Colour changes apply after saving.</p></form>

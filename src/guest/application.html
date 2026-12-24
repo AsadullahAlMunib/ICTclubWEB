@@ -1,0 +1,22 @@
+---
+layout: layouts/dashboard.njk
+title: "My Application"
+role: guest
+pageFile: application.html
+prefix: "../"
+permalink: "guest/application.html"
+---
+<div class="page-head-row">
+        <div><h1 class="page-title">My Application</h1><p class="page-sub">Your join application status</p></div>
+        <div class="toolbar"></div>
+      </div>
+      
+<div class="card card-pad rise" style="margin-top:18px;max-width:640px">
+  <span class="badge badge-warning">Under review</span>
+  <h3 style="margin-top:12px;font-size:17px">Your join application has been received</h3>
+  <p class="muted" style="margin:6px 0 14px">A moderator will review it within 2–3 days.
+  You will get a notification here and by email.</p>
+  <div class="progress"><i style="width:55%"></i></div>
+  <div style="display:flex;justify-content:space-between;margin-top:8px" class="faint">
+    <span>Submitted ✓</span><span>Under review…</span><span>Approval</span></div>
+</div>

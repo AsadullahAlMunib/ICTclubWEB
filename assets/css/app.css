@@ -374,3 +374,21 @@ strong,b{font-weight:700}
 .login-art h2,.login-art b{color:#fff}
 .pub-nav b{white-space:nowrap}
 @media(max-width:480px){.pub-nav .btn{padding:7px 10px;font-size:13px}}
+
+/* Phase 2 component classes (extracted from repeated inline styles) */
+.u-flex1{flex:1}.toolbar{display:flex;gap:8px;flex-wrap:wrap}
+.page-head-row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between}
+.fs-125{font-size:12.5px}.w-auto{width:auto}.m0{margin:0}.w-210{width:210px}
+.note-sm{font-size:12.5px;margin-top:10px}
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 14px}
+.fs-11{font-size:11px}.mt-14{margin-top:14px}.mt-16{margin-top:16px}.mt-10{margin-top:10px}
+.avatar-32{width:32px;height:32px;font-size:12px}
+.row-flex{display:flex;gap:10px;align-items:center}
+.between{display:flex;justify-content:space-between}
+.nowrap-sm{font-size:12px;white-space:nowrap}
+.fs-22{font-size:22px}.fs-16{font-size:16px}.pad-14{padding:14px}
+.lead-block{max-width:640px;margin-top:18px}
+.dot-info{background:var(--info)}
+.quick-label{font-weight:650;margin-top:9px;font-size:13.5px}
+.stat-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+.card-link{color:var(--text);padding:14px}

@@ -6,10 +6,11 @@
 <script>try{var t=localStorage.getItem('ict-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <title>QR Attendance · ICT Club</title>
 <meta name="description" content="ICT Club — Learn, build, and grow together.">
-<script src="../assets/js/vendor/tailwind-browser.js"></script>
 <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/tailwind.css">
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/app.css">
+
 </head>
 <body data-role="admin" data-page="qr-attendance.html" data-title="QR Attendance" data-prefix="../">
 <div class="shell">
@@ -17,33 +18,35 @@
   <div class="main">
     <div id="topbar"></div>
     <main class="content">
-      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between">
+<div class="page-head-row">
         <div><h1 class="page-title">QR Attendance</h1><p class="page-sub">Scan-to-check-in for sessions</p></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap"></div>
+        <div class="toolbar"></div>
       </div>
       <div class="grid lg:grid-cols-2 gap-4" style="margin-top:18px">
           <div class="card card-pad" style="text-align:center;padding:30px 20px">
             <span class="icon-tile" style="width:64px;height:64px;border-radius:16px">
               <i data-lucide="qr-code" style="width:34px;height:34px"></i></span>
-            <h3 style="margin-top:14px">Session QR code</h3>
+            <h3 class="mt-14">Session QR code</h3>
             <p class="sub">Members scan this at the door. The code refreshes every session
             so screenshots cannot be reused.</p>
-            <button class="btn btn-primary" style="margin-top:16px" data-demo-action="Generate QR">
+            <button class="btn btn-primary mt-16" data-demo-action="Generate QR">
               Generate today's QR</button></div>
           <div class="card card-pad"><h3>Checked in today</h3><p class="sub">Today's session</p>
-            <div class="row-item"><div style="flex:1">Farhana Rahman</div><span class="faint">3:02 PM</span></div>
-            <div class="row-item"><div style="flex:1">Tanvir Ahmed</div><span class="faint">3:05 PM</span></div>
-            <div class="row-item"><div style="flex:1">Mehedi Hasan</div><span class="faint">3:11 PM</span></div>
-            <p class="faint" style="font-size:12.5px;margin-top:10px">3 of 148 checked in</p></div>
+            <div class="row-item"><div class="u-flex1">Farhana Rahman</div><span class="faint">3:02 PM</span></div>
+            <div class="row-item"><div class="u-flex1">Tanvir Ahmed</div><span class="faint">3:05 PM</span></div>
+            <div class="row-item"><div class="u-flex1">Mehedi Hasan</div><span class="faint">3:11 PM</span></div>
+            <p class="faint note-sm">3 of 148 checked in</p></div>
         </div>
+
     </main>
   </div>
 </div>
-
 <script src="../assets/js/vendor/alpine.min.js" defer></script>
 <script src="../assets/js/vendor/lucide.min.js"></script>
 <script src="../assets/js/demo-data.js"></script>
+<script src="../assets/js/data-layer.js"></script>
 <script src="../assets/js/layout.js"></script>
 <script src="../assets/js/app.js"></script>
+
 </body>
 </html>

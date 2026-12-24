@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem('ict-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <title>Teacher Dashboard · ICT Club</title>
-<meta name="description" content="ICT Club — Learn, build, and grow together।">
-<script src="../assets/js/vendor/tailwind-browser.js"></script>
+<meta name="description" content="ICT Club — Learn, build, and grow together.">
 <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/tailwind.css">
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/app.css">
+
 </head>
 <body data-role="teacher" data-page="index.html" data-title="Teacher Dashboard" data-prefix="../">
 <div class="shell">
@@ -17,10 +18,10 @@
   <div class="main">
     <div id="topbar"></div>
     <main class="content">
-      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between">
+<div class="page-head-row">
         <div><h1 class="page-title">Teacher Dashboard</h1>
         <p class="page-sub">Courses, exams and student progress</p></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-primary" href="courses.html"><i data-lucide="plus"></i>New course</a></div>
+        <div class="toolbar"><a class="btn btn-primary" href="courses.html"><i data-lucide="plus"></i>New course</a></div>
       </div>
       <div class="grid grid-cols-2 xl:grid-cols-4 gap-4" style="margin:20px 0"><div class="card card-pad metric rise ">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
@@ -47,21 +48,21 @@
           <i data-lucide="inbox" style="width:18px;height:18px"></i></span></div>
       <div class="value num">4</div>
       <div class="hint">2 close to finishing</div></div></div><h3 style="margin:22px 0 10px">Quick actions</h3>
-    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"><a class="card card-pad hover-lift" href="courses.html" style="color:var(--text);padding:14px">
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"><a class="card card-pad hover-lift" href="courses.html" class="card-link">
       <span class="icon-tile"><i data-lucide="book-open"></i></span>
-      <div style="font-weight:650;margin-top:9px;font-size:13.5px">Courses</div></a><a class="card card-pad hover-lift" href="assignments.html" style="color:var(--text);padding:14px">
+      <div class="quick-label">Courses</div></a><a class="card card-pad hover-lift" href="assignments.html" class="card-link">
       <span class="icon-tile"><i data-lucide="file-text"></i></span>
-      <div style="font-weight:650;margin-top:9px;font-size:13.5px">Assignments</div></a><a class="card card-pad hover-lift" href="exams.html" style="color:var(--text);padding:14px">
+      <div class="quick-label">Assignments</div></a><a class="card card-pad hover-lift" href="exams.html" class="card-link">
       <span class="icon-tile"><i data-lucide="file-question"></i></span>
-      <div style="font-weight:650;margin-top:9px;font-size:13.5px">Exams</div></a><a class="card card-pad hover-lift" href="students.html" style="color:var(--text);padding:14px">
+      <div class="quick-label">Exams</div></a><a class="card card-pad hover-lift" href="students.html" class="card-link">
       <span class="icon-tile"><i data-lucide="users"></i></span>
-      <div style="font-weight:650;margin-top:9px;font-size:13.5px">Students</div></a><a class="card card-pad hover-lift" href="question-bank.html" style="color:var(--text);padding:14px">
+      <div class="quick-label">Students</div></a><a class="card card-pad hover-lift" href="question-bank.html" class="card-link">
       <span class="icon-tile"><i data-lucide="database"></i></span>
-      <div style="font-weight:650;margin-top:9px;font-size:13.5px">Questions</div></a><a class="card card-pad hover-lift" href="analytics.html" style="color:var(--text);padding:14px">
+      <div class="quick-label">Questions</div></a><a class="card card-pad hover-lift" href="analytics.html" class="card-link">
       <span class="icon-tile"><i data-lucide="bar-chart-3"></i></span>
-      <div style="font-weight:650;margin-top:9px;font-size:13.5px">Analytics</div></a></div><div class="grid lg:grid-cols-3 gap-4" style="margin-top:16px"><div class="lg:col-span-2">
+      <div class="quick-label">Analytics</div></a></div><div class="grid lg:grid-cols-3 gap-4 mt-16"><div class="lg:col-span-2">
 <div class="card card-pad rise rise-2"><h3>My courses</h3><p class="sub">Progress at a glance</p>
-<div id="courses" style="margin-top:10px"></div></div>
+<div id="courses" class="mt-10"></div></div>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
 document.getElementById('courses').innerHTML = DEMO.courses.map(c =>
@@ -83,10 +84,10 @@ document.getElementById('activity').innerHTML = DEMO.activity.map(a =>
    <div><div>${a.text}</div><div class="faint" style="font-size:12px">${a.when}</div></div></div>`).join('');
 });
 </script></div></div>
-<div class="grid lg:grid-cols-3 gap-4" style="margin-top:16px">
+<div class="grid lg:grid-cols-3 gap-4 mt-16">
   <div class="card card-pad rise rise-3">
     <h3>To-do</h3><p class="sub">Today's short list</p>
-    <div style="margin-top:10px" x-data="{done:[false,false,false]}">
+    <div class="mt-10" x-data="{done:[false,false,false]}">
       <label class="row-item" style="cursor:pointer"><input type="checkbox" x-model="done[0]">
         <span :style="done[0] ? 'text-decoration:line-through;opacity:.55' : ''">Grade Python assignment 4</span></label>
       <label class="row-item" style="cursor:pointer"><input type="checkbox" x-model="done[1]">
@@ -97,56 +98,58 @@ document.getElementById('activity').innerHTML = DEMO.activity.map(a =>
   </div>
   <div class="card card-pad rise rise-4">
     <h3>Upcoming deadlines</h3><p class="sub">Next 14 days</p>
-    <div class="row-item"><div class="date-block" style="width:46px;height:50px"><b style="font-size:16px">28</b><span>Dec</span></div>
-      <div><b>Robotics Workshop</b><div class="faint" style="font-size:12.5px">ICT Lab · 3:00 PM</div></div></div>
-    <div class="row-item"><div class="date-block" style="width:46px;height:50px"><b style="font-size:16px">30</b><span>Dec</span></div>
-      <div><b>ICT Olympiad Mock Test</b><div class="faint" style="font-size:12.5px">Online · 30 questions</div></div></div>
-    <div class="row-item"><div class="date-block" style="width:46px;height:50px"><b style="font-size:16px">4</b><span>Jan</span></div>
-      <div><b>Programming Contest</b><div class="faint" style="font-size:12.5px">Main Hall · 10:00 AM</div></div></div>
+    <div class="row-item"><div class="date-block" style="width:46px;height:50px"><b class="fs-16">28</b><span>Dec</span></div>
+      <div><b>Robotics Workshop</b><div class="faint fs-125">ICT Lab · 3:00 PM</div></div></div>
+    <div class="row-item"><div class="date-block" style="width:46px;height:50px"><b class="fs-16">30</b><span>Dec</span></div>
+      <div><b>ICT Olympiad Mock Test</b><div class="faint fs-125">Online · 30 questions</div></div></div>
+    <div class="row-item"><div class="date-block" style="width:46px;height:50px"><b class="fs-16">4</b><span>Jan</span></div>
+      <div><b>Programming Contest</b><div class="faint fs-125">Main Hall · 10:00 AM</div></div></div>
   </div>
   <div class="card card-pad rise rise-5">
     <h3>Top members</h3><p class="sub">Leaderboard this month</p>
-    <div class="row-item"><b style="width:22px">1</b><div style="flex:1">Farhana Rahman</div><b class="num">1,240</b></div>
-    <div class="row-item"><b style="width:22px">2</b><div style="flex:1">Nusrat Jahan</div><b class="num">1,185</b></div>
-    <div class="row-item"><b style="width:22px">3</b><div style="flex:1">Tanvir Ahmed</div><b class="num">1,042</b></div>
-    <div class="row-item"><b style="width:22px">4</b><div style="flex:1">Mehedi Hasan</div><b class="num">936</b></div>
+    <div class="row-item"><b style="width:22px">1</b><div class="u-flex1">Farhana Rahman</div><b class="num">1,240</b></div>
+    <div class="row-item"><b style="width:22px">2</b><div class="u-flex1">Nusrat Jahan</div><b class="num">1,185</b></div>
+    <div class="row-item"><b style="width:22px">3</b><div class="u-flex1">Tanvir Ahmed</div><b class="num">1,042</b></div>
+    <div class="row-item"><b style="width:22px">4</b><div class="u-flex1">Mehedi Hasan</div><b class="num">936</b></div>
     <div style="margin-top:12px">
-      <div style="display:flex;justify-content:space-between"><span>Monthly goal: 160 members</span><b class="num">148</b></div>
+      <div class="between"><span>Monthly goal: 160 members</span><b class="num">148</b></div>
       <div class="progress" style="margin-top:6px"><i style="width:92%"></i></div>
     </div>
   </div>
 </div>
-<div class="grid lg:grid-cols-3 gap-4" style="margin-top:16px">
+<div class="grid lg:grid-cols-3 gap-4 mt-16">
   <div class="card card-pad rise rise-3">
     <h3>Attendance this week</h3><p class="sub">Sessions Sat–Thu</p>
     <div style="display:flex;align-items:flex-end;gap:10px;height:110px;margin-top:14px">
-      <div style="flex:1;text-align:center"><div style="height:78px;background:var(--primary);border-radius:6px 6px 0 0;opacity:.55"></div><span class="faint" style="font-size:11px">Sat</span></div>
-      <div style="flex:1;text-align:center"><div style="height:64px;background:var(--primary);border-radius:6px 6px 0 0;opacity:.65"></div><span class="faint" style="font-size:11px">Sun</span></div>
-      <div style="flex:1;text-align:center"><div style="height:88px;background:var(--primary);border-radius:6px 6px 0 0;opacity:.75"></div><span class="faint" style="font-size:11px">Mon</span></div>
-      <div style="flex:1;text-align:center"><div style="height:96px;background:var(--primary);border-radius:6px 6px 0 0;opacity:.9"></div><span class="faint" style="font-size:11px">Tue</span></div>
-      <div style="flex:1;text-align:center"><div style="height:72px;background:var(--primary);border-radius:6px 6px 0 0"></div><span class="faint" style="font-size:11px">Wed</span></div>
+      <div style="flex:1;text-align:center"><div style="height:78px;background:var(--primary);border-radius:6px 6px 0 0;opacity:.55"></div><span class="faint fs-11">Sat</span></div>
+      <div style="flex:1;text-align:center"><div style="height:64px;background:var(--primary);border-radius:6px 6px 0 0;opacity:.65"></div><span class="faint fs-11">Sun</span></div>
+      <div style="flex:1;text-align:center"><div style="height:88px;background:var(--primary);border-radius:6px 6px 0 0;opacity:.75"></div><span class="faint fs-11">Mon</span></div>
+      <div style="flex:1;text-align:center"><div style="height:96px;background:var(--primary);border-radius:6px 6px 0 0;opacity:.9"></div><span class="faint fs-11">Tue</span></div>
+      <div style="flex:1;text-align:center"><div style="height:72px;background:var(--primary);border-radius:6px 6px 0 0"></div><span class="faint fs-11">Wed</span></div>
     </div>
   </div>
   <div class="card card-pad rise rise-4">
     <h3>Latest notices</h3><p class="sub">Pinned first</p>
     <div class="row-item"><span class="dot" style="background:var(--accent)"></span>
-      <div style="flex:1">January session schedule published</div><span class="badge badge-info">Pinned</span></div>
-    <div class="row-item"><span class="dot" style="background:var(--info)"></span>
-      <div style="flex:1">Programming contest registration is open</div></div>
+      <div class="u-flex1">January session schedule published</div><span class="badge badge-info">Pinned</span></div>
+    <div class="row-item"><span class="dot dot-info"></span>
+      <div class="u-flex1">Programming contest registration is open</div></div>
     <div class="row-item"><span class="dot" style="background:var(--muted)"></span>
-      <div style="flex:1">New ICT Lab usage rules</div></div>
+      <div class="u-flex1">New ICT Lab usage rules</div></div>
   </div>
   <div class="card card-pad rise rise-5">
-    <h3>My courses</h3><p class="sub">Completion this term</p><div style="margin-top:10px"><div style="display:flex;justify-content:space-between"><span>Python Basics</span><b class="num">68%</b></div><div class="progress" style="margin:5px 0 12px"><i style="width:68%"></i></div><div style="display:flex;justify-content:space-between"><span>Web Development</span><b class="num">42%</b></div><div class="progress" style="margin:5px 0 12px"><i style="width:42%"></i></div><div style="display:flex;justify-content:space-between"><span>Robotics with Arduino</span><b class="num">85%</b></div><div class="progress" style="margin:5px 0 12px"><i style="width:85%"></i></div></div></div>
+    <h3>My courses</h3><p class="sub">Completion this term</p><div class="mt-10"><div class="between"><span>Python Basics</span><b class="num">68%</b></div><div class="progress" style="margin:5px 0 12px"><i style="width:68%"></i></div><div class="between"><span>Web Development</span><b class="num">42%</b></div><div class="progress" style="margin:5px 0 12px"><i style="width:42%"></i></div><div class="between"><span>Robotics with Arduino</span><b class="num">85%</b></div><div class="progress" style="margin:5px 0 12px"><i style="width:85%"></i></div></div></div>
 </div>
+
     </main>
   </div>
 </div>
-
 <script src="../assets/js/vendor/alpine.min.js" defer></script>
 <script src="../assets/js/vendor/lucide.min.js"></script>
 <script src="../assets/js/demo-data.js"></script>
+<script src="../assets/js/data-layer.js"></script>
 <script src="../assets/js/layout.js"></script>
 <script src="../assets/js/app.js"></script>
+
 </body>
 </html>
