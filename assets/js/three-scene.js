@@ -58,7 +58,7 @@
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 50);
-      camera.position.set(0, 0, 7.5);
+      camera.position.set(0, 0, kind === "hero" ? 5.4 : 7.5);
       const amb = new THREE.AmbientLight(0xffffff, palette().amb);
       const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(4, 6, 6);
       const rim = new THREE.PointLight(palette().c, 12, 20); rim.position.set(-5, -2, 4);
@@ -151,10 +151,10 @@
         renderer.setSize(w, h, false);
         camera.aspect = w / h; camera.updateProjectionMatrix();
         // Aspect-aware scale: keep objects modest on narrow screens.
-        const s = Math.max(0.42, Math.min(1, camera.aspect / 1.9));
+        const s = Math.max(0.85, Math.min(1.05, camera.aspect / 2.6));
         group.scale.setScalar(s);
-        group.position.x = camera.aspect > 1.1 ? 0.55 : 0;
-        group.userData.baseY = camera.aspect > 1.1 ? -0.55 : -1.15; group.position.y = group.userData.baseY;
+        group.position.x = 0;
+        group.userData.baseY = 0.15; group.position.y = group.userData.baseY;
       };
       resize();
       const ro = new ResizeObserver(resize); ro.observe(host);
