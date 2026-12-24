@@ -526,3 +526,10 @@ html[data-density="compact"] .tbl td,html[data-density="compact"] .tbl th{paddin
 .stars{display:flex;gap:4px}
 .stars button{background:none;border:none;font-size:28px;line-height:1;cursor:pointer;color:var(--border);padding:2px}
 .stars button.on{color:#f59e0b}
+
+/* Minimal 3D hosts: reserve space (no layout shift), SVG/CSS fallback */
+[data-3d]{position:relative;overflow:hidden}
+.three-fallback{background:
+  radial-gradient(circle at 22% 30%, rgba(124,58,237,.20) 0 54px, transparent 55px),
+  radial-gradient(circle at 78% 68%, rgba(225,29,99,.16) 0 40px, transparent 41px),
+  radial-gradient(circle at 62% 22%, rgba(79,70,229,.18) 0 30px, transparent 31px)}
