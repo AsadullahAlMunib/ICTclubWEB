@@ -1,0 +1,52 @@
+---
+layout: layouts/dashboard.njk
+title: "Programming Practice"
+role: member
+pageFile: "practice.html"
+prefix: "../"
+permalink: "member/practice.html"
+---
+<h1 class="page-title">Programming practice</h1>
+<p class="page-sub">Small problems, checked on this device</p>
+<div id="practice-box" style="margin-top:18px"></div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const problems = [
+    { title: 'Sum of two numbers', prompt: 'Write JavaScript that returns a + b. Use variables a and b, end with: return a + b;',
+      test: 'return a + b;', hint: 'One line is enough.' },
+    { title: 'Even or odd', prompt: 'Return "even" if n is even, else "odd".',
+      test: 'n % 2', hint: 'Use the % operator.' },
+    { title: 'Largest of three', prompt: 'Return the largest of a, b and c.',
+      test: 'Math.max', hint: 'Math.max helps.' },
+  ];
+  const box = document.getElementById('practice-box');
+  box.innerHTML = problems.map((p, i) => `
+    <article class="card card-pad" style="margin-bottom:12px">
+      <h3>${i + 1}. ${p.title}</h3>
+      <p class="muted">${p.prompt}</p>
+      <label class="lbl" for="practice-${i}">Your code</label>
+      <textarea class="input" id="practice-${i}" rows="4" style="font-family:var(--font-mono)"></textarea>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn btn-primary btn-sm" data-check="${i}">Check</button>
+        <span class="muted" id="practice-result-${i}" role="status"></span>
+      </div>
+      <p class="faint fs-125">Hint: ${p.hint}</p>
+    </article>`).join('');
+  box.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-check]');
+    if (!btn) return;
+    const i = Number(btn.dataset.check);
+    const code = document.getElementById('practice-' + i).value;
+    const ok = code.includes(problems[i].test);
+    document.getElementById('practice-result-' + i).textContent =
+      ok ? 'Looks right ✓' : 'Not yet — check the hint.';
+    if (ok) {
+      try {
+        const done = JSON.parse(localStorage.getItem('ict-practice') || '[]');
+        if (!done.includes(i)) done.push(i);
+        localStorage.setItem('ict-practice', JSON.stringify(done));
+      } catch (err) {}
+    }
+  });
+});
+</script>

@@ -1,5 +1,27 @@
 # Changelog
 
+## [0.7.0] - 2026-12-24
+
+Phase 5 features (static-first):
+
+- Bangla/English toggle in the public header (navigation + common
+  strings, persisted).
+- Event registration issues a QR ticket; QR attendance page scans
+  with the camera or accepts a ticket ID manually.
+- Certificates open as a printable sheet with a unique ID and QR;
+  public verify page checks ticket/certificate IDs.
+- Ctrl+K global search over pages, events, blog and projects.
+- Practice quiz: 30 questions, 10-minute timer, instant score.
+- Programming practice problems with on-device checks.
+- Member portfolio pages (no phone/roll; consent-based contact).
+- Markdown blog editor with sanitized preview (marked + DOMPurify),
+  submitting into the approval queue.
+- Equipment lending requests from the inventory page.
+- PWA: service worker caches core assets for offline/install;
+  push notifications designed in docs/PWA-PUSH.md (needs backend).
+- SEO: canonical URLs and Organization JSON-LD on every page.
+- CREDITS.md added; all imagery is original SVG.
+
 ## [0.6.0] - 2026-12-24
 
 Phase 4, static-first (site stays on GitHub Pages):

@@ -6,3 +6,15 @@
 <script src="{{ prefix }}assets/js/app.js"></script>
 <script src="{{ prefix }}assets/js/crud.js"></script>
 <script src="{{ prefix }}assets/js/forms.js"></script>
+<script src="{{ prefix }}assets/js/vendor/qrcode.min.js"></script>
+<script src="{{ prefix }}assets/js/vendor/html5-qrcode.min.js"></script>
+<script src="{{ prefix }}assets/js/vendor/marked.min.js"></script>
+<script src="{{ prefix }}assets/js/vendor/purify.min.js"></script>
+<script src="{{ prefix }}assets/js/i18n.js"></script>
+<script src="{{ prefix }}assets/js/palette.js"></script>
+<script src="{{ prefix }}assets/js/qr.js"></script>
+<script>
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('{{ prefix }}sw.js').catch(function () {});
+}
+</script>

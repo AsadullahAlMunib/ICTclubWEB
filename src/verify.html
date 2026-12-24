@@ -1,0 +1,50 @@
+---
+layout: layouts/public.njk
+title: "Verify"
+pageFile: "verify.html"
+prefix: ""
+permalink: "verify.html"
+---
+<main id="main">
+<section class="section pub-wrap" style="max-width:640px">
+  <span class="eyebrow">Verification</span>
+  <h1 style="margin:10px 0">Verify a ticket or certificate</h1>
+  <p class="muted">Enter the ID printed on the ticket or certificate, or scan its QR code.</p>
+  <form id="verify-form" class="card card-pad" style="margin-top:18px">
+    <label class="lbl" for="verify-id">Ticket / certificate ID</label>
+    <input class="input" id="verify-id" placeholder="TKT-XXXXXX or CERT-XXXXXX" required>
+    <button class="btn btn-primary" type="submit" style="margin-top:14px">Verify</button>
+  </form>
+  <div id="verify-result" style="margin-top:16px" role="status"></div>
+</section>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const params = new URLSearchParams(location.search);
+  const input = document.getElementById('verify-id');
+  const result = document.getElementById('verify-result');
+  function check(id) {
+    id = id.trim().toUpperCase();
+    let found = null, kind = '';
+    try {
+      const tickets = JSON.parse(localStorage.getItem('ict-tickets') || '[]');
+      const certs = JSON.parse(localStorage.getItem('ict-certificates') || '[]');
+      found = tickets.find(t => t.id === id); kind = 'Event ticket';
+      if (!found) { found = certs.find(c => c.id === id); kind = 'Certificate'; }
+    } catch (e) {}
+    if (found) {
+      result.innerHTML = '<div class="state state-success"><b>Valid ' + kind + '</b>' +
+        (found.event || found.title || '') + ' · ' + id + '</div>';
+    } else {
+      result.innerHTML = '<div class="state state-error"><b>Not found</b>' +
+        'This ID is not in the club registry on this device. ' +
+        'Full registry verification opens when the club system goes live.</div>';
+    }
+  }
+  document.getElementById('verify-form').addEventListener('submit', function (e) {
+    e.preventDefault(); check(input.value);
+  });
+  const fromQr = params.get('ticket') || params.get('cert');
+  if (fromQr) { input.value = fromQr; check(fromQr); }
+});
+</script>

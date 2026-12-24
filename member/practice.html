@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem('ict-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<title>Programming Practice · ICT Club</title>
+<meta name="description" content="ICT Club — Learn, build, and grow together.">
+<link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/tailwind.css">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/app.css">
+<meta property="og:title" content="Programming Practice · ICT Club">
+<meta property="og:description" content="ICT Club — Learn, build, and grow together.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://asadullahalmunib.github.io/ICTclubWEB/assets/images/og-image.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://asadullahalmunib.github.io/ICTclubWEB/practice.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"ICT Club",
+ "url":"https://asadullahalmunib.github.io/ICTclubWEB/",
+ "description":"Learn, build, and grow together — programming, robotics, AI and web development."}
+</script>
+
+</head>
+<body data-role="member" data-page="practice.html" data-title="Programming Practice" data-prefix="../">
+<div class="shell">
+  <div id="sidebar"></div>
+  <div class="main">
+    <div id="topbar"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <main class="content" id="main">
+<h1 class="page-title">Programming practice</h1>
+<p class="page-sub">Small problems, checked on this device</p>
+<div id="practice-box" style="margin-top:18px"></div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const problems = [
+    { title: 'Sum of two numbers', prompt: 'Write JavaScript that returns a + b. Use variables a and b, end with: return a + b;',
+      test: 'return a + b;', hint: 'One line is enough.' },
+    { title: 'Even or odd', prompt: 'Return "even" if n is even, else "odd".',
+      test: 'n % 2', hint: 'Use the % operator.' },
+    { title: 'Largest of three', prompt: 'Return the largest of a, b and c.',
+      test: 'Math.max', hint: 'Math.max helps.' },
+  ];
+  const box = document.getElementById('practice-box');
+  box.innerHTML = problems.map((p, i) => `
+    <article class="card card-pad" style="margin-bottom:12px">
+      <h3>${i + 1}. ${p.title}</h3>
+      <p class="muted">${p.prompt}</p>
+      <label class="lbl" for="practice-${i}">Your code</label>
+      <textarea class="input" id="practice-${i}" rows="4" style="font-family:var(--font-mono)"></textarea>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn btn-primary btn-sm" data-check="${i}">Check</button>
+        <span class="muted" id="practice-result-${i}" role="status"></span>
+      </div>
+      <p class="faint fs-125">Hint: ${p.hint}</p>
+    </article>`).join('');
+  box.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-check]');
+    if (!btn) return;
+    const i = Number(btn.dataset.check);
+    const code = document.getElementById('practice-' + i).value;
+    const ok = code.includes(problems[i].test);
+    document.getElementById('practice-result-' + i).textContent =
+      ok ? 'Looks right ✓' : 'Not yet — check the hint.';
+    if (ok) {
+      try {
+        const done = JSON.parse(localStorage.getItem('ict-practice') || '[]');
+        if (!done.includes(i)) done.push(i);
+        localStorage.setItem('ict-practice', JSON.stringify(done));
+      } catch (err) {}
+    }
+  });
+});
+</script>
+
+    </main>
+  </div>
+</div>
+<script src="../assets/js/vendor/alpine.min.js" defer></script>
+<script src="../assets/js/vendor/lucide.min.js"></script>
+<script src="../assets/js/demo-data.js"></script>
+<script src="../assets/js/data-layer.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/crud.js"></script>
+<script src="../assets/js/forms.js"></script>
+<script src="../assets/js/vendor/qrcode.min.js"></script>
+<script src="../assets/js/vendor/html5-qrcode.min.js"></script>
+<script src="../assets/js/vendor/marked.min.js"></script>
+<script src="../assets/js/vendor/purify.min.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/palette.js"></script>
+<script src="../assets/js/qr.js"></script>
+<script>
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('../sw.js').catch(function () {});
+}
+</script>
+
+</body>
+</html>

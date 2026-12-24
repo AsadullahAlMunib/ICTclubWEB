@@ -431,3 +431,9 @@ strong,b{font-weight:700}
 .crud-bar{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
 .interest-tag{border:1px solid transparent;cursor:pointer;font:inherit}
 .interest-tag[aria-pressed="true"]{background:var(--primary);color:#fff}
+@media print{
+  body *{visibility:hidden}
+  .cert-sheet,.cert-sheet *{visibility:visible}
+  .cert-sheet{position:absolute;inset:0;box-shadow:none}
+  .no-print{display:none}
+}

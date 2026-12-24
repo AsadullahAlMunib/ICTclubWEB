@@ -1,0 +1,302 @@
+[
+  {
+    "question": "Which symbol starts a comment in Python?",
+    "options": [
+      "#",
+      "//",
+      "/*",
+      "<!--"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "What does HTML stand for?",
+    "options": [
+      "HighText Machine Language",
+      "Hyperlink Text Mode Language",
+      "Home Tool Markup Language",
+      "HyperText Markup Language"
+    ],
+    "answer": 3
+  },
+  {
+    "question": "Which data structure uses FIFO order?",
+    "options": [
+      "Tree",
+      "Graph",
+      "Queue",
+      "Stack"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Binary of decimal 5 is\u2026",
+    "options": [
+      "111",
+      "101",
+      "110",
+      "100"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which tag creates a link in HTML?",
+    "options": [
+      "<a>",
+      "<link>",
+      "<href>",
+      "<url>"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "In C, which function prints output?",
+    "options": [
+      "print",
+      "echo",
+      "cout",
+      "printf"
+    ],
+    "answer": 3
+  },
+  {
+    "question": "What is 2 ** 3 in Python?",
+    "options": [
+      "9",
+      "5",
+      "8",
+      "6"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "CSS property for text colour?",
+    "options": [
+      "fg",
+      "color",
+      "font-color",
+      "text-style"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which device connects networks?",
+    "options": [
+      "Router",
+      "Monitor",
+      "Printer",
+      "Scanner"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "RAM stands for\u2026",
+    "options": [
+      "Rapid Access Machine",
+      "Read And Modify",
+      "Random Array Memory",
+      "Random Access Memory"
+    ],
+    "answer": 3
+  },
+  {
+    "question": "Which loop checks condition after running once?",
+    "options": [
+      "while",
+      "foreach",
+      "do-while",
+      "for"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Git command to copy a repository?",
+    "options": [
+      "git fork",
+      "git clone",
+      "git copy",
+      "git pull-copy"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which is a NoSQL database?",
+    "options": [
+      "MongoDB",
+      "MySQL",
+      "PostgreSQL",
+      "SQLite"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "HTTP status for Not Found?",
+    "options": [
+      "200",
+      "500",
+      "301",
+      "404"
+    ],
+    "answer": 3
+  },
+  {
+    "question": "Which sensor measures distance with sound?",
+    "options": [
+      "LDR",
+      "PIR",
+      "Ultrasonic",
+      "IR"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Arduino function that runs repeatedly?",
+    "options": [
+      "run()",
+      "loop()",
+      "setup()",
+      "main()"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which keyword defines a function in Python?",
+    "options": [
+      "def",
+      "func",
+      "function",
+      "lambda only"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "1 byte equals\u2026",
+    "options": [
+      "4 bits",
+      "16 bits",
+      "2 bits",
+      "8 bits"
+    ],
+    "answer": 3
+  },
+  {
+    "question": "Which protocol secures web traffic?",
+    "options": [
+      "SMTP",
+      "SSH only",
+      "HTTPS",
+      "FTP"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Array index in most languages starts at\u2026",
+    "options": [
+      "Any",
+      "0",
+      "1",
+      "-1"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which sorting is fastest on average?",
+    "options": [
+      "Quick sort",
+      "Bubble sort",
+      "Selection sort",
+      "Insertion sort"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "What does CPU stand for?",
+    "options": [
+      "Computer Personal Unit",
+      "Central Program Utility",
+      "Core Processing Utility",
+      "Central Processing Unit"
+    ],
+    "answer": 3
+  },
+  {
+    "question": "Which HTML tag is largest heading?",
+    "options": [
+      "<head>",
+      "<heading>",
+      "<h1>",
+      "<h6>"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "In JavaScript, declare a constant with\u2026",
+    "options": [
+      "static",
+      "const",
+      "var only",
+      "let only"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which unit measures frequency?",
+    "options": [
+      "Hertz",
+      "Volt",
+      "Ampere",
+      "Ohm"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "A boolean value can be\u2026",
+    "options": [
+      "0 to 255",
+      "Any text",
+      "Only numbers",
+      "True or False"
+    ],
+    "answer": 3
+  },
+  {
+    "question": "Which port is HTTPS?",
+    "options": [
+      "21",
+      "25",
+      "443",
+      "80"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Machine learning models learn from\u2026",
+    "options": [
+      "Hardware",
+      "Data",
+      "Rules only",
+      "Magic"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which file extension is a Python file?",
+    "options": [
+      ".py",
+      ".pyt",
+      ".python",
+      ".pyc only"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Recursion needs a\u2026",
+    "options": [
+      "Loop",
+      "Array",
+      "Class",
+      "Base case"
+    ],
+    "answer": 3
+  }
+]
