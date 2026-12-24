@@ -86,6 +86,10 @@
         w = host.clientWidth || 2; h = host.clientHeight || 2;
         renderer.setSize(w, h, false);
         camera.aspect = w / h; camera.updateProjectionMatrix();
+        // Aspect-aware scale: keep objects modest on narrow screens.
+        const s = Math.max(0.42, Math.min(1, camera.aspect / 1.9));
+        group.scale.setScalar(s);
+        group.position.x = camera.aspect > 1.1 ? 1.7 : 0;
       };
       resize();
       const ro = new ResizeObserver(resize); ro.observe(host);
