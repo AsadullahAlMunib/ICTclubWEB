@@ -49,3 +49,13 @@ document.addEventListener("keydown", (e) => {
     if (btn) { btn.setAttribute("aria-expanded", "false"); btn.focus(); }
   }
 });
+
+// Mobile table cards: label each cell from its column header.
+document.querySelectorAll(".tbl").forEach((table) => {
+  const heads = [...table.querySelectorAll("thead th")].map((th) => th.textContent.trim());
+  table.querySelectorAll("tbody tr").forEach((row) => {
+    [...row.children].forEach((cell, i) => {
+      if (heads[i]) cell.dataset.label = heads[i];
+    });
+  });
+});

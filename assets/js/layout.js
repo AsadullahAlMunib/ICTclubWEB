@@ -79,7 +79,7 @@
     return `
     <aside class="sidebar" aria-label="Sidebar">
       <div class="sidebar-head">
-        <span class="logo-mark">I</span>
+        <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#4f46e5"/><path d="M24 20 L12 32 L24 44" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 20 L52 32 L40 44" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="32" r="5" fill="#e11d63"/></svg></span>
         <div style="line-height:1.2">
           <div style="font-weight:750">ICT Club</div>
           <div class="faint" style="font-size:11.5px">${user.role} panel</div>

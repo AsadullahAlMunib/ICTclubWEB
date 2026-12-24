@@ -10,13 +10,19 @@
 <link rel="stylesheet" href="assets/css/tailwind.css">
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/app.css">
+<meta property="og:title" content="Contact · ICT Club">
+<meta property="og:description" content="ICT Club — Learn, build, and grow together.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://asadullahalmunib.github.io/ICTclubWEB/assets/images/og-image.svg">
+<meta name="twitter:card" content="summary_large_image">
 
 </head>
 <body data-role="guest" data-page="contact.html" data-title="Contact">
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="pub-nav">
   <div class="pub-wrap" style="display:flex;align-items:center;gap:14px;height:60px">
     <a href="index.html" style="display:flex;align-items:center;gap:10px;color:var(--text)">
-      <span class="logo-mark">I</span><b class="fs-16">ICT Club</b></a>
+      <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#4f46e5"/><path d="M24 20 L12 32 L24 44" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 20 L52 32 L40 44" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="32" r="5" fill="#e11d63"/></svg></span><b class="fs-16">ICT Club</b></a>
     <nav class="hidden md:flex" style="gap:4px;margin-left:18px" aria-label="Public">
       <a class="btn btn-ghost btn-sm" href="about.html">About</a>
       <a class="btn btn-ghost btn-sm" href="events.html">Events</a>
@@ -43,7 +49,7 @@
   </nav>
 </header>
 
-<main><section class="pub-wrap" style="padding-top:52px;padding-bottom:8px">
+<main id="main"><section class="pub-wrap" style="padding-top:52px;padding-bottom:8px">
           <span class="eyebrow rise">ICT Club</span>
           <h1 class="rise rise-1" style="font-size:clamp(28px,4.4vw,42px);margin:10px 0 8px;letter-spacing:-.02em">Contact</h1>
           <p class="muted rise rise-2" style="font-size:16px;max-width:640px;margin:0">Questions, ideas, or sponsorship — write to us.</p>
@@ -53,13 +59,11 @@
   <div class="lg:col-span-2">
     <form class="card card-pad" onsubmit="event.preventDefault();toast('Message sent')">
       <h3>Send a message</h3><p class="sub">We usually reply within a day.</p>
-      <label class="lbl mt-16">Your name</label><input class="input" required>
-      <label class="lbl mt-14">Email</label><input class="input" type="email" required>
-      <label class="lbl mt-14">Subject</label>
-      <select class="input"><option>General question</option><option>Membership</option>
+      <label for="field-src-contact-1" class="lbl mt-16">Your name</label><input id="field-src-contact-1" class="input" required>
+      <label for="field-src-contact-2" class="lbl mt-14">Email</label><input id="field-src-contact-2" class="input" type="email" required>
+      <label for="field-src-contact-3" class="lbl mt-14">Subject</label><select id="field-src-contact-3" class="input"><option>General question</option><option>Membership</option>
       <option>Events</option><option>Sponsorship</option><option>Other</option></select>
-      <label class="lbl mt-14">Message</label>
-      <textarea class="input" rows="5" required></textarea>
+      <label for="field-src-contact-4" class="lbl mt-14">Message</label><textarea id="field-src-contact-4" class="input" rows="5" required></textarea>
       <button class="btn btn-primary" type="submit" style="margin-top:18px">
         <i data-lucide="send"></i>Send message</button>
     </form>

@@ -10,6 +10,11 @@
 <link rel="stylesheet" href="../assets/css/tailwind.css">
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/app.css">
+<meta property="og:title" content="Access Control · ICT Club">
+<meta property="og:description" content="ICT Club — Learn, build, and grow together.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://asadullahalmunib.github.io/ICTclubWEB/assets/images/og-image.svg">
+<meta name="twitter:card" content="summary_large_image">
 
 </head>
 <body data-role="admin" data-page="access-control.html" data-title="Access Control" data-prefix="../">
@@ -17,14 +22,15 @@
   <div id="sidebar"></div>
   <div class="main">
     <div id="topbar"></div>
-    <main class="content">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <main class="content" id="main">
 <div class="page-head-row">
         <div><h1 class="page-title">Access Control</h1><p class="page-sub">Access Control</p></div>
         <div class="toolbar"></div>
       </div>
       <form class="card card-pad rise rise-1 lead-block"
       onsubmit="event.preventDefault();toast('Saved')">
-      <label class="lbl mt-14">Name</label><input class="input" type="text" value="Access Control"><label class="lbl mt-14">Status</label><select class="input"><option>Enabled</option><option>Disabled</option></select><label class="lbl mt-14">Notes</label><textarea class="input" rows="4">Secrets are never stored in the page.</textarea>
+      <label for="field-admin-access-control-1" class="lbl mt-14">Name</label><input id="field-admin-access-control-1" class="input" type="text" value="Access Control"><label for="field-admin-access-control-2" class="lbl mt-14">Status</label><select id="field-admin-access-control-2" class="input"><option>Enabled</option><option>Disabled</option></select><label for="field-admin-access-control-3" class="lbl mt-14">Notes</label><textarea id="field-admin-access-control-3" class="input" rows="4">Secrets are never stored in the page.</textarea>
       <div style="display:flex;gap:8px;margin-top:20px;flex-wrap:wrap">
         <button class="btn btn-primary" type="submit"><i data-lucide="check"></i>Save changes</button>
         <button class="btn" type="reset">Reset</button>

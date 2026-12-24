@@ -1,9 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#f6f6fb"/>
-  <rect x="90" y="150" width="92" height="92" rx="20" fill="#e11d63"/>
-  <text x="136" y="218" font-family="Arial, sans-serif" font-size="56" font-weight="800"
-        fill="#ffffff" text-anchor="middle">I</text>
-  <text x="90" y="340" font-family="Arial, sans-serif" font-size="84" font-weight="800" fill="#1c2530">ICT Club</text>
-  <text x="90" y="410" font-family="Arial, sans-serif" font-size="40" fill="#525b66">Learn, build, and grow together.</text>
-  <rect x="90" y="470" width="120" height="8" rx="4" fill="#4f46e5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="ICT Club">
+  <rect width="1200" height="630" fill="#12101f"/>
+  <g transform="translate(90,90) scale(2.2)">
+    <rect width="64" height="64" rx="14" fill="#4f46e5"/>
+    <path d="M24 20 L12 32 L24 44" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M40 20 L52 32 L40 44" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="32" cy="32" r="5" fill="#e11d63"/>
+  </g>
+  <text x="90" y="360" font-family="Inter, Arial, sans-serif" font-size="84" font-weight="800" fill="#eceaf7">ICT Club</text>
+  <text x="90" y="440" font-family="Inter, Arial, sans-serif" font-size="40" fill="#b3aed0">Learn, build, and grow together</text>
+  <text x="90" y="540" font-family="Inter, Arial, sans-serif" font-size="28" fill="#f472b6">Programming · Robotics · AI · Web</text>
 </svg>

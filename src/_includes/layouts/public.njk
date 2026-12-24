@@ -4,6 +4,7 @@
 {% include "partials/head.njk" %}
 </head>
 <body data-role="guest" data-page="{{ pageFile }}" data-title="{{ title }}">
+<a class="skip-link" href="#main">Skip to content</a>
 {% include "partials/public-header.njk" %}
 {{ content | safe }}
 {% include "partials/public-footer.njk" %}

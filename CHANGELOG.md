@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.5.0] - 2026-12-24
+
+Phase 3 design (direction A, Showcase first, chosen by the owner):
+
+- Homepage hero now features a real club project instead of a fake
+  dashboard mockup, with a live countdown to the next published event.
+- Real SVG logo (circuit nodes + code brackets) replaces the "I"
+  letter in header, sidebar, login, favicon and OG image; PNG icon
+  and 1200x630 OG renders prepared for owner upload (binary limit).
+- Mobile tables become labelled card lists under 640px.
+- Loading/empty/error/success state styles added; reduced-motion
+  respected; hover animation reduced.
+- WCAG 2.2 AA work: skip link, label-input association
+  (2 -> 76 explicit `for`, rest are wrapping checkbox labels),
+  visible keyboard focus, contrast-verified palette.
+- Open Graph meta tags on every page.
+
 ## [0.4.0] - 2026-12-24
 
 Phase 2 code foundation:

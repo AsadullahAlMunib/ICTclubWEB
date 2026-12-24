@@ -5,7 +5,7 @@ pageFile: join.html
 prefix: ""
 permalink: "join.html"
 ---
-<main><section class="pub-wrap" style="padding-top:52px;padding-bottom:8px">
+<main id="main"><section class="pub-wrap" style="padding-top:52px;padding-bottom:8px">
           <span class="eyebrow rise">ICT Club</span>
           <h1 class="rise rise-1" style="font-size:clamp(28px,4.4vw,42px);margin:10px 0 8px;letter-spacing:-.02em">Join ICT Club</h1>
           <p class="muted rise rise-2" style="font-size:16px;max-width:640px;margin:0">Apply in two minutes. No experience needed.</p>
@@ -16,25 +16,19 @@ permalink: "join.html"
     <form class="card card-pad" onsubmit="event.preventDefault();toast('Application received')">
       <h3>Membership application</h3>
       <p class="sub">A moderator reviews every application within 2–3 days.</p>
-      <label class="lbl mt-16">Full name</label>
-      <input class="input" required placeholder="Your name">
+      <label for="field-src-join-1" class="lbl mt-16">Full name</label><input id="field-src-join-1" class="input" required placeholder="Your name">
       <div class="grid sm:grid-cols-2 gap-4">
-        <div><label class="lbl mt-14">Email</label>
-          <input class="input" type="email" required placeholder="you@mail.com"></div>
-        <div><label class="lbl mt-14">Phone</label>
-          <input class="input" type="tel" placeholder="+880 1XXX-XXXXXX"></div>
-        <div><label class="lbl mt-14">Class</label>
-          <select class="input"><option>Class 7</option><option>Class 8</option>
+        <div><label for="field-src-join-2" class="lbl mt-14">Email</label><input id="field-src-join-2" class="input" type="email" required placeholder="you@mail.com"></div>
+        <div><label for="field-src-join-3" class="lbl mt-14">Phone</label><input id="field-src-join-3" class="input" type="tel" placeholder="+880 1XXX-XXXXXX"></div>
+        <div><label for="field-src-join-4" class="lbl mt-14">Class</label><select id="field-src-join-4" class="input"><option>Class 7</option><option>Class 8</option>
           <option>Class 9</option><option selected>Class 10</option><option>Alumni</option></select></div>
-        <div><label class="lbl mt-14">Section / roll</label>
-          <input class="input" placeholder="A · 12"></div>
+        <div><label for="field-src-join-5" class="lbl mt-14">Section / roll</label><input id="field-src-join-5" class="input" placeholder="A · 12"></div>
       </div>
       <label class="lbl mt-14">Interests</label>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
         <span class="tag">Programming</span><span class="tag">Robotics</span>
         <span class="tag">Web</span><span class="tag">AI</span><span class="tag">Design</span></div>
-      <label class="lbl mt-14">Why do you want to join?</label>
-      <textarea class="input" rows="4" placeholder="Tell us briefly…"></textarea>
+      <label for="field-src-join-6" class="lbl mt-14">Why do you want to join?</label><textarea id="field-src-join-6" class="input" rows="4" placeholder="Tell us briefly…"></textarea>
       <button class="btn btn-primary" type="submit" style="margin-top:18px;min-height:44px;padding:10px 24px">
         <i data-lucide="send"></i>Submit application</button>
     </form>

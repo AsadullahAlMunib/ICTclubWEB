@@ -1,5 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#e11d63"/>
-  <text x="32" y="44" font-family="Arial, sans-serif" font-size="34" font-weight="800"
-        fill="#ffffff" text-anchor="middle">I</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ICT Club logo">
+  <rect width="64" height="64" rx="14" fill="#4f46e5"/>
+  <path d="M24 20 L12 32 L24 44" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 20 L52 32 L40 44" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="32" r="5" fill="#e11d63"/>
+  <path d="M32 27 V14 M32 37 V50" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+  <circle cx="32" cy="12" r="3" fill="#ffffff" opacity=".85"/>
+  <circle cx="32" cy="52" r="3" fill="#ffffff" opacity=".85"/>
 </svg>

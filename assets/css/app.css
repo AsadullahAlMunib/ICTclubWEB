@@ -392,3 +392,35 @@ strong,b{font-weight:700}
 .quick-label{font-weight:650;margin-top:9px;font-size:13.5px}
 .stat-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
 .card-link{color:var(--text);padding:14px}
+
+/* Phase 3: logo, featured project, countdown, states, mobile tables */
+.logo-mark{background:transparent;padding:0}
+.logo-mark svg{display:block;width:100%;height:100%}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--primary);color:#fff;
+  padding:10px 16px;border-radius:0 0 10px 0;z-index:60;font-weight:650}
+.skip-link:focus{left:0}
+.featured-project{padding:0;overflow:hidden}
+.countdown-card{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.countdown{display:flex;gap:10px}
+.countdown div{background:#1d1b33;color:#fff;border-radius:10px;padding:10px 14px;text-align:center;min-width:64px}
+.countdown b{font-size:22px;display:block;font-variant-numeric:tabular-nums}
+.countdown span{font-size:11px;opacity:.75}
+.tag{display:inline-block;background:var(--info-bg);color:var(--info);border-radius:999px;
+  padding:3px 10px;font-size:12px;font-weight:650}
+.state{border:1px dashed var(--border);border-radius:12px;padding:34px 22px;text-align:center;color:var(--muted)}
+.state b{color:var(--text);display:block;font-size:16px;margin-bottom:6px}
+.state-error{border-color:var(--danger);color:var(--danger)}
+.state-success{border-color:var(--success);color:var(--success)}
+.skeleton{border-radius:8px;background:var(--surface-2);min-height:14px;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.skeleton{animation:none}.hover-lift{transition:none}}
+.hover-lift{transition:transform .18s ease,border-color .18s ease}
+@media(max-width:640px){
+  .tbl thead{display:none}
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+  .tbl tr{border:1px solid var(--border);border-radius:10px;margin:0 0 10px;padding:8px 12px;background:var(--surface)}
+  .tbl td{border:0;padding:5px 0;display:flex;justify-content:space-between;gap:14px;align-items:center}
+  .tbl td::before{content:attr(data-label);color:var(--faint);font-size:12px;font-weight:650;white-space:nowrap}
+  .tbl td:empty{display:none}
+}
+@media(max-width:640px){table.tbl{min-width:0}.table-wrap{overflow:visible;border:0;background:transparent}}
