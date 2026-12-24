@@ -48,9 +48,12 @@
     host.innerHTML = `<div class="filter-bar">
         <div class="search m0"><input type="search" data-res-q placeholder="Search resources…" aria-label="Search resources" class="w-210"></div>
         <select class="input w-auto" data-res-cat aria-label="Category">${cats.map(c=>`<option>${c}</option>`).join("")}</select>
-      </div><div class="res-grid" data-res-grid></div>`;
+        <button class="btn btn-sm" data-res-csv>Export CSV (filtered)</button>
+        <button class="btn btn-sm" data-res-clear>Clear</button>
+      </div><p class="faint fs-125" data-res-count role="status"></p><div class="res-grid" data-res-grid></div>`;
     const tableWrap = main.querySelector(".table-wrap");
-    if (tableWrap) { tableWrap.before(host); tableWrap.remove(); main.querySelector(".filter-bar")?.remove(); }
+    if (tableWrap) { tableWrap.before(host); tableWrap.remove(); main.querySelector(".filter-bar")?.remove();
+      main.querySelectorAll(".crud-bar").forEach(b => b.remove()); }
     else main.appendChild(host);
     const grid = host.querySelector("[data-res-grid]");
     const render = () => {
@@ -58,6 +61,9 @@
       const cat = host.querySelector("[data-res-cat]").value;
       const rows = D.resources.filter(r => (cat==="All"||r.category===cat) &&
         (r.title+" "+r.note).toLowerCase().includes(q));
+      host.querySelector("[data-res-count]").textContent =
+        `Showing ${rows.length} of ${D.resources.length} resources`;
+      host._rows = rows;
       grid.innerHTML = rows.length ? rows.map(r=>`
         <article class="card card-pad hover-lift">
           <span class="badge">${esc(r.category)}</span> <span class="badge badge-neutral">${esc(r.type)}</span>
@@ -70,6 +76,20 @@
         : `<div class="empty-state" style="grid-column:1/-1">No resources match your search.</div>`;
     };
     host.addEventListener("input", render);
+    host.querySelector("[data-res-clear]").addEventListener("click", () => {
+      host.querySelector("[data-res-q]").value = "";
+      host.querySelector("[data-res-cat]").value = "All";
+      render();
+    });
+    host.querySelector("[data-res-csv]").addEventListener("click", () => {
+      const rows = host._rows || D.resources;
+      const csv = "Title,Category,Type,File,Note\n" + rows.map(r =>
+        [r.title,r.category,r.type,r.file,r.note].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv"}));
+      a.download = "resources-filtered.csv"; a.click();
+      URL.revokeObjectURL(a.href);
+    });
     render();
   }
 
