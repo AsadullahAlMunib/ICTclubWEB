@@ -1,0 +1,22 @@
+name = "ict-club-api"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+# Create the database first:
+#   wrangler d1 create ict-club-db
+# then paste the database_id below and run:
+#   wrangler d1 migrations apply ict-club-db --remote
+[[d1_databases]]
+binding = "DB"
+database_name = "ict-club-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+# Files (resources, certificates) — uncomment after creating the bucket:
+#   wrangler r2 bucket create ict-club-files
+# [[r2_buckets]]
+# binding = "FILES"
+# bucket_name = "ict-club-files"
+
+[vars]
+APP_TIMEZONE = "Asia/Dhaka"

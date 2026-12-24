@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /moderator/
+Disallow: /teacher/
+Disallow: /member/
+Disallow: /alumni/
+Disallow: /guest/
