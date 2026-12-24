@@ -5,7 +5,9 @@
     "venue": "ICT Lab",
     "seats": "42/60",
     "status": "published",
-    "tag": "Workshop"
+    "tag": "Workshop",
+    "slug": "robotics-workshop-line-follower",
+    "description": "Build a line-follower robot with Arduino, IR sensors and motor drivers. Bring a laptop if you have one; kits are provided in the ICT Lab."
   },
   {
     "title": "Inter-Class Programming Contest",
@@ -13,7 +15,9 @@
     "venue": "Main Hall",
     "seats": "78/100",
     "status": "published",
-    "tag": "Contest"
+    "tag": "Contest",
+    "slug": "inter-class-programming-contest",
+    "description": "Three hours, eight problems, teams of two. Python and C allowed. Certificates for the top five teams."
   },
   {
     "title": "AI & Machine Learning Seminar",
@@ -21,14 +25,18 @@
     "venue": "Seminar Room",
     "seats": "31/80",
     "status": "pending",
-    "tag": "Seminar"
+    "tag": "Seminar",
+    "slug": "ai-machine-learning-seminar",
+    "description": "What machine learning really is, with live demos and a gentle path to start learning it."
   },
   {
     "title": "Annual Project Showcase",
     "date": "25 Jan, 9:00 AM",
     "venue": "Auditorium",
-    "seats": "—",
+    "seats": "\u2014",
     "status": "draft",
-    "tag": "Showcase"
+    "tag": "Showcase",
+    "slug": "annual-project-showcase",
+    "description": "Every team demos what they built this year. Families and alumni are welcome."
   }
 ]

@@ -189,12 +189,12 @@ document.getElementById('home-events').innerHTML = DEMO.events.filter(e => e.sta
         <p class="sub" style="margin-top:4px">${e.date.split(',')[1] || ''} · ${e.venue}<br>Seats filled ${e.seats}</p>
       </div>
     </div>
-    <a class="btn btn-sm mt-16" href="event-details.html">Details <i data-lucide="arrow-right"></i></a>
+    <a class="btn btn-sm mt-16" href="events/${e.slug}.html">Details <i data-lucide="arrow-right"></i></a>
   </article>`;}).join('');
 document.getElementById('home-blog').innerHTML = DEMO.blog.map(b => `
   <article class="row-item"><div>
     <span class="tag">${b.tag}</span>
-    <div style="font-weight:650;margin-top:5px"><a href="blog-post.html" style="color:var(--text)">${b.title}</a></div>
+    <div style="font-weight:650;margin-top:5px"><a href="blog/${b.slug}.html" style="color:var(--text)">${b.title}</a></div>
     <div class="faint fs-125">${b.author} · ${b.when}</div>
   </div></article>`).join('');
 document.getElementById('home-notices').innerHTML = DEMO.notices.map(n => `
@@ -247,6 +247,8 @@ if (window.lucide) lucide.createIcons();
 <script src="assets/js/data-layer.js"></script>
 <script src="assets/js/layout.js"></script>
 <script src="assets/js/app.js"></script>
+<script src="assets/js/crud.js"></script>
+<script src="assets/js/forms.js"></script>
 
 </body>
 </html>

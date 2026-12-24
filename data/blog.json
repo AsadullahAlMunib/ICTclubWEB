@@ -3,18 +3,24 @@
     "title": "How to build your first website",
     "author": "Nusrat Jahan",
     "when": "2 days ago",
-    "tag": "Tutorial"
+    "tag": "Tutorial",
+    "slug": "how-to-build-your-first-website",
+    "body": "Start with one HTML file, add CSS, then publish it free with GitHub Pages. This tutorial walks through each step with a real example from our web track."
   },
   {
     "title": "Inside the Robotics Workshop",
     "author": "Tanvir Ahmed",
     "when": "5 days ago",
-    "tag": "Event Report"
+    "tag": "Event Report",
+    "slug": "inside-the-robotics-workshop",
+    "body": "Twenty robots, one track, and a lot of debugging. Here is what worked, what broke, and what we learned about sensors."
   },
   {
     "title": "A gentle path into learning AI",
     "author": "Dr. Kamrul Hasan",
     "when": "1 week ago",
-    "tag": "AI"
+    "tag": "AI",
+    "slug": "a-gentle-path-into-learning-ai",
+    "body": "You do not need heavy maths to begin. Start with small projects, learn how models learn from data, and build up step by step."
   }
 ]

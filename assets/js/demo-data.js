@@ -27,19 +27,25 @@ window.DEMO = {
       "title": "How to build your first website",
       "author": "Nusrat Jahan",
       "when": "2 days ago",
-      "tag": "Tutorial"
+      "tag": "Tutorial",
+      "slug": "how-to-build-your-first-website",
+      "body": "Start with one HTML file, add CSS, then publish it free with GitHub Pages. This tutorial walks through each step with a real example from our web track."
     },
     {
       "title": "Inside the Robotics Workshop",
       "author": "Tanvir Ahmed",
       "when": "5 days ago",
-      "tag": "Event Report"
+      "tag": "Event Report",
+      "slug": "inside-the-robotics-workshop",
+      "body": "Twenty robots, one track, and a lot of debugging. Here is what worked, what broke, and what we learned about sensors."
     },
     {
       "title": "A gentle path into learning AI",
       "author": "Dr. Kamrul Hasan",
       "when": "1 week ago",
-      "tag": "AI"
+      "tag": "AI",
+      "slug": "a-gentle-path-into-learning-ai",
+      "body": "You do not need heavy maths to begin. Start with small projects, learn how models learn from data, and build up step by step."
     }
   ],
   "chart": {
@@ -101,7 +107,9 @@ window.DEMO = {
       "venue": "ICT Lab",
       "seats": "42/60",
       "status": "published",
-      "tag": "Workshop"
+      "tag": "Workshop",
+      "slug": "robotics-workshop-line-follower",
+      "description": "Build a line-follower robot with Arduino, IR sensors and motor drivers. Bring a laptop if you have one; kits are provided in the ICT Lab."
     },
     {
       "title": "Inter-Class Programming Contest",
@@ -109,7 +117,9 @@ window.DEMO = {
       "venue": "Main Hall",
       "seats": "78/100",
       "status": "published",
-      "tag": "Contest"
+      "tag": "Contest",
+      "slug": "inter-class-programming-contest",
+      "description": "Three hours, eight problems, teams of two. Python and C allowed. Certificates for the top five teams."
     },
     {
       "title": "AI & Machine Learning Seminar",
@@ -117,7 +127,9 @@ window.DEMO = {
       "venue": "Seminar Room",
       "seats": "31/80",
       "status": "pending",
-      "tag": "Seminar"
+      "tag": "Seminar",
+      "slug": "ai-machine-learning-seminar",
+      "description": "What machine learning really is, with live demos and a gentle path to start learning it."
     },
     {
       "title": "Annual Project Showcase",
@@ -125,7 +137,9 @@ window.DEMO = {
       "venue": "Auditorium",
       "seats": "—",
       "status": "draft",
-      "tag": "Showcase"
+      "tag": "Showcase",
+      "slug": "annual-project-showcase",
+      "description": "Every team demos what they built this year. Families and alumni are welcome."
     }
   ],
   "exams": [
@@ -209,19 +223,25 @@ window.DEMO = {
       "title": "Smart Attendance with QR",
       "team": "Team Alpha · 4 members",
       "progress": 80,
-      "status": "In progress"
+      "status": "In progress",
+      "slug": "smart-attendance-with-qr",
+      "description": "QR check-in for club sessions with instant attendance reports for moderators and teachers."
     },
     {
       "title": "Bangla Voice Assistant",
       "team": "Team Nova · 3 members",
       "progress": 55,
-      "status": "In progress"
+      "status": "In progress",
+      "slug": "bangla-voice-assistant",
+      "description": "Voice commands in Bangla for classroom demos, built with speech recognition and a small command set."
     },
     {
       "title": "Solar Weather Station",
       "team": "Team Orbit · 5 members",
       "progress": 100,
-      "status": "Completed"
+      "status": "Completed",
+      "slug": "solar-weather-station",
+      "description": "A solar-powered station logging temperature, humidity and rain, with a live dashboard."
     }
   ],
   "stats": {

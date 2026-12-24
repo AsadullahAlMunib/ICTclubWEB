@@ -1,29 +1,29 @@
 <header class="pub-nav">
   <div class="pub-wrap" style="display:flex;align-items:center;gap:14px;height:60px">
-    <a href="index.html" style="display:flex;align-items:center;gap:10px;color:var(--text)">
+    <a href="{{ prefix }}index.html" style="display:flex;align-items:center;gap:10px;color:var(--text)">
       <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#4f46e5"/><path d="M24 20 L12 32 L24 44" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 20 L52 32 L40 44" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="32" r="5" fill="#e11d63"/></svg></span><b class="fs-16">ICT Club</b></a>
     <nav class="hidden md:flex" style="gap:4px;margin-left:18px" aria-label="Public">
-      <a class="btn btn-ghost btn-sm" href="about.html">About</a>
-      <a class="btn btn-ghost btn-sm" href="events.html">Events</a>
-      <a class="btn btn-ghost btn-sm" href="projects.html">Projects</a>
-      <a class="btn btn-ghost btn-sm" href="blog.html">Blog</a>
-      <a class="btn btn-ghost btn-sm" href="notices.html">Notices</a>
-      <a class="btn btn-ghost btn-sm" href="alumni.html">Alumni</a>
+      <a class="btn btn-ghost btn-sm" href="{{ prefix }}about.html">About</a>
+      <a class="btn btn-ghost btn-sm" href="{{ prefix }}events.html">Events</a>
+      <a class="btn btn-ghost btn-sm" href="{{ prefix }}projects.html">Projects</a>
+      <a class="btn btn-ghost btn-sm" href="{{ prefix }}blog.html">Blog</a>
+      <a class="btn btn-ghost btn-sm" href="{{ prefix }}notices.html">Notices</a>
+      <a class="btn btn-ghost btn-sm" href="{{ prefix }}alumni.html">Alumni</a>
     </nav>
     <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
       <button class="icon-btn" onclick="toggleTheme()" aria-label="Toggle theme"><i data-lucide="moon"></i></button>
-      <a class="btn" href="login.html">Log in</a>
-      <a class="btn btn-primary" href="join.html">Join us</a>
+      <a class="btn" href="{{ prefix }}login.html">Log in</a>
+      <a class="btn btn-primary" href="{{ prefix }}join.html">Join us</a>
       <button class="icon-btn pub-menu-btn" onclick="togglePublicMenu(this)"
               aria-label="Open menu" aria-expanded="false" aria-controls="pub-drawer">
         <i data-lucide="menu"></i></button>
     </div>
   </div>
   <nav id="pub-drawer" class="pub-drawer" aria-label="Mobile" hidden>
-    <a href="about.html">About</a><a href="events.html">Events</a>
-    <a href="projects.html">Projects</a><a href="blog.html">Blog</a>
-    <a href="notices.html">Notices</a><a href="alumni.html">Alumni</a>
-    <a href="committee.html">Committee</a><a href="contact.html">Contact</a>
-    <a href="faq.html">FAQ</a>
+    <a href="{{ prefix }}about.html">About</a><a href="{{ prefix }}events.html">Events</a>
+    <a href="{{ prefix }}projects.html">Projects</a><a href="{{ prefix }}blog.html">Blog</a>
+    <a href="{{ prefix }}notices.html">Notices</a><a href="{{ prefix }}alumni.html">Alumni</a>
+    <a href="{{ prefix }}committee.html">Committee</a><a href="{{ prefix }}contact.html">Contact</a>
+    <a href="{{ prefix }}faq.html">FAQ</a>
   </nav>
 </header>

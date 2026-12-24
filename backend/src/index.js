@@ -378,6 +378,159 @@ async function handle(request, env) {
       return json({ id }, 201);
     }
 
+
+    // ---------- club modules (Phase 4) ----------
+    if (path === "/api/courses" && method === "GET") {
+      if (!user) return err(401, "Please sign in.");
+      if (user.role === "guest") return err(403, "Courses are for members.");
+      const { results } = await db.prepare(
+        `SELECT id, title, description, status FROM courses
+          WHERE status = 'running' ORDER BY title LIMIT 100`).all();
+      return json({ courses: results });
+    }
+    if (path === "/api/courses" && method === "POST") {
+      const denied = requirePermission(user, "course:create");
+      if (denied) return denied;
+      const data = await body(request);
+      const title = clean(data.title, 200);
+      if (!title) return err(400, "Title is required.");
+      const id = uid();
+      await db.prepare(
+        `INSERT INTO courses (id, title, description, teacher_id, status, created_at, updated_at)
+         VALUES (?,?,?,?, 'running', ?, ?)`
+      ).bind(id, title, clean(data.description, 2000), user.id, now(), now()).run();
+      await audit(db, user.id, "course:create", id);
+      return json({ id }, 201);
+    }
+    const enrollMatch = path.match(/^\/api\/courses\/([\w-]+)\/enroll$/);
+    if (enrollMatch && method === "POST") {
+      const denied = requirePermission(user, "course:enroll");
+      if (denied) return denied;
+      try {
+        await db.prepare(
+          "INSERT INTO course_enrollments (course_id, user_id, created_at) VALUES (?,?,?)"
+        ).bind(enrollMatch[1], user.id, now()).run();
+      } catch { return err(409, "Already enrolled in this course."); }
+      return json({ ok: true }, 201);
+    }
+
+    if (path === "/api/projects" && method === "GET") {
+      if (!user) return err(401, "Please sign in.");
+      const { results } = await db.prepare(
+        `SELECT id, title, description, progress, status FROM projects
+          WHERE status != 'archived' ORDER BY created_at DESC LIMIT 100`).all();
+      return json({ projects: results });
+    }
+    if (path === "/api/projects" && method === "POST") {
+      const denied = requirePermission(user, "project:create");
+      if (denied) return denied;
+      const data = await body(request);
+      const title = clean(data.title, 200);
+      if (!title) return err(400, "Title is required.");
+      const id = uid();
+      await db.prepare(
+        `INSERT INTO projects (id, title, description, progress, status, created_by, created_at, updated_at)
+         VALUES (?,?,?, 0, 'pending', ?, ?, ?)`
+      ).bind(id, title, clean(data.description, 2000), user.id, now(), now()).run();
+      await audit(db, user.id, "project:create", id);
+      return json({ id, status: "pending" }, 201);
+    }
+
+    if (path === "/api/blog" && method === "POST") {
+      const denied = requirePermission(user, "blog:create");
+      if (denied) return denied;
+      const data = await body(request);
+      const title = clean(data.title, 200), text = clean(data.body, 20000);
+      if (!title || !text) return err(400, "Title and body are required.");
+      const id = uid();
+      const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
+        + "-" + id.slice(0, 6);
+      // Teacher/admin publish directly; others wait for approval.
+      const status = ["teacher", "admin"].includes(user.role) ? "published" : "pending";
+      await db.prepare(
+        `INSERT INTO blog_posts (id, title, slug, body, category, status, author_id, created_at, updated_at)
+         VALUES (?,?,?,?,?,?,?,?,?)`
+      ).bind(id, title, slug, text, clean(data.category, 60), status, user.id, now(), now()).run();
+      await audit(db, user.id, "blog:create", id, status);
+      return json({ id, slug, status }, 201);
+    }
+    const blogApprove = path.match(/^\/api\/blog\/([\w-]+)\/approve$/);
+    if (blogApprove && method === "POST") {
+      const denied = requirePermission(user, "blog:approve");
+      if (denied) return denied;
+      await db.prepare(
+        "UPDATE blog_posts SET status = 'published', updated_at = ? WHERE id = ?"
+      ).bind(now(), blogApprove[1]).run();
+      await audit(db, user.id, "blog:approve", blogApprove[1]);
+      return json({ ok: true });
+    }
+
+    if (path === "/api/resources" && method === "GET") {
+      if (!user) return err(401, "Please sign in.");
+      const audiences = audiencesFor(user.role);
+      const { results } = await db.prepare(
+        `SELECT id, title, kind, audience, downloads, created_at FROM resources
+          WHERE audience IN (${placeholders(audiences)})
+          ORDER BY created_at DESC LIMIT 100`).bind(...audiences).all();
+      return json({ resources: results });
+    }
+
+    if (path === "/api/attendance" && method === "POST") {
+      const denied = requirePermission(user, "attendance:take");
+      if (denied) return denied;
+      const data = await body(request);
+      const sessionOn = clean(data.session_on, 10);
+      const ids = Array.isArray(data.present_user_ids) ? data.present_user_ids.slice(0, 300) : [];
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(sessionOn) || !ids.length) {
+        return err(400, "session_on (YYYY-MM-DD) and present_user_ids are required.");
+      }
+      for (const userId of ids) {
+        await db.prepare(
+          `INSERT OR IGNORE INTO attendance (id, user_id, event_id, session_on, present, marked_by)
+           VALUES (?,?,?,?,1,?)`
+        ).bind(uid(), clean(userId, 60), data.event_id ? clean(data.event_id, 60) : null,
+               sessionOn, user.id).run();
+      }
+      await audit(db, user.id, "attendance:take", sessionOn, String(ids.length));
+      return json({ ok: true, marked: ids.length }, 201);
+    }
+
+    if (path === "/api/exams" && method === "GET") {
+      if (!user) return err(401, "Please sign in.");
+      if (["guest", "alumni"].includes(user.role)) return err(403, "Exams are for current members.");
+      const { results } = await db.prepare(
+        `SELECT id, title, starts_at, duration_min, status FROM exams
+          WHERE status = 'published' ORDER BY starts_at LIMIT 100`).all();
+      return json({ exams: results });
+    }
+
+    if (path === "/api/finance/summary" && method === "GET") {
+      const denied = requirePermission(user, "finance:read");
+      if (denied) return denied;
+      const row = await db.prepare(
+        `SELECT COALESCE(SUM(amount_paisa),0) AS total_paisa, COUNT(*) AS entries
+           FROM payments WHERE status IN ('recorded','verified')`).first();
+      return json({ total_paisa: row ? row.total_paisa : 0, entries: row ? row.entries : 0 });
+    }
+    if (path === "/api/finance/payments" && method === "POST") {
+      // Recording money is admin-only until the owner decides otherwise.
+      const denied = requirePermission(user, "finance:record");
+      if (denied) return denied;
+      const data = await body(request);
+      const amount = Math.round(Number(data.amount_paisa));
+      if (!Number.isFinite(amount) || amount <= 0) {
+        return err(400, "amount_paisa must be a positive integer.");
+      }
+      const kind = ["dues", "donation", "event", "other"].includes(data.kind) ? data.kind : "other";
+      const id = uid();
+      await db.prepare(
+        `INSERT INTO payments (id, user_id, kind, amount_paisa, status, recorded_by, created_at)
+         VALUES (?,?,?,?,'recorded',?,?)`
+      ).bind(id, data.user_id ? clean(data.user_id, 60) : null, kind, amount, user.id, now()).run();
+      await audit(db, user.id, "finance:record", id, String(amount));
+      return json({ id }, 201);
+    }
+
     // ---------- admin ----------
     if (path === "/api/admin/audit-log" && method === "GET") {
       const denied = requirePermission(user, "audit:read");

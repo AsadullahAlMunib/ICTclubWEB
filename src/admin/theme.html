@@ -24,7 +24,7 @@ permalink: "admin/theme.html"
                   @click="on=!on;toast(on?'Turned on':'Turned off')"
                   x-text="on ? 'On' : 'Off'"></button></div></div><form class="card card-pad rise rise-1 lead-block"
       onsubmit="event.preventDefault();toast('Saved')">
-      <label for="field-admin-theme-1" class="lbl mt-14">Accent colour</label><select id="field-admin-theme-1" class="input"><option>Orange (default)</option><option>Blue</option><option>Green</option><option>Purple</option></select><label for="field-admin-theme-2" class="lbl mt-14">Primary colour</label><select id="field-admin-theme-2" class="input"><option>Blue (default)</option><option>Teal</option><option>Indigo</option></select>
+      <label for="field-admin-theme-1" class="lbl mt-14">Accent colour</label><select id="field-admin-theme-1" class="input" data-colour-var="--accent"><option value="#e11d63">Rose (default)</option><option value="#ea580c">Orange</option><option value="#047857">Green</option><option value="#7c3aed">Purple</option></select><label for="field-admin-theme-2" class="lbl mt-14">Primary colour</label><select id="field-admin-theme-2" class="input" data-colour-var="--primary"><option value="#4f46e5">Indigo (default)</option><option value="#0b5cad">Blue</option><option value="#0e7490">Teal</option><option value="#047857">Emerald</option></select>
       <div style="display:flex;gap:8px;margin-top:20px;flex-wrap:wrap">
         <button class="btn btn-primary" type="submit"><i data-lucide="check"></i>Save changes</button>
         <button class="btn" type="reset">Reset</button>

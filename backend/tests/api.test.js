@@ -17,6 +17,7 @@ class FakeDB {
     this.notices = [];
     this.registrations = new Set();
     this.loginAttempts = [];
+    this.rows = { courses: [], projects: [], blog: [], resources: [], exams: [], payments: [], attendance: [], enrollments: new Set() };
   }
   prepare(sql) {
     const db = this;
@@ -38,6 +39,10 @@ class FakeDB {
         if (sql.includes("FROM applications WHERE id")) return db.applications.get(a[0]) || null;
         if (sql.includes("FROM events WHERE id")) {
           return db.events.find((e) => e.id === a[0] && e.status === "published") || null;
+        }
+        if (sql.includes("FROM payments")) {
+          return { total_paisa: db.rows.payments.reduce((n, x) => n + x.amount, 0),
+                   entries: db.rows.payments.length };
         }
         if (sql.includes("FROM login_attempts")) {
           return { n: db.loginAttempts.filter((x) =>
@@ -81,6 +86,12 @@ class FakeDB {
             (a.length === 0 || a.includes(n.audience || "members"))) };
         }
         if (sql.includes("FROM audit_log")) return { results: db.audit };
+        if (sql.includes("FROM courses")) return { results: db.rows.courses };
+        if (sql.includes("FROM projects")) return { results: db.rows.projects };
+        if (sql.includes("FROM resources")) {
+          return { results: db.rows.resources.filter((r) => a.includes(r.audience)) };
+        }
+        if (sql.includes("FROM exams")) return { results: db.rows.exams };
         return { results: [] };
       },
       async run() {
@@ -121,6 +132,23 @@ class FakeDB {
           return { success: true, meta: { changes: 1 } };
         } else if (sql.startsWith("INSERT INTO notices")) {
           db.notices.push({ id: a[0], title: a[1], audience: a[3], status: "published" });
+        } else if (sql.startsWith("INSERT INTO courses")) {
+          db.rows.courses.push({ id: a[0], title: a[1], status: "running" });
+        } else if (sql.startsWith("INSERT INTO course_enrollments")) {
+          const k = a[0] + ":" + a[1];
+          if (db.rows.enrollments.has(k)) throw new Error("UNIQUE");
+          db.rows.enrollments.add(k);
+        } else if (sql.startsWith("INSERT INTO projects")) {
+          db.rows.projects.push({ id: a[0], title: a[1], status: "pending" });
+        } else if (sql.startsWith("INSERT INTO blog_posts")) {
+          db.rows.blog.push({ id: a[0], title: a[1], slug: a[2], status: a[5] });
+        } else if (sql.startsWith("UPDATE blog_posts")) {
+          const post = db.rows.blog.find((x) => x.id === a[1]);
+          if (post) post.status = "published";
+        } else if (sql.includes("INTO attendance")) {
+          db.rows.attendance.push({ user_id: a[1], session_on: a[3] });
+        } else if (sql.startsWith("INSERT INTO payments")) {
+          db.rows.payments.push({ id: a[0], kind: a[2], amount: a[3] });
         } else if (sql.startsWith("INSERT INTO audit_log")) {
           db.audit.push({ action: a[2], target: a[3] });
         }
@@ -336,4 +364,54 @@ test("bearer token auth and CORS for GitHub Pages origin", async () => {
   const preflight = await worker.fetch(new Request("http://localhost/api/me",
     { method: "OPTIONS" }), { DB: db });
   assert.equal(preflight.status, 204);
+});
+
+test("modules: courses, projects, blog approval, attendance, finance", async () => {
+  const db = new FakeDB();
+  const teacher = await makeUser(db, "teacher@example.com", "teacher");
+  const member = await makeUser(db, "member@example.com", "member");
+  const mod = await makeUser(db, "mod@example.com", "moderator");
+  const admin = await makeUser(db, "admin@example.com", "admin");
+  const guest = await makeUser(db, "guest@example.com", "guest", "pending");
+
+  assert.equal((await call(db, "POST", "/api/courses",
+    { cookie: member.cookie, body: { title: "Python" } })).status, 403);
+  const course = await call(db, "POST", "/api/courses",
+    { cookie: teacher.cookie, body: { title: "Python Basics" } });
+  assert.equal(course.status, 201);
+  assert.equal((await call(db, "GET", "/api/courses", { cookie: guest.cookie })).status, 403);
+  assert.equal((await call(db, "POST", `/api/courses/${course.data.id}/enroll`,
+    { cookie: member.cookie })).status, 201);
+  assert.equal((await call(db, "POST", `/api/courses/${course.data.id}/enroll`,
+    { cookie: member.cookie })).status, 409);
+
+  const project = await call(db, "POST", "/api/projects",
+    { cookie: member.cookie, body: { title: "QR Attendance" } });
+  assert.equal(project.data.status, "pending");
+
+  const post = await call(db, "POST", "/api/blog",
+    { cookie: member.cookie, body: { title: "My first robot", body: "It worked." } });
+  assert.equal(post.data.status, "pending");
+  assert.equal((await call(db, "POST", `/api/blog/${post.data.id}/approve`,
+    { cookie: member.cookie })).status, 403);
+  assert.equal((await call(db, "POST", `/api/blog/${post.data.id}/approve`,
+    { cookie: mod.cookie })).status, 200);
+  assert.equal(db.rows.blog[0].status, "published");
+
+  const att = await call(db, "POST", "/api/attendance",
+    { cookie: teacher.cookie,
+      body: { session_on: "2026-12-24", present_user_ids: [member.id] } });
+  assert.equal(att.status, 201);
+  assert.equal((await call(db, "POST", "/api/attendance",
+    { cookie: member.cookie,
+      body: { session_on: "2026-12-24", present_user_ids: [member.id] } })).status, 403);
+
+  assert.equal((await call(db, "POST", "/api/finance/payments",
+    { cookie: mod.cookie, body: { kind: "dues", amount_paisa: 5000 } })).status, 403);
+  assert.equal((await call(db, "POST", "/api/finance/payments",
+    { cookie: admin.cookie, body: { kind: "dues", amount_paisa: 5000 } })).status, 201);
+  const summary = await call(db, "GET", "/api/finance/summary", { cookie: teacher.cookie });
+  assert.equal(summary.data.total_paisa, 5000);
+  assert.equal((await call(db, "GET", "/api/finance/summary", { cookie: member.cookie })).status, 403);
+  assert.equal((await call(db, "GET", "/api/exams", { cookie: guest.cookie })).status, 403);
 });

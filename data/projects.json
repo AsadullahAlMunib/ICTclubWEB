@@ -1,20 +1,26 @@
 [
   {
     "title": "Smart Attendance with QR",
-    "team": "Team Alpha · 4 members",
+    "team": "Team Alpha \u00b7 4 members",
     "progress": 80,
-    "status": "In progress"
+    "status": "In progress",
+    "slug": "smart-attendance-with-qr",
+    "description": "QR check-in for club sessions with instant attendance reports for moderators and teachers."
   },
   {
     "title": "Bangla Voice Assistant",
-    "team": "Team Nova · 3 members",
+    "team": "Team Nova \u00b7 3 members",
     "progress": 55,
-    "status": "In progress"
+    "status": "In progress",
+    "slug": "bangla-voice-assistant",
+    "description": "Voice commands in Bangla for classroom demos, built with speech recognition and a small command set."
   },
   {
     "title": "Solar Weather Station",
-    "team": "Team Orbit · 5 members",
+    "team": "Team Orbit \u00b7 5 members",
     "progress": 100,
-    "status": "Completed"
+    "status": "Completed",
+    "slug": "solar-weather-station",
+    "description": "A solar-powered station logging temperature, humidity and rain, with a live dashboard."
   }
 ]

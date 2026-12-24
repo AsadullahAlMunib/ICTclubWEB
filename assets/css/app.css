@@ -424,3 +424,10 @@ strong,b{font-weight:700}
   .tbl td:empty{display:none}
 }
 @media(max-width:640px){table.tbl{min-width:0}.table-wrap{overflow:visible;border:0;background:transparent}}
+.crud-backdrop{position:fixed;inset:0;background:rgba(18,16,31,.55);z-index:80;
+  display:grid;place-items:center;padding:18px}
+.crud-backdrop[hidden]{display:none}
+.crud-dialog{width:100%;max-width:520px;max-height:88vh;overflow:auto;padding:22px}
+.crud-bar{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.interest-tag{border:1px solid transparent;cursor:pointer;font:inherit}
+.interest-tag[aria-pressed="true"]{background:var(--primary);color:#fff}

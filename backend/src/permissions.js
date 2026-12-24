@@ -30,7 +30,7 @@ export const PERMISSIONS = {
     "assignment:create", "assignment:grade", "exam:create",
     "question:approve", "student:read", "project:mentor",
     "resource:upload", "event:create", "event:register", "attendance:take",
-    "blog:create", "analytics:read-academic", "notice:read",
+    "blog:create", "analytics:read-academic", "notice:read", "finance:read",
     "member-directory:read-basic",
   ],
   moderator: [

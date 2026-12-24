@@ -3,7 +3,7 @@
 // Once Pages is switched to GitHub Actions, this step is unnecessary.
 import { cpSync, readdirSync } from "node:fs";
 for (const entry of readdirSync("_site")) {
-  if (entry === "assets" || entry === "data") continue;
+  if (["assets","data","src"].includes(entry)) continue;
   cpSync(`_site/${entry}`, entry, { recursive: true });
 }
 console.log("built HTML synced to repo root");

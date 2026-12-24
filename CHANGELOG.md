@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.6.0] - 2026-12-24
+
+Phase 4, static-first (site stays on GitHub Pages):
+
+- Generic CRUD for every table: search, status filter, column sort,
+  pagination, bulk delete, CSV export, add/edit/view/delete/approve
+  in a modal. Rows persist in localStorage until the API connects.
+- Join/contact/forgot forms validate and save on-device; register
+  enforces 8+ character passwords; join interest tags are selectable.
+- Separate detail pages for each published event, blog post and
+  project; cards link to them.
+- Settings toggles and theme colours persist and apply immediately.
+- Menu pruning proposal written (docs/MENU-PRUNING-PROPOSAL.md);
+  nothing removed without the owner's decision.
+- Backend modules added with tests: courses + enrolment, projects,
+  blog with approval flow, resources (audience-filtered), attendance,
+  exams list, finance summary + admin-only payment recording.
+
 ## [0.5.0] - 2026-12-24
 
 Phase 3 design (direction A, Showcase first, chosen by the owner):
