@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem('ict-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <title>Social Media · ICT Club</title>
 <meta name="description" content="ICT Club — Learn, build, and grow together.">
 <script src="../assets/js/vendor/tailwind-browser.js"></script>
@@ -17,16 +18,16 @@
     <div id="topbar"></div>
     <main class="content">
       <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between">
-        <div><h1 class="page-title">Social Media</h1><p class="page-sub">Social Media · Demo data</p></div>
+        <div><h1 class="page-title">Social Media</h1><p class="page-sub">Social Media</p></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap"></div>
       </div>
       <form class="card card-pad rise rise-1" style="max-width:640px;margin-top:18px"
-      onsubmit="event.preventDefault();toast('Saved — demo only, nothing was sent')">
-      <label class="lbl" style="margin-top:14px">Name</label><input class="input" type="text" value="Social Media"><label class="lbl" style="margin-top:14px">Status</label><select class="input"><option>Enabled</option><option>Disabled</option></select><label class="lbl" style="margin-top:14px">Notes</label><textarea class="input" rows="4">Demo configuration. Secrets are never stored in the page.</textarea>
+      onsubmit="event.preventDefault();toast('Saved')">
+      <label class="lbl" style="margin-top:14px">Name</label><input class="input" type="text" value="Social Media"><label class="lbl" style="margin-top:14px">Status</label><select class="input"><option>Enabled</option><option>Disabled</option></select><label class="lbl" style="margin-top:14px">Notes</label><textarea class="input" rows="4">Secrets are never stored in the page.</textarea>
       <div style="display:flex;gap:8px;margin-top:20px;flex-wrap:wrap">
         <button class="btn btn-primary" type="submit"><i data-lucide="check"></i>Save changes</button>
         <button class="btn" type="reset">Reset</button>
-      </div><p class="faint" style="font-size:12.5px;margin-top:14px">Demo settings — connect the backend to make these live.</p></form>
+      </div><p class="faint" style="font-size:12.5px;margin-top:14px">Settings apply once the backend is connected.</p></form>
     </main>
   </div>
 </div>

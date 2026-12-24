@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem('ict-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <title>Teacher Dashboard · ICT Club</title>
 <meta name="description" content="ICT Club — Learn, build, and grow together।">
 <script src="../assets/js/vendor/tailwind-browser.js"></script>
@@ -45,7 +46,7 @@
         <span class="icon-tile tile-amber" style="width:36px;height:36px;border-radius:10px">
           <i data-lucide="inbox" style="width:18px;height:18px"></i></span></div>
       <div class="value num">4</div>
-      <div class="hint">2 close to demo</div></div></div><h3 style="margin:22px 0 10px">Quick actions</h3>
+      <div class="hint">2 close to finishing</div></div></div><h3 style="margin:22px 0 10px">Quick actions</h3>
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"><a class="card card-pad hover-lift" href="courses.html" style="color:var(--text);padding:14px">
       <span class="icon-tile"><i data-lucide="book-open"></i></span>
       <div style="font-weight:650;margin-top:9px;font-size:13.5px">Courses</div></a><a class="card card-pad hover-lift" href="assignments.html" style="color:var(--text);padding:14px">
@@ -87,11 +88,11 @@ document.getElementById('activity').innerHTML = DEMO.activity.map(a =>
     <h3>To-do</h3><p class="sub">Today's short list</p>
     <div style="margin-top:10px" x-data="{done:[false,false,false]}">
       <label class="row-item" style="cursor:pointer"><input type="checkbox" x-model="done[0]">
-        <span :style="done[0] ? 'text-decoration:line-through;opacity:.55' : ''">Review 9 join applications</span></label>
+        <span :style="done[0] ? 'text-decoration:line-through;opacity:.55' : ''">Grade Python assignment 4</span></label>
       <label class="row-item" style="cursor:pointer"><input type="checkbox" x-model="done[1]">
-        <span :style="done[1] ? 'text-decoration:line-through;opacity:.55' : ''">Approve AI Seminar event</span></label>
+        <span :style="done[1] ? 'text-decoration:line-through;opacity:.55' : ''">Approve 6 exam questions</span></label>
       <label class="row-item" style="cursor:pointer"><input type="checkbox" x-model="done[2]">
-        <span :style="done[2] ? 'text-decoration:line-through;opacity:.55' : ''">Publish January schedule</span></label>
+        <span :style="done[2] ? 'text-decoration:line-through;opacity:.55' : ''">Mentor Team Alpha check-in</span></label>
     </div>
   </div>
   <div class="card card-pad rise rise-4">
@@ -136,16 +137,7 @@ document.getElementById('activity').innerHTML = DEMO.activity.map(a =>
       <div style="flex:1">New ICT Lab usage rules</div></div>
   </div>
   <div class="card card-pad rise rise-5">
-    <h3>Club health</h3><p class="sub">At a glance</p>
-    <div style="margin-top:10px">
-      <div style="display:flex;justify-content:space-between"><span>Attendance</span><b class="num">86%</b></div>
-      <div class="progress" style="margin:5px 0 12px"><i style="width:86%"></i></div>
-      <div style="display:flex;justify-content:space-between"><span>Dues collected</span><b class="num">86%</b></div>
-      <div class="progress" style="margin:5px 0 12px"><i style="width:86%"></i></div>
-      <div style="display:flex;justify-content:space-between"><span>Course completion</span><b class="num">65%</b></div>
-      <div class="progress" style="margin:5px 0 4px"><i style="width:65%"></i></div>
-    </div>
-  </div>
+    <h3>My courses</h3><p class="sub">Completion this term</p><div style="margin-top:10px"><div style="display:flex;justify-content:space-between"><span>Python Basics</span><b class="num">68%</b></div><div class="progress" style="margin:5px 0 12px"><i style="width:68%"></i></div><div style="display:flex;justify-content:space-between"><span>Web Development</span><b class="num">42%</b></div><div class="progress" style="margin:5px 0 12px"><i style="width:42%"></i></div><div style="display:flex;justify-content:space-between"><span>Robotics with Arduino</span><b class="num">85%</b></div><div class="progress" style="margin:5px 0 12px"><i style="width:85%"></i></div></div></div>
 </div>
     </main>
   </div>

@@ -26,7 +26,26 @@ document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("[data-demo-action]").forEach((el) => {
     el.addEventListener("click", (e) => {
       e.preventDefault();
-      toast(el.dataset.demoAction + " — not wired up in the demo yet");
+      toast(el.dataset.demoAction + " — coming soon");
     });
   });
+});
+
+// Public mobile drawer (accessible toggle).
+window.togglePublicMenu = function (btn) {
+  const drawer = document.getElementById("pub-drawer");
+  if (!drawer) return;
+  const open = drawer.hidden;
+  drawer.hidden = !open;
+  btn.setAttribute("aria-expanded", String(open));
+  btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+};
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  const drawer = document.getElementById("pub-drawer");
+  if (drawer && !drawer.hidden) {
+    drawer.hidden = true;
+    const btn = document.querySelector(".pub-menu-btn");
+    if (btn) { btn.setAttribute("aria-expanded", "false"); btn.focus(); }
+  }
 });

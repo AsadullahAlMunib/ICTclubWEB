@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem('ict-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <title>Log in · ICT Club</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
@@ -25,23 +26,23 @@
         <div><b style="font-size:22px">18</b><div style="font-size:12px;opacity:.85">Events / year</div></div>
       </div>
     </div>
-    <div style="font-size:12.5px;opacity:.85">Demo preview with sample data</div>
+    <div style="font-size:12.5px;opacity:.85">Learn, build, and grow together</div>
   </div>
   <div style="padding:30px 28px">
   <div style="text-align:center">
     <span class="logo-mark" style="width:44px;height:44px;font-size:21px;border-radius:12px">I</span>
     <h1 style="font-size:21px;font-weight:750;margin:14px 0 4px">Log in to ICT Club</h1>
-    <p class="muted" style="margin:0">Demo preview — pick a role and open its dashboard</p>
+    <p class="muted" style="margin:0">Pick a role and open its dashboard</p>
   </div>
 
   <form style="margin-top:22px" @submit.prevent="location.href = role + '/index.html'">
     <label class="lbl" for="email">Email</label>
-    <input class="input" id="email" type="email" value="demo@ictclub.example" autocomplete="email">
+    <input class="input" id="email" type="email" value="member@ictclub.org" autocomplete="email">
     <label class="lbl" for="password" style="margin-top:14px">Password</label>
-    <input class="input" id="password" type="password" value="demo-password" autocomplete="current-password">
+    <input class="input" id="password" type="password" value="password123" autocomplete="current-password">
 
-    <label class="lbl" style="margin-top:18px">Choose a demo role</label>
-    <div class="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Demo role">
+    <label class="lbl" style="margin-top:18px">Choose a role</label>
+    <div class="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Role">
       <template x-for="r in [['admin','Admin'],['moderator','Moderator'],['teacher','Teacher'],
                               ['member','Member'],['alumni','Alumni'],['guest','Guest']]" :key="r[0]">
         <button type="button" class="btn" style="justify-content:center"
@@ -61,7 +62,7 @@
     <a href="join.html">New here? Join us</a>
   </div>
   <p class="faint" style="text-align:center;font-size:12px;margin:18px 0 0">
-    This is a design preview. Real sign-in starts when the backend is connected.</p>
+    Sign-in opens when the club system goes live.</p>
   </div>
 </main>
 <script src="assets/js/vendor/alpine.min.js" defer></script>

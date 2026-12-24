@@ -362,3 +362,15 @@ strong,b{font-weight:700}
   .lead{font-size:15.5px}
   .prose{font-size:15px}
 }
+
+/* Phase 1: public mobile drawer + login panel heading contrast */
+.pub-menu-btn{display:none}
+.pub-drawer{display:flex;flex-direction:column;padding:8px 16px 14px;gap:2px;
+  border-top:1px solid var(--border);background:var(--surface)}
+.pub-drawer[hidden]{display:none}
+.pub-drawer a{padding:11px 10px;border-radius:8px;color:var(--text);font-weight:550}
+.pub-drawer a:hover{background:var(--surface-2)}
+@media(max-width:767px){.pub-menu-btn{display:inline-flex}}
+.login-art h2,.login-art b{color:#fff}
+.pub-nav b{white-space:nowrap}
+@media(max-width:480px){.pub-nav .btn{padding:7px 10px;font-size:13px}}

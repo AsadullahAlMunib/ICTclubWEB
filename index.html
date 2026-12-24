@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem('ict-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <title>ICT Club — Learn, build, and grow together</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
@@ -30,8 +31,18 @@
       <button class="icon-btn" onclick="toggleTheme()" aria-label="Toggle theme"><i data-lucide="moon"></i></button>
       <a class="btn" href="login.html">Log in</a>
       <a class="btn btn-primary" href="join.html">Join us</a>
+      <button class="icon-btn pub-menu-btn" onclick="togglePublicMenu(this)"
+              aria-label="Open menu" aria-expanded="false" aria-controls="pub-drawer">
+        <i data-lucide="menu"></i></button>
     </div>
   </div>
+  <nav id="pub-drawer" class="pub-drawer" aria-label="Mobile" hidden>
+    <a href="about.html">About</a><a href="events.html">Events</a>
+    <a href="projects.html">Projects</a><a href="blog.html">Blog</a>
+    <a href="notices.html">Notices</a><a href="alumni.html">Alumni</a>
+    <a href="committee.html">Committee</a><a href="contact.html">Contact</a>
+    <a href="faq.html">FAQ</a>
+  </nav>
 </header>
 
 <main>
@@ -156,7 +167,7 @@
 <footer class="pub">
   <div class="pub-wrap" style="display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between">
     <div><b style="color:var(--text)">ICT Club</b>
-      <div style="font-size:13px;margin-top:4px">Learn, build, and grow together · Demo preview</div></div>
+      <div style="font-size:13px;margin-top:4px">Learn, build, and grow together</div></div>
     <nav style="display:flex;gap:16px;flex-wrap:wrap" aria-label="Footer">
       <a href="about.html">About</a><a href="committee.html">Committee</a>
       <a href="events.html">Events</a><a href="blog.html">Blog</a>
@@ -171,7 +182,7 @@
 <script src="assets/js/layout.js"></script>
 <script src="assets/js/app.js"></script>
 <script>
-document.getElementById('home-events').innerHTML = DEMO.events.slice(0,3).map(e => {
+document.getElementById('home-events').innerHTML = DEMO.events.filter(e => e.status === 'published').slice(0,3).map(e => {
   const [day, mon] = e.date.split(' ');
   return `<article class="card card-pad hover-lift">
     <div style="display:flex;gap:14px">

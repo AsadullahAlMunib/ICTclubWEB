@@ -16,6 +16,7 @@ class FakeDB {
     this.events = [];
     this.notices = [];
     this.registrations = new Set();
+    this.loginAttempts = [];
   }
   prepare(sql) {
     const db = this;
@@ -38,12 +39,31 @@ class FakeDB {
         if (sql.includes("FROM events WHERE id")) {
           return db.events.find((e) => e.id === a[0] && e.status === "published") || null;
         }
+        if (sql.includes("FROM login_attempts")) {
+          return { n: db.loginAttempts.filter((x) =>
+            !x.success && x.created_at > a[0] && (x.email === a[1] || x.ip === a[2])).length };
+        }
+        if (sql.includes("COUNT(*) AS n FROM users")) {
+          return { n: [...db.usersById.values()].filter(
+            (u) => u.role === "admin" && u.status !== "archived").length };
+        }
+        if (sql.includes("SELECT role FROM users WHERE id")) {
+          const u = db.usersById.get(a[0]); return u ? { role: u.role } : null;
+        }
+        if (sql.includes("email_verified_at")) {
+          const u = db.users.get(a[0]);
+          return u ? { email_verified_at: u.email_verified_at || null } : null;
+        }
+        if (sql.includes("FROM event_registrations WHERE event_id")) {
+          return db.registrations.has(`${a[0]}:${a[1]}`) ? { id: "x" } : null;
+        }
         if (sql.includes("COUNT(*)")) {
           return { n: [...db.registrations].filter((r) => r.startsWith(a[0] + ":")).length };
         }
         return null;
       },
       async all() {
+        const a = this._args;
         if (sql.includes("FROM users")) {
           return { results: [...db.usersById.values()].map(
             ({ password_hash, ...u }) => u) };
@@ -51,8 +71,15 @@ class FakeDB {
         if (sql.includes("FROM applications")) {
           return { results: [...db.applications.values()].filter((x) => x.status === "pending") };
         }
-        if (sql.includes("FROM events")) return { results: db.events };
-        if (sql.includes("FROM notices")) return { results: db.notices };
+        if (sql.includes("FROM events")) {
+          return { results: db.events.filter((e) =>
+            e.status === "published" && (a.length === 0 || a.includes(e.audience || "members"))) };
+        }
+        if (sql.includes("FROM notices")) {
+          return { results: db.notices.filter((n) =>
+            (n.status || "published") === "published" &&
+            (a.length === 0 || a.includes(n.audience || "members"))) };
+        }
         if (sql.includes("FROM audit_log")) return { results: db.audit };
         return { results: [] };
       },
@@ -77,14 +104,23 @@ class FakeDB {
           if (u && u.role === "guest") { u.role = "member"; u.status = "active"; }
         } else if (sql.startsWith("UPDATE users SET role = ?")) {
           const u = db.usersById.get(a[2]); if (u) u.role = a[0];
+        } else if (sql.startsWith("INSERT INTO login_attempts")) {
+          db.loginAttempts.push({ email: a[1], ip: a[2], success: a[3], created_at: a[4] });
         } else if (sql.startsWith("INSERT INTO events")) {
-          db.events.push({ id: a[0], title: a[1], seats: a[5], status: a[7] });
+          db.events.push({ id: a[0], title: a[1], seats: a[5], audience: a[6], status: a[7] });
         } else if (sql.startsWith("INSERT INTO event_registrations")) {
-          const key = `${a[1]}:${a[2]}`;
-          if (db.registrations.has(key)) throw new Error("UNIQUE constraint failed");
+          // Atomic insert-select: args id, user_id, created_at, event_id, user_id
+          const event = db.events.find((e) => e.id === a[3] && e.status === "published");
+          const key = `${a[3]}:${a[1]}`;
+          const taken = [...db.registrations].filter((r) => r.startsWith(a[3] + ":")).length;
+          if (!event || db.registrations.has(key) ||
+              (event.seats && taken >= event.seats)) {
+            return { success: true, meta: { changes: 0 } };
+          }
           db.registrations.add(key);
+          return { success: true, meta: { changes: 1 } };
         } else if (sql.startsWith("INSERT INTO notices")) {
-          db.notices.push({ id: a[0], title: a[1] });
+          db.notices.push({ id: a[0], title: a[1], audience: a[3], status: "published" });
         } else if (sql.startsWith("INSERT INTO audit_log")) {
           db.audit.push({ action: a[2], target: a[3] });
         }
@@ -94,12 +130,12 @@ class FakeDB {
   }
 }
 
-async function call(db, method, path, { body, cookie } = {}) {
+async function call(db, method, path, { body, cookie, env = {} } = {}) {
   const res = await worker.fetch(new Request("http://localhost" + path, {
     method,
     headers: { "content-type": "application/json", ...(cookie ? { cookie } : {}) },
     body: body ? JSON.stringify(body) : undefined,
-  }), { DB: db });
+  }), { DB: db, ...env });
   const text = await res.text();
   return { status: res.status, data: text ? JSON.parse(text) : null,
            cookie: res.headers.get("set-cookie") };
@@ -129,7 +165,7 @@ test("permission matrix: parallel teacher/moderator branches", () => {
 
 test("password hashing round-trip", async () => {
   const hash = await hashPassword("s3cret-password");
-  assert.match(hash, /^pbkdf2\$210000\$/);
+  assert.match(hash, /^pbkdf2\$100000\$/); // Workers cap
   assert.equal(await verifyPassword("s3cret-password", hash), true);
   assert.equal(await verifyPassword("wrong-password", hash), false);
 });
@@ -207,4 +243,97 @@ test("events: teacher creates pending, member registers once", async () => {
   const denied = await call(db, "POST", `/api/events/${created.data.id}/register`,
     { cookie: guest.cookie });
   assert.equal(denied.status, 403);
+});
+
+test("login lockout after 5 failures", async () => {
+  const db = new FakeDB();
+  await makeUser(db, "member@example.com", "member");
+  for (let i = 0; i < 5; i++) {
+    const bad = await call(db, "POST", "/api/auth/login",
+      { body: { email: "member@example.com", password: "wrong-password" } });
+    assert.equal(bad.status, 401);
+  }
+  const locked = await call(db, "POST", "/api/auth/login",
+    { body: { email: "member@example.com", password: "correct-password" } });
+  assert.equal(locked.status, 429);
+});
+
+test("audience filtering: guest and alumni never see members-only", async () => {
+  const db = new FakeDB();
+  db.events.push(
+    { id: "e1", title: "Public", audience: "public", status: "published" },
+    { id: "e2", title: "Members", audience: "members", status: "published" },
+    { id: "e3", title: "Alumni", audience: "alumni", status: "published" },
+    { id: "e4", title: "Draft", audience: "public", status: "draft" });
+  db.notices.push(
+    { id: "n1", title: "Public", audience: "public", status: "published" },
+    { id: "n2", title: "Members", audience: "members", status: "published" });
+  const guest = await makeUser(db, "guest@example.com", "guest", "pending");
+  const g = await call(db, "GET", "/api/events", { cookie: guest.cookie });
+  assert.deepEqual(g.data.events.map((e) => e.id), ["e1"]);
+  const gn = await call(db, "GET", "/api/notices", { cookie: guest.cookie });
+  assert.deepEqual(gn.data.notices.map((n) => n.id), ["n1"]);
+  const alumni = await makeUser(db, "alumni@example.com", "alumni");
+  const a = await call(db, "GET", "/api/events", { cookie: alumni.cookie });
+  assert.deepEqual(a.data.events.map((e) => e.id), ["e1", "e3"]);
+  const denied = await call(db, "POST", "/api/events/e2/register",
+    { cookie: alumni.cookie });
+  assert.equal(denied.status, 403);
+});
+
+test("seat limit: last seat cannot be oversold", async () => {
+  const db = new FakeDB();
+  db.events.push({ id: "e1", title: "Tiny", seats: 1, audience: "members", status: "published" });
+  const m1 = await makeUser(db, "m1@example.com", "member");
+  const m2 = await makeUser(db, "m2@example.com", "member");
+  assert.equal((await call(db, "POST", "/api/events/e1/register", { cookie: m1.cookie })).status, 201);
+  const full = await call(db, "POST", "/api/events/e1/register", { cookie: m2.cookie });
+  assert.equal(full.status, 409);
+  assert.match(full.data.error.message, /full/);
+});
+
+test("last admin cannot be demoted", async () => {
+  const db = new FakeDB();
+  const admin = await makeUser(db, "admin@example.com", "admin");
+  const denied = await call(db, "POST", `/api/admin/users/${admin.id}/role`,
+    { cookie: admin.cookie, body: { role: "member" } });
+  assert.equal(denied.status, 409);
+  await makeUser(db, "admin2@example.com", "admin");
+  const ok = await call(db, "POST", `/api/admin/users/${admin.id}/role`,
+    { cookie: admin.cookie, body: { role: "member" } });
+  assert.equal(ok.status, 200);
+});
+
+test("email verification gate blocks approval when enabled", async () => {
+  const db = new FakeDB();
+  await call(db, "POST", "/api/auth/register",
+    { body: { name: "Rafiul Islam", email: "rafi@example.com", password: "long-password" } });
+  const app = await call(db, "POST", "/api/applications",
+    { body: { name: "Rafiul Islam", email: "rafi@example.com" } });
+  const mod = await makeUser(db, "mod@example.com", "moderator");
+  const env = { EMAIL_VERIFICATION_REQUIRED: "1" };
+  const blocked = await call(db, "POST", `/api/applications/${app.data.id}/approve`,
+    { cookie: mod.cookie, env });
+  assert.equal(blocked.status, 409);
+  db.users.get("rafi@example.com").email_verified_at = new Date().toISOString();
+  const ok = await call(db, "POST", `/api/applications/${app.data.id}/approve`,
+    { cookie: mod.cookie, env });
+  assert.equal(ok.status, 200);
+});
+
+test("bearer token auth and CORS for GitHub Pages origin", async () => {
+  const db = new FakeDB();
+  await makeUser(db, "member@example.com", "member");
+  const login = await call(db, "POST", "/api/auth/login",
+    { body: { email: "member@example.com", password: "correct-password" } });
+  assert.ok(login.data.token);
+  const res = await worker.fetch(new Request("http://localhost/api/me", {
+    headers: { authorization: `Bearer ${login.data.token}` },
+  }), { DB: db });
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get("access-control-allow-origin"),
+    "https://asadullahalmunib.github.io");
+  const preflight = await worker.fetch(new Request("http://localhost/api/me",
+    { method: "OPTIONS" }), { DB: db });
+  assert.equal(preflight.status, 204);
 });

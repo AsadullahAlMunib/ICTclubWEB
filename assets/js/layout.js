@@ -57,7 +57,7 @@
     ],
     guest: [
       ["Menu", [["index.html","layout-dashboard","Dashboard"],["application.html","file-clock","My Application"],["events.html","calendar-days","Public Events"],["notices.html","megaphone","Notices"]]],
-      ["Explore", [["courses.html","book-open","Courses Preview"],["projects.html","folder-kanban","Projects"],["blog.html","newspaper","Blog"],["gallery.html","images","Gallery"],["committee.html","users-round","Committee"],["faq.html","circle-help","FAQ"]]],
+      ["Explore", [["courses.html","book-open","Courses"],["projects.html","folder-kanban","Projects"],["blog.html","newspaper","Blog"],["gallery.html","images","Gallery"],["committee.html","users-round","Committee"],["faq.html","circle-help","FAQ"]]],
       ["Account", [["notifications.html","bell","Notifications"],["profile.html","circle-user-round","My Profile"]]]
     ]
   };
@@ -66,7 +66,7 @@
   const role = body.dataset.role || "member";
   const page = body.dataset.page || "index.html";
   const title = body.dataset.title || "Dashboard";
-  const user = (window.DEMO && DEMO.users[role]) || { name: "Demo User", role: role, initials: "DU" };
+  const user = (window.DEMO && DEMO.users[role]) || { name: "ICT Club", role: role, initials: "IC" };
   const prefix = body.dataset.prefix || ""; // "" at root, "../" in role folders
 
   function sidebarHTML() {
@@ -82,7 +82,7 @@
         <span class="logo-mark">I</span>
         <div style="line-height:1.2">
           <div style="font-weight:750">ICT Club</div>
-          <div class="faint" style="font-size:11.5px">${user.role} panel · Demo</div>
+          <div class="faint" style="font-size:11.5px">${user.role} panel</div>
         </div>
       </div>
       <nav class="nav">${groups}</nav>
@@ -108,7 +108,7 @@
       <div class="crumbs">Home / <b>${title}</b></div>
       <div class="search"><i data-lucide="search"></i>
         <input type="search" placeholder="Search…" aria-label="Search"></div>
-      <span class="badge badge-warning" title="Design preview with sample data">Demo data</span>
+      
       <button class="icon-btn" onclick="toggleTheme()" aria-label="Toggle theme">
         <i data-lucide="moon"></i></button>
       <a class="icon-btn" href="notifications.html" aria-label="Notifications">

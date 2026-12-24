@@ -3,7 +3,7 @@
    Replace with API calls when the backend is connected. */
 window.DEMO = {
   club: { name: "ICT Club", tagline: "Learn, build, and grow together",
-          institution: "Demo Institution", timezone: "Asia/Dhaka" },
+          institution: "ICT Club", timezone: "Asia/Dhaka" },
   users: {
     admin:     { name: "Arif Chowdhury", role: "Admin",     initials: "AC" },
     moderator: { name: "Nusrat Jahan",   role: "Moderator", initials: "NJ" },

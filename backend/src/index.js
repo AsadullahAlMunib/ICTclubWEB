@@ -5,7 +5,10 @@
 import { hasPermission } from "./permissions.js";
 
 const SESSION_DAYS = 30;
-const PBKDF2_ITERATIONS = 210000;
+// Cloudflare Workers caps PBKDF2 iterations at 100,000.
+const PBKDF2_ITERATIONS = 100000;
+const LOGIN_MAX_FAILURES = 5;
+const LOGIN_WINDOW_MINUTES = 15;
 
 function json(data, status = 200, headers = {}) {
   return new Response(JSON.stringify(data), {
@@ -54,11 +57,20 @@ async function audit(db, actorId, action, target, detail) {
   ).bind(uid(), actorId, action, target, detail || null, now()).run();
 }
 
-async function currentUser(request, db) {
+function sessionToken(request) {
+  // Bearer token first: the site lives on GitHub Pages, the API on
+  // workers.dev, so a SameSite=Lax cookie would never be sent.
+  const auth = request.headers.get("authorization") || "";
+  if (auth.startsWith("Bearer ")) return auth.slice(7).trim();
   const cookie = request.headers.get("cookie") || "";
   const match = cookie.match(/(?:^|;\s*)ict_session=([^;]+)/);
-  if (!match) return null;
-  const tokenHash = await sha256Hex(decodeURIComponent(match[1]));
+  return match ? decodeURIComponent(match[1]) : null;
+}
+
+async function currentUser(request, db) {
+  const token = sessionToken(request);
+  if (!token) return null;
+  const tokenHash = await sha256Hex(token);
   const row = await db.prepare(
     `SELECT u.id, u.name, u.email, u.role, u.status
        FROM sessions s JOIN users u ON u.id = s.user_id
@@ -79,8 +91,34 @@ async function body(request) {
 }
 const clean = (v, max = 200) => String(v ?? "").trim().slice(0, max);
 
-export default {
-  async fetch(request, env) {
+// Which content audiences each role may see. Guest (pending applicant)
+// sees public only; alumni never see members-only content.
+const AUDIENCES = {
+  guest: ["public"],
+  alumni: ["public", "alumni"],
+  member: ["public", "members"],
+  teacher: ["public", "members"],
+  moderator: ["public", "members", "alumni"],
+  admin: ["public", "members", "alumni"],
+};
+const audiencesFor = (role) => AUDIENCES[role] || ["public"];
+const placeholders = (list) => list.map(() => "?").join(",");
+
+async function loginLocked(db, email, ip) {
+  const since = new Date(Date.now() - LOGIN_WINDOW_MINUTES * 60e3).toISOString();
+  const row = await db.prepare(
+    `SELECT COUNT(*) AS n FROM login_attempts
+      WHERE success = 0 AND created_at > ? AND (email = ? OR ip = ?)`
+  ).bind(since, email, ip).first();
+  return row && row.n >= LOGIN_MAX_FAILURES;
+}
+async function recordLoginAttempt(db, email, ip, success) {
+  await db.prepare(
+    "INSERT INTO login_attempts (id, email, ip, success, created_at) VALUES (?,?,?,?,?)"
+  ).bind(uid(), email, ip, success ? 1 : 0, now()).run();
+}
+
+async function handle(request, env) {
     const db = env.DB;
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/$/, "") || "/";
@@ -150,13 +188,19 @@ export default {
     if (path === "/api/auth/login" && method === "POST") {
       const data = await body(request);
       const email = clean(data.email, 160).toLowerCase();
+      const ip = request.headers.get("cf-connecting-ip") || "unknown";
+      if (await loginLocked(db, email, ip)) {
+        return err(429, "Too many failed attempts. Please try again in 15 minutes.");
+      }
       const user = await db.prepare(
         "SELECT id, name, email, role, status, password_hash FROM users WHERE email = ?"
       ).bind(email).first();
       // Generic error: never reveal whether the account exists.
       if (!user || !(await verifyPassword(String(data.password || ""), user.password_hash))) {
+        await recordLoginAttempt(db, email, ip, false);
         return err(401, "Email or password is incorrect.");
       }
+      await recordLoginAttempt(db, email, ip, true);
       if (user.status === "suspended" || user.status === "archived") {
         return err(403, "This account is not active. Please contact an admin.");
       }
@@ -168,7 +212,7 @@ export default {
       ).bind(uid(), user.id, await sha256Hex(token), expires, now()).run();
       await audit(db, user.id, "login", user.id);
       return json(
-        { user: { id: user.id, name: user.name, email: user.email, role: user.role, status: user.status } },
+        { token, user: { id: user.id, name: user.name, email: user.email, role: user.role, status: user.status } },
         200,
         { "set-cookie": `ict_session=${encodeURIComponent(token)}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=${SESSION_DAYS * 86400}` }
       );
@@ -177,11 +221,10 @@ export default {
     const user = await currentUser(request, db);
 
     if (path === "/api/auth/logout" && method === "POST") {
-      const cookie = request.headers.get("cookie") || "";
-      const match = cookie.match(/(?:^|;\s*)ict_session=([^;]+)/);
-      if (match) {
+      const token = sessionToken(request);
+      if (token) {
         await db.prepare("DELETE FROM sessions WHERE token_hash = ?")
-          .bind(await sha256Hex(decodeURIComponent(match[1]))).run();
+          .bind(await sha256Hex(token)).run();
       }
       return json({ ok: true }, 200,
         { "set-cookie": "ict_session=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0" });
@@ -221,6 +264,16 @@ export default {
       await db.prepare(
         "UPDATE applications SET status = ?, reviewed_by = ?, reviewed_at = ? WHERE id = ?"
       ).bind(status, user.id, now(), id).run();
+      if (decision === "approve" && env.EMAIL_VERIFICATION_REQUIRED === "1") {
+        // Enabled only once an email provider is connected; see
+        // docs/EMAIL-VERIFICATION.md. Prevents claiming membership
+        // with an account created on someone else's email.
+        const account = await db.prepare(
+          "SELECT email_verified_at FROM users WHERE email = ?").bind(app.email).first();
+        if (account && !account.email_verified_at) {
+          return err(409, "The applicant account email is not verified yet.");
+        }
+      }
       if (decision === "approve") {
         // Promote the matching guest account to member, if one exists.
         await db.prepare(
@@ -235,9 +288,11 @@ export default {
     // ---------- events & notices ----------
     if (path === "/api/events" && method === "GET") {
       if (!user) return err(401, "Please sign in.");
+      const audiences = audiencesFor(user.role);
       const { results } = await db.prepare(
         `SELECT id, title, venue, starts_at, seats, audience, status FROM events
-          WHERE status = 'published' ORDER BY starts_at LIMIT 100`).all();
+          WHERE status = 'published' AND audience IN (${placeholders(audiences)})
+          ORDER BY starts_at LIMIT 100`).bind(...audiences).all();
       return json({ events: results });
     }
     if (path === "/api/events" && method === "POST") {
@@ -265,29 +320,45 @@ export default {
       if (denied) return denied;
       const eventId = registerMatch[1];
       const event = await db.prepare(
-        "SELECT id, seats FROM events WHERE id = ? AND status = 'published'").bind(eventId).first();
+        "SELECT id, seats, audience FROM events WHERE id = ? AND status = 'published'"
+      ).bind(eventId).first();
       if (!event) return err(404, "Event not found.");
-      if (event.seats) {
-        const count = await db.prepare(
-          "SELECT COUNT(*) AS n FROM event_registrations WHERE event_id = ? AND status = 'registered'"
-        ).bind(eventId).first();
-        if (count.n >= event.seats) return err(409, "This event is full.");
+      if (!audiencesFor(user.role).includes(event.audience)) {
+        return err(403, "This event is not open to your role.");
       }
-      try {
-        await db.prepare(
-          "INSERT INTO event_registrations (id, event_id, user_id, created_at) VALUES (?,?,?,?)"
-        ).bind(uid(), eventId, user.id, now()).run();
-      } catch {
-        return err(409, "You are already registered for this event.");
+      // One statement: seat limit and duplicate check are evaluated
+      // atomically with the insert, so parallel requests cannot
+      // oversell the last seat.
+      const result = await db.prepare(
+        `INSERT INTO event_registrations (id, event_id, user_id, created_at)
+         SELECT ?, e.id, ?, ?
+           FROM events e
+          WHERE e.id = ? AND e.status = 'published'
+            AND (e.seats IS NULL OR (
+              SELECT COUNT(*) FROM event_registrations r
+               WHERE r.event_id = e.id AND r.status = 'registered') < e.seats)
+            AND NOT EXISTS (
+              SELECT 1 FROM event_registrations r
+               WHERE r.event_id = e.id AND r.user_id = ?)`
+      ).bind(uid(), user.id, now(), eventId, user.id).run();
+      if (!result.meta || result.meta.changes === 0) {
+        const existing = await db.prepare(
+          "SELECT id FROM event_registrations WHERE event_id = ? AND user_id = ?"
+        ).bind(eventId, user.id).first();
+        return existing
+          ? err(409, "You are already registered for this event.")
+          : err(409, "This event is full.");
       }
       return json({ ok: true, event_id: eventId }, 201);
     }
 
     if (path === "/api/notices" && method === "GET") {
       if (!user) return err(401, "Please sign in.");
+      const audiences = audiencesFor(user.role);
       const { results } = await db.prepare(
         `SELECT id, title, body, audience, pinned, created_at FROM notices
-          WHERE status = 'published' ORDER BY pinned DESC, created_at DESC LIMIT 100`).all();
+          WHERE status = 'published' AND audience IN (${placeholders(audiences)})
+          ORDER BY pinned DESC, created_at DESC LIMIT 100`).bind(...audiences).all();
       return json({ notices: results });
     }
     if (path === "/api/notices" && method === "POST") {
@@ -323,6 +394,17 @@ export default {
       const data = await body(request);
       const roles = ["admin", "moderator", "teacher", "member", "alumni", "guest"];
       if (!roles.includes(data.role)) return err(400, "Unknown role.");
+      const target = await db.prepare("SELECT role FROM users WHERE id = ?")
+        .bind(roleMatch[1]).first();
+      if (!target) return err(404, "User not found.");
+      if (target.role === "admin" && data.role !== "admin") {
+        const admins = await db.prepare(
+          "SELECT COUNT(*) AS n FROM users WHERE role = 'admin' AND status != 'archived'"
+        ).first();
+        if (admins && admins.n <= 1) {
+          return err(409, "The last admin cannot be demoted.");
+        }
+      }
       await db.prepare("UPDATE users SET role = ?, updated_at = ? WHERE id = ?")
         .bind(data.role, now(), roleMatch[1]).run();
       // Role change ends existing sessions so the new role applies cleanly.
@@ -332,5 +414,23 @@ export default {
     }
 
     return err(404, "Not found.");
+}
+
+export default {
+  async fetch(request, env) {
+    // The site is hosted on GitHub Pages; the API answers cross-origin
+    // for that origin only (override with ALLOWED_ORIGIN).
+    const origin = env.ALLOWED_ORIGIN || "https://asadullahalmunib.github.io";
+    const cors = {
+      "access-control-allow-origin": origin,
+      "access-control-allow-methods": "GET, POST, OPTIONS",
+      "access-control-allow-headers": "content-type, authorization",
+      "vary": "Origin",
+    };
+    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
+    const response = await handle(request, env);
+    const headers = new Headers(response.headers);
+    for (const [k, v] of Object.entries(cors)) headers.set(k, v);
+    return new Response(response.body, { status: response.status, headers });
   },
 };

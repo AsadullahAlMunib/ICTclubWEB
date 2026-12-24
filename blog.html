@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem('ict-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <title>Blog · ICT Club</title>
 <meta name="description" content="ICT Club — Learn, build, and grow together.">
 <script src="assets/js/vendor/tailwind-browser.js"></script>
@@ -27,8 +28,18 @@
       <button class="icon-btn" onclick="toggleTheme()" aria-label="Toggle theme"><i data-lucide="moon"></i></button>
       <a class="btn" href="login.html">Log in</a>
       <a class="btn btn-primary" href="join.html">Join us</a>
+      <button class="icon-btn pub-menu-btn" onclick="togglePublicMenu(this)"
+              aria-label="Open menu" aria-expanded="false" aria-controls="pub-drawer">
+        <i data-lucide="menu"></i></button>
     </div>
   </div>
+  <nav id="pub-drawer" class="pub-drawer" aria-label="Mobile" hidden>
+    <a href="about.html">About</a><a href="events.html">Events</a>
+    <a href="projects.html">Projects</a><a href="blog.html">Blog</a>
+    <a href="notices.html">Notices</a><a href="alumni.html">Alumni</a>
+    <a href="committee.html">Committee</a><a href="contact.html">Contact</a>
+    <a href="faq.html">FAQ</a>
+  </nav>
 </header>
 <main><section class="pub-wrap" style="padding-top:52px;padding-bottom:8px">
           <span class="eyebrow rise">ICT Club</span>
@@ -49,7 +60,7 @@
 <footer class="pub">
   <div class="pub-wrap" style="display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between">
     <div><b style="color:var(--text)">ICT Club</b>
-      <div style="font-size:13px;margin-top:4px">Learn, build, and grow together · Demo preview</div></div>
+      <div style="font-size:13px;margin-top:4px">Learn, build, and grow together</div></div>
     <nav style="display:flex;gap:16px;flex-wrap:wrap" aria-label="Footer">
       <a href="about.html">About</a><a href="committee.html">Committee</a>
       <a href="events.html">Events</a><a href="blog.html">Blog</a>

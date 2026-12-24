@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem('ict-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <title>Admin Dashboard · ICT Club</title>
 <meta name="description" content="ICT Club — Learn, build, and grow together।">
 <script src="../assets/js/vendor/tailwind-browser.js"></script>
@@ -60,7 +61,7 @@
       <span class="icon-tile"><i data-lucide="bar-chart-3"></i></span>
       <div style="font-weight:650;margin-top:9px;font-size:13.5px">Analytics</div></a></div><div class="grid lg:grid-cols-3 gap-4" style="margin-top:16px"><div class="lg:col-span-2">
 <div class="card card-pad rise rise-2">
-  <h3>Member growth</h3><p class="sub">Last 6 months · Demo data</p>
+  <h3>Member growth</h3><p class="sub">Last 6 months</p>
   <svg viewBox="0 0 640 200" style="width:100%;height:auto;margin-top:10px" role="img" aria-label="Member growth chart">
     <g stroke="var(--border)"><line x1="44" y1="30" x2="624" y2="30"/><line x1="44" y1="80" x2="624" y2="80"/>
     <line x1="44" y1="130" x2="624" y2="130"/><line x1="44" y1="170" x2="624" y2="170"/></g>
@@ -156,16 +157,7 @@ document.getElementById('activity').innerHTML = DEMO.activity.map(a =>
       <div style="flex:1">New ICT Lab usage rules</div></div>
   </div>
   <div class="card card-pad rise rise-5">
-    <h3>Club health</h3><p class="sub">At a glance</p>
-    <div style="margin-top:10px">
-      <div style="display:flex;justify-content:space-between"><span>Attendance</span><b class="num">86%</b></div>
-      <div class="progress" style="margin:5px 0 12px"><i style="width:86%"></i></div>
-      <div style="display:flex;justify-content:space-between"><span>Dues collected</span><b class="num">86%</b></div>
-      <div class="progress" style="margin:5px 0 12px"><i style="width:86%"></i></div>
-      <div style="display:flex;justify-content:space-between"><span>Course completion</span><b class="num">65%</b></div>
-      <div class="progress" style="margin:5px 0 4px"><i style="width:65%"></i></div>
-    </div>
-  </div>
+    <h3>Club health</h3><p class="sub">At a glance</p><div style="margin-top:10px"><div style="display:flex;justify-content:space-between"><span>Attendance</span><b class="num">86%</b></div><div class="progress" style="margin:5px 0 12px"><i style="width:86%"></i></div><div style="display:flex;justify-content:space-between"><span>Dues collected</span><b class="num">86%</b></div><div class="progress" style="margin:5px 0 12px"><i style="width:86%"></i></div><div style="display:flex;justify-content:space-between"><span>Course completion</span><b class="num">65%</b></div><div class="progress" style="margin:5px 0 12px"><i style="width:65%"></i></div></div></div>
 </div>
     </main>
   </div>

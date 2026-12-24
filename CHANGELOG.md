@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.3.0] - 2026-12-24
+
+Phase 1 urgent bugs and security:
+
+- Public pages get an accessible mobile menu drawer; login panel
+  heading contrast fixed; dashboard widgets are role-specific now.
+- Public home and events show published events only.
+- "Demo/Sample/Preview" wording removed from the interface.
+- Theme is applied in `<head>` — no dark-mode white flash.
+- Backend: PBKDF2 lowered to 100,000 iterations (Workers cap), login
+  rate limit with 15-minute lockout after 5 failures, role-based
+  audience filtering for events/notices and registration, atomic
+  seat booking, last-admin demotion guard, CORS + bearer-token auth
+  for the GitHub Pages front-end, email-verification design with an
+  enforcement switch (provider not connected yet).
+- Teacher/Moderator `event:register` reconciled between docs and code.
+- Backend tests: 12 passing.
+
 ## 0.2.0 — 2026-12-24
 - All pages built: 22 public pages and every role dashboard page
   (admin, moderator, teacher, member, alumni, guest) — 134 HTML pages.

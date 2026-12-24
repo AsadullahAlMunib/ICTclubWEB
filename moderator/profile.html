@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem('ict-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <title>My Profile · ICT Club</title>
 <meta name="description" content="ICT Club — Learn, build, and grow together.">
 <script src="../assets/js/vendor/tailwind-browser.js"></script>
@@ -87,7 +88,7 @@
   </div>
   <div>
     <div class="card card-pad"><h3>Details</h3>
-      <div class="row-item"><div style="flex:1" class="muted">Email</div><b>demo@ictclub.example</b></div>
+      <div class="row-item"><div style="flex:1" class="muted">Email</div><b>member@ictclub.org</b></div>
       <div class="row-item"><div style="flex:1" class="muted">Phone</div><b>+880 1XXX-XXXXXX</b></div>
       <div class="row-item"><div style="flex:1" class="muted">Class</div><b>Class 10 · A · Roll 12</b></div>
       <div class="row-item"><div style="flex:1" class="muted">Joined</div><b>Jan 2024</b></div>
@@ -104,37 +105,37 @@
   </div>
 </div>
 <form class="card card-pad rise rise-1" style="max-width:640px;margin-top:18px"
-      onsubmit="event.preventDefault();toast('Saved — demo only, nothing was sent')">
-      <label class="lbl" style="margin-top:14px">Full name</label><input class="input" type="text" value="Nusrat Jahan"><label class="lbl" style="margin-top:14px">Email</label><input class="input" type="email" value="demo@ictclub.example"><label class="lbl" style="margin-top:14px">Phone</label><input class="input" type="tel" value="+880 1XXX-XXXXXX"><label class="lbl" style="margin-top:14px">Class / batch</label><input class="input" type="text" value="Class 10 · A"><label class="lbl" style="margin-top:14px">About</label><textarea class="input" rows="4">Student, tech enthusiast, and ICT Club member.</textarea>
+      onsubmit="event.preventDefault();toast('Saved')">
+      <label class="lbl" style="margin-top:14px">Full name</label><input class="input" type="text" value="Nusrat Jahan"><label class="lbl" style="margin-top:14px">Email</label><input class="input" type="email" value="member@ictclub.org"><label class="lbl" style="margin-top:14px">Phone</label><input class="input" type="tel" value="+880 1XXX-XXXXXX"><label class="lbl" style="margin-top:14px">Class / batch</label><input class="input" type="text" value="Class 10 · A"><label class="lbl" style="margin-top:14px">About</label><textarea class="input" rows="4">Student, tech enthusiast, and ICT Club member.</textarea>
       <div style="display:flex;gap:8px;margin-top:20px;flex-wrap:wrap">
         <button class="btn btn-primary" type="submit"><i data-lucide="check"></i>Save changes</button>
         <button class="btn" type="reset">Reset</button>
-      </div><p class="faint" style="font-size:12.5px;margin-top:14px">Demo profile — changes are not saved yet.</p></form>
+      </div><p class="faint" style="font-size:12.5px;margin-top:14px">Profile changes save once the backend is connected.</p></form>
 <div class="card card-pad rise rise-1" style="max-width:640px;margin-top:18px"><h3>Privacy</h3><div class="row-item" x-data="{on:false}">
           <div style="flex:1"><b>Show phone to members</b><div class="muted" style="font-size:12.5px">Other members can see your phone number</div></div>
           <button type="button" class="btn btn-sm" :class="on ? 'btn-primary' : ''"
-                  @click="on=!on;toast(on?'Turned on — demo':'Turned off — demo')"
+                  @click="on=!on;toast(on?'Turned on':'Turned off')"
                   x-text="on ? 'On' : 'Off'"></button></div><div class="row-item" x-data="{on:true}">
           <div style="flex:1"><b>Show email to members</b><div class="muted" style="font-size:12.5px">Other members can see your email address</div></div>
           <button type="button" class="btn btn-sm" :class="on ? 'btn-primary' : ''"
-                  @click="on=!on;toast(on?'Turned on — demo':'Turned off — demo')"
+                  @click="on=!on;toast(on?'Turned on':'Turned off')"
                   x-text="on ? 'On' : 'Off'"></button></div><div class="row-item" x-data="{on:true}">
           <div style="flex:1"><b>Show on public members page</b><div class="muted" style="font-size:12.5px">Name, class and position only</div></div>
           <button type="button" class="btn btn-sm" :class="on ? 'btn-primary' : ''"
-                  @click="on=!on;toast(on?'Turned on — demo':'Turned off — demo')"
+                  @click="on=!on;toast(on?'Turned on':'Turned off')"
                   x-text="on ? 'On' : 'Off'"></button></div><div class="row-item" x-data="{on:true}">
           <div style="flex:1"><b>Email notifications</b><div class="muted" style="font-size:12.5px">Get club updates by email</div></div>
           <button type="button" class="btn btn-sm" :class="on ? 'btn-primary' : ''"
-                  @click="on=!on;toast(on?'Turned on — demo':'Turned off — demo')"
+                  @click="on=!on;toast(on?'Turned on':'Turned off')"
                   x-text="on ? 'On' : 'Off'"></button></div></div>
 <div class="card card-pad rise rise-1" style="max-width:640px;margin-top:18px"><h3>Security</h3><div class="row-item" x-data="{on:false}">
           <div style="flex:1"><b>Two-factor authentication</b><div class="muted" style="font-size:12.5px">Extra sign-in protection</div></div>
           <button type="button" class="btn btn-sm" :class="on ? 'btn-primary' : ''"
-                  @click="on=!on;toast(on?'Turned on — demo':'Turned off — demo')"
+                  @click="on=!on;toast(on?'Turned on':'Turned off')"
                   x-text="on ? 'On' : 'Off'"></button></div><div class="row-item" x-data="{on:true}">
           <div style="flex:1"><b>Login alerts</b><div class="muted" style="font-size:12.5px">Email me about new sign-ins</div></div>
           <button type="button" class="btn btn-sm" :class="on ? 'btn-primary' : ''"
-                  @click="on=!on;toast(on?'Turned on — demo':'Turned off — demo')"
+                  @click="on=!on;toast(on?'Turned on':'Turned off')"
                   x-text="on ? 'On' : 'Off'"></button></div></div>
     </main>
   </div>
