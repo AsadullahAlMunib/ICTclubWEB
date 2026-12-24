@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polls · ICT Club</title>
+<link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+<meta name="description" content="ICT Club — Learn, build, and grow together.">
+<script src="../assets/js/vendor/tailwind-browser.js"></script>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body data-role="moderator" data-page="polls.html" data-title="Polls" data-prefix="../">
+<div class="shell">
+  <div id="sidebar"></div>
+  <div class="main">
+    <div id="topbar"></div>
+    <main class="content">
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between">
+        <div><h1 class="page-title">Polls</h1><p class="page-sub">Vote on club decisions</p></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"></div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-4" style="margin-top:18px"><div class="card card-pad hover-lift"><h3>Next workshop topic?</h3>
+              <p class="sub" style="margin-top:6px">Robotics 46% · AI 34% · Web 20%</p>
+              <div style="display:flex;gap:8px;align-items:center;margin-top:14px">
+                <span class="badge badge-success">Open</span>
+                <span class="faint" style="font-size:12.5px">212 votes</span><span style="flex:1"></span>
+                <button class="btn btn-sm" data-demo-action="Vote">Vote</button></div></div><div class="card card-pad hover-lift"><h3>Annual showcase date</h3>
+              <p class="sub" style="margin-top:6px">25 Jan 58% · 1 Feb 42%</p>
+              <div style="display:flex;gap:8px;align-items:center;margin-top:14px">
+                <span class="badge badge-success">Open</span>
+                <span class="faint" style="font-size:12.5px">164 votes</span><span style="flex:1"></span>
+                <button class="btn btn-sm" data-demo-action="Vote">Vote</button></div></div><div class="card card-pad hover-lift"><h3>Club T-shirt colour</h3>
+              <p class="sub" style="margin-top:6px">Navy 51% · White 29% · Black 20%</p>
+              <div style="display:flex;gap:8px;align-items:center;margin-top:14px">
+                <span class="badge badge-neutral">Closed</span>
+                <span class="faint" style="font-size:12.5px">Closed</span><span style="flex:1"></span>
+                <button class="btn btn-sm" data-demo-action="Vote">Vote</button></div></div></div>
+    </main>
+  </div>
+</div>
+
+<script src="../assets/js/vendor/alpine.min.js" defer></script>
+<script src="../assets/js/vendor/lucide.min.js"></script>
+<script src="../assets/js/demo-data.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

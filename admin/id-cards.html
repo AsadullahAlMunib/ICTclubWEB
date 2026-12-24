@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Member ID Cards · ICT Club</title>
+<link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+<meta name="description" content="ICT Club — Learn, build, and grow together.">
+<script src="../assets/js/vendor/tailwind-browser.js"></script>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body data-role="admin" data-page="id-cards.html" data-title="Member ID Cards" data-prefix="../">
+<div class="shell">
+  <div id="sidebar"></div>
+  <div class="main">
+    <div id="topbar"></div>
+    <main class="content">
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between">
+        <div><h1 class="page-title">Member ID Cards</h1><p class="page-sub">Member ID Cards · Demo data</p></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"></div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-4" style="margin-top:18px">
+          <div class="card card-pad" style="max-width:420px">
+            <div style="display:flex;gap:12px;align-items:center">
+              <span class="logo-mark">I</span><div><b>ICT Club</b>
+              <div class="faint" style="font-size:12px">Member ID Card · Demo</div></div></div>
+            <div style="display:flex;gap:14px;align-items:center;margin-top:18px">
+              <span class="avatar" style="width:56px;height:56px;font-size:19px">TA</span>
+              <div><b style="font-size:16px">Tanvir Ahmed</b>
+                <div class="muted" style="font-size:12.5px">Class 10 · A · Roll 12<br>Member since 2024 · ID ICT-2024-012</div></div>
+            </div></div>
+          <div class="card card-pad"><h3>Generate cards</h3>
+            <p class="sub">Print-ready ID cards for all active members, with QR verification.</p>
+            <button class="btn btn-primary" style="margin-top:14px" data-demo-action="Generate ID cards">
+              Generate for 148 members</button></div>
+        </div>
+    </main>
+  </div>
+</div>
+
+<script src="../assets/js/vendor/alpine.min.js" defer></script>
+<script src="../assets/js/vendor/lucide.min.js"></script>
+<script src="../assets/js/demo-data.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

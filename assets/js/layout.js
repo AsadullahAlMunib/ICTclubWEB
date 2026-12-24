@@ -17,6 +17,10 @@
       ["Security", [["security-logs.html","shield-alert","Security Logs"],["permissions.html","key-round","Permissions"],["audit-trail.html","list-checks","Audit Trail"],["access-control.html","lock","Access Control"]]],
       ["Appearance", [["theme.html","palette","Theme"],["customization.html","sliders-horizontal","Customization"],["menu-management.html","menu","Menu Management"],["widget-settings.html","layout-grid","Widgets"]]],
       ["Integrations", [["api-management.html","plug","API Management"],["third-party-services.html","blocks","Third-Party Services"],["payment-gateway.html","credit-card","Payment Gateway"],["social-media.html","share-2","Social Media"]]],
+      ["Finance", [["finance.html","wallet","Finance Overview"],["dues.html","receipt","Member Dues"],["donations.html","heart-handshake","Donations"],["expenses.html","shopping-cart","Expenses"],["budget.html","scale","Budget"]]],
+      ["Club Life", [["certificates.html","award","Certificates"],["id-cards.html","id-card","Member ID Cards"],["polls.html","vote","Polls"],["leaderboard.html","trophy","Leaderboard"],["competitions.html","medal","Competitions"],["mentorship.html","handshake","Mentorship"],["inventory.html","package","Inventory"],["qr-attendance.html","qr-code","QR Attendance"]]],
+      ["Website", [["pages.html","file","Pages / CMS"],["gallery.html","images","Gallery"],["committee.html","users-round","Committee"],["faq-management.html","circle-help","FAQ Management"],["sponsors.html","hand-coins","Sponsors"],["seo.html","search-check","SEO"]]],
+      ["Support", [["feedback.html","message-square-heart","Feedback"],["support-tickets.html","life-buoy","Support Tickets"],["calendar.html","calendar","Club Calendar"]]],
       ["Account", [["profile.html","circle-user-round","My Profile"],["profile-settings.html","user-cog","Profile Settings"]]]
     ],
     moderator: [
@@ -26,26 +30,34 @@
       ["Club Work", [["events.html","calendar-days","Events"],["attendance.html","calendar-check","Attendance"],["projects.html","folder-kanban","Projects"],["resources.html","archive","Resources"]]],
       ["Members", [["users.html","users","Members"]]],
       ["Communication", [["notifications.html","bell","Send Notification"],["announcements.html","megaphone","Announcements"]]],
+      ["Club Life", [["notices.html","megaphone","Notices"],["certificates.html","award","Certificates"],["polls.html","vote","Polls"],["gallery.html","images","Gallery"],["calendar.html","calendar","Club Calendar"],["qr-attendance.html","qr-code","QR Attendance"]]],
+      ["Support", [["feedback.html","message-square-heart","Feedback"],["support-tickets.html","life-buoy","Support Tickets"],["reports.html","file-bar-chart","Reports"]]],
       ["Account", [["profile.html","circle-user-round","My Profile"],["settings.html","settings","Settings"]]]
     ],
     teacher: [
       ["Teaching", [["index.html","layout-dashboard","Dashboard"],["courses.html","book-open","Courses"],["assignments.html","file-text","Assignments & Grades"],["exams.html","file-question","Exams"],["students.html","users","All Students"]]],
       ["Club", [["projects.html","folder-kanban","Projects"],["events.html","calendar-days","Events"],["resources.html","archive","Resources"],["blogs.html","newspaper","Blog Posts"]]],
       ["Insights", [["analytics.html","bar-chart-3","Analytics"]]],
+      ["Assessment", [["question-bank.html","database","Question Bank"],["results.html","clipboard-check","Results"],["attendance.html","calendar-check","Attendance"]]],
+      ["Club Life", [["notices.html","megaphone","Notices"],["mentorship.html","handshake","Mentorship"],["calendar.html","calendar","Club Calendar"],["feedback.html","message-square-heart","Feedback"]]],
       ["Account", [["notifications.html","bell","Notifications"],["profile.html","circle-user-round","My Profile"],["settings.html","settings","Settings"]]]
     ],
     member: [
       ["Menu", [["index.html","layout-dashboard","Dashboard"],["events.html","calendar-days","Events"],["projects.html","folder-kanban","Projects"],["courses.html","book-open","My Courses"],["exams.html","file-question","Exams"],["badges.html","award","Badges"]]],
       ["Club", [["blog.html","newspaper","Blog"],["resources.html","archive","Resources"],["notices.html","megaphone","Notices"],["members.html","users","Members"]]],
+      ["My Progress", [["attendance.html","calendar-check","My Attendance"],["assignments.html","file-text","Assignments"],["results.html","clipboard-check","Results"],["certificates.html","award","Certificates"],["leaderboard.html","trophy","Leaderboard"]]],
+      ["Club Life", [["polls.html","vote","Polls"],["calendar.html","calendar","Club Calendar"],["gallery.html","images","Gallery"],["dues.html","receipt","My Dues"],["feedback.html","message-square-heart","Feedback"],["support.html","life-buoy","Support"]]],
       ["Account", [["notifications.html","bell","Notifications"],["profile.html","circle-user-round","My Profile"],["settings.html","settings","Settings"]]]
     ],
     alumni: [
       ["Menu", [["index.html","layout-dashboard","Dashboard"],["events.html","calendar-days","Events"],["directory.html","contact-round","Alumni Directory"],["projects.html","folder-kanban","Mentoring"],["blog.html","newspaper","Blog"]]],
       ["Opportunities", [["jobs.html","briefcase","Jobs & Internships"],["sessions.html","presentation","Guest Sessions"],["resources.html","archive","Resources"]]],
+      ["Club Life", [["donations.html","heart-handshake","My Donations"],["mentorship.html","handshake","Mentorship"],["polls.html","vote","Polls"],["gallery.html","images","Gallery"],["calendar.html","calendar","Club Calendar"],["notices.html","megaphone","Notices"]]],
       ["Account", [["certificates.html","award","My Certificates"],["notifications.html","bell","Notifications"],["profile.html","circle-user-round","My Profile"],["settings.html","settings","Settings"]]]
     ],
     guest: [
       ["Menu", [["index.html","layout-dashboard","Dashboard"],["application.html","file-clock","My Application"],["events.html","calendar-days","Public Events"],["notices.html","megaphone","Notices"]]],
+      ["Explore", [["courses.html","book-open","Courses Preview"],["projects.html","folder-kanban","Projects"],["blog.html","newspaper","Blog"],["gallery.html","images","Gallery"],["committee.html","users-round","Committee"],["faq.html","circle-help","FAQ"]]],
       ["Account", [["notifications.html","bell","Notifications"],["profile.html","circle-user-round","My Profile"]]]
     ]
   };
