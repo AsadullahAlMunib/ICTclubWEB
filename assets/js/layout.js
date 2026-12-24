@@ -45,7 +45,7 @@
     member: [
       ["Menu", [["index.html","layout-dashboard","Dashboard"],["events.html","calendar-days","Events"],["projects.html","folder-kanban","Projects"],["courses.html","book-open","My Courses"],["exams.html","file-question","Exams"],["badges.html","award","Badges"]]],
       ["Club", [["blog.html","newspaper","Blog"],["resources.html","archive","Resources"],["notices.html","megaphone","Notices"],["members.html","users","Members"]]],
-      ["My Progress", [["attendance.html","calendar-check","My Attendance"],["assignments.html","file-text","Assignments"],["results.html","clipboard-check","Results"],["certificates.html","award","Certificates"],["leaderboard.html","trophy","Leaderboard"]]],
+      ["My Progress", [["attendance.html","calendar-check","My Attendance"],["assignments.html","file-text","Assignments"],["results.html","clipboard-check","Results"],["certificates.html","award","Certificates"],["leaderboard.html","trophy","Leaderboard"],["analytics.html","bar-chart-3","My Analytics"]]],
       ["Club Life", [["polls.html","vote","Polls"],["calendar.html","calendar","Club Calendar"],["gallery.html","images","Gallery"],["dues.html","receipt","My Dues"],["feedback.html","message-square-heart","Feedback"],["support.html","life-buoy","Support"]]],
       ["Account", [["notifications.html","bell","Notifications"],["profile.html","circle-user-round","My Profile"],["settings.html","settings","Settings"]]]
     ],

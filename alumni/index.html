@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alumni Dashboard · ICT Club</title>
-<link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
 <meta name="description" content="ICT Club — Learn, build, and grow together।">
 <script src="../assets/js/vendor/tailwind-browser.js"></script>
+<link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/app.css">
 </head>
@@ -87,6 +87,71 @@ document.getElementById('activity').innerHTML = DEMO.activity.map(a =>
    <div><div>${a.text}</div><div class="faint" style="font-size:12px">${a.when}</div></div></div>`).join('');
 });
 </script></div></div>
+<div class="grid lg:grid-cols-3 gap-4" style="margin-top:16px">
+  <div class="card card-pad rise rise-3">
+    <h3>To-do</h3><p class="sub">Today's short list</p>
+    <div style="margin-top:10px" x-data="{done:[false,false,false]}">
+      <label class="row-item" style="cursor:pointer"><input type="checkbox" x-model="done[0]">
+        <span :style="done[0] ? 'text-decoration:line-through;opacity:.55' : ''">Review 9 join applications</span></label>
+      <label class="row-item" style="cursor:pointer"><input type="checkbox" x-model="done[1]">
+        <span :style="done[1] ? 'text-decoration:line-through;opacity:.55' : ''">Approve AI Seminar event</span></label>
+      <label class="row-item" style="cursor:pointer"><input type="checkbox" x-model="done[2]">
+        <span :style="done[2] ? 'text-decoration:line-through;opacity:.55' : ''">Publish January schedule</span></label>
+    </div>
+  </div>
+  <div class="card card-pad rise rise-4">
+    <h3>Upcoming deadlines</h3><p class="sub">Next 14 days</p>
+    <div class="row-item"><div class="date-block" style="width:46px;height:50px"><b style="font-size:16px">28</b><span>Dec</span></div>
+      <div><b>Robotics Workshop</b><div class="faint" style="font-size:12.5px">ICT Lab · 3:00 PM</div></div></div>
+    <div class="row-item"><div class="date-block" style="width:46px;height:50px"><b style="font-size:16px">30</b><span>Dec</span></div>
+      <div><b>ICT Olympiad Mock Test</b><div class="faint" style="font-size:12.5px">Online · 30 questions</div></div></div>
+    <div class="row-item"><div class="date-block" style="width:46px;height:50px"><b style="font-size:16px">4</b><span>Jan</span></div>
+      <div><b>Programming Contest</b><div class="faint" style="font-size:12.5px">Main Hall · 10:00 AM</div></div></div>
+  </div>
+  <div class="card card-pad rise rise-5">
+    <h3>Top members</h3><p class="sub">Leaderboard this month</p>
+    <div class="row-item"><b style="width:22px">1</b><div style="flex:1">Farhana Rahman</div><b class="num">1,240</b></div>
+    <div class="row-item"><b style="width:22px">2</b><div style="flex:1">Nusrat Jahan</div><b class="num">1,185</b></div>
+    <div class="row-item"><b style="width:22px">3</b><div style="flex:1">Tanvir Ahmed</div><b class="num">1,042</b></div>
+    <div class="row-item"><b style="width:22px">4</b><div style="flex:1">Mehedi Hasan</div><b class="num">936</b></div>
+    <div style="margin-top:12px">
+      <div style="display:flex;justify-content:space-between"><span>Monthly goal: 160 members</span><b class="num">148</b></div>
+      <div class="progress" style="margin-top:6px"><i style="width:92%"></i></div>
+    </div>
+  </div>
+</div>
+<div class="grid lg:grid-cols-3 gap-4" style="margin-top:16px">
+  <div class="card card-pad rise rise-3">
+    <h3>Attendance this week</h3><p class="sub">Sessions Sat–Thu</p>
+    <div style="display:flex;align-items:flex-end;gap:10px;height:110px;margin-top:14px">
+      <div style="flex:1;text-align:center"><div style="height:78px;background:var(--primary);border-radius:6px 6px 0 0;opacity:.55"></div><span class="faint" style="font-size:11px">Sat</span></div>
+      <div style="flex:1;text-align:center"><div style="height:64px;background:var(--primary);border-radius:6px 6px 0 0;opacity:.65"></div><span class="faint" style="font-size:11px">Sun</span></div>
+      <div style="flex:1;text-align:center"><div style="height:88px;background:var(--primary);border-radius:6px 6px 0 0;opacity:.75"></div><span class="faint" style="font-size:11px">Mon</span></div>
+      <div style="flex:1;text-align:center"><div style="height:96px;background:var(--primary);border-radius:6px 6px 0 0;opacity:.9"></div><span class="faint" style="font-size:11px">Tue</span></div>
+      <div style="flex:1;text-align:center"><div style="height:72px;background:var(--primary);border-radius:6px 6px 0 0"></div><span class="faint" style="font-size:11px">Wed</span></div>
+    </div>
+  </div>
+  <div class="card card-pad rise rise-4">
+    <h3>Latest notices</h3><p class="sub">Pinned first</p>
+    <div class="row-item"><span class="dot" style="background:var(--accent)"></span>
+      <div style="flex:1">January session schedule published</div><span class="badge badge-info">Pinned</span></div>
+    <div class="row-item"><span class="dot" style="background:var(--info)"></span>
+      <div style="flex:1">Programming contest registration is open</div></div>
+    <div class="row-item"><span class="dot" style="background:var(--muted)"></span>
+      <div style="flex:1">New ICT Lab usage rules</div></div>
+  </div>
+  <div class="card card-pad rise rise-5">
+    <h3>Club health</h3><p class="sub">At a glance</p>
+    <div style="margin-top:10px">
+      <div style="display:flex;justify-content:space-between"><span>Attendance</span><b class="num">86%</b></div>
+      <div class="progress" style="margin:5px 0 12px"><i style="width:86%"></i></div>
+      <div style="display:flex;justify-content:space-between"><span>Dues collected</span><b class="num">86%</b></div>
+      <div class="progress" style="margin:5px 0 12px"><i style="width:86%"></i></div>
+      <div style="display:flex;justify-content:space-between"><span>Course completion</span><b class="num">65%</b></div>
+      <div class="progress" style="margin:5px 0 4px"><i style="width:65%"></i></div>
+    </div>
+  </div>
+</div>
     </main>
   </div>
 </div>

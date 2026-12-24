@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Profile · ICT Club</title>
-<link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
 <meta name="description" content="ICT Club — Learn, build, and grow together.">
 <script src="../assets/js/vendor/tailwind-browser.js"></script>
+<link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/app.css">
 </head>
@@ -21,14 +21,87 @@
         <div style="display:flex;gap:8px;flex-wrap:wrap"></div>
       </div>
       
-<div class="card card-pad rise" style="margin-top:18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap">
-  <span class="avatar" style="width:64px;height:64px;font-size:22px">AC</span>
-  <div><h3 style="font-size:18px">Arif Chowdhury</h3>
-  <p class="sub">Admin · ICT Club · Member since 2024</p>
-  <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
-    <span class="tag">Programming</span><span class="tag">Robotics</span><span class="tag">Web</span></div></div>
-  <span style="flex:1"></span>
-  <button class="btn" data-demo-action="Change photo"><i data-lucide="camera"></i>Change photo</button>
+<div class="card rise" style="margin-top:18px;overflow:hidden">
+  <div style="height:84px;background:var(--surface-2);border-bottom:1px solid var(--border)"></div>
+  <div style="padding:0 20px 20px;margin-top:-34px">
+    <div style="display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap">
+      <span class="avatar" style="width:76px;height:76px;font-size:26px;border:3px solid var(--surface)">AC</span>
+      <div style="flex:1;min-width:200px">
+        <h3 style="font-size:21px">Arif Chowdhury</h3>
+        <p class="sub">Admin · ICT Club · Member since 2024 · ID ICT-2024-012</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" data-demo-action="Change photo"><i data-lucide="camera"></i>Change photo</button>
+        <button class="btn btn-primary" data-demo-action="Edit profile"><i data-lucide="pencil"></i>Edit profile</button>
+      </div>
+    </div>
+    <p class="muted" style="margin:14px 0 0;max-width:640px">Student and tech enthusiast.
+    I build small robots, write Python, and help juniors debug their first programs.</p>
+    <div style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap">
+      <span class="tag">Programming</span><span class="tag">Robotics</span>
+      <span class="tag">Web</span><span class="tag">AI</span>
+      <span class="tag">Class 10 · A</span><span class="tag">Team Alpha</span></div>
+  </div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3" style="margin-top:16px"><div class="card card-pad metric" style="padding:14px">
+          <div class="label">Attendance</div>
+          <div class="value num" style="font-size:22px">92%</div></div><div class="card card-pad metric" style="padding:14px">
+          <div class="label">Events joined</div>
+          <div class="value num" style="font-size:22px">14</div></div><div class="card card-pad metric" style="padding:14px">
+          <div class="label">Badges</div>
+          <div class="value num" style="font-size:22px">7</div></div><div class="card card-pad metric" style="padding:14px">
+          <div class="label">Points</div>
+          <div class="value num" style="font-size:22px">1,042</div></div><div class="card card-pad metric" style="padding:14px">
+          <div class="label">Projects</div>
+          <div class="value num" style="font-size:22px">3</div></div><div class="card card-pad metric" style="padding:14px">
+          <div class="label">Certificates</div>
+          <div class="value num" style="font-size:22px">5</div></div></div>
+<div class="grid lg:grid-cols-3 gap-4" style="margin-top:16px">
+  <div class="lg:col-span-2">
+    <div class="card card-pad"><h3>Activity</h3><p class="sub">Your recent club moments</p>
+      <div style="margin-top:8px"><div class="row-item"><span class="dot" style="background:var(--success)"></span>
+          <div style="flex:1">Earned the Problem Solver badge</div>
+          <span class="faint" style="font-size:12px;white-space:nowrap">2 days ago</span></div><div class="row-item"><span class="dot" style="background:var(--info)"></span>
+          <div style="flex:1">Registered for Robotics Workshop</div>
+          <span class="faint" style="font-size:12px;white-space:nowrap">3 days ago</span></div><div class="row-item"><span class="dot" style="background:var(--accent)"></span>
+          <div style="flex:1">Submitted Python loops assignment</div>
+          <span class="faint" style="font-size:12px;white-space:nowrap">5 days ago</span></div><div class="row-item"><span class="dot" style="background:var(--info)"></span>
+          <div style="flex:1">Joined Team Alpha project</div>
+          <span class="faint" style="font-size:12px;white-space:nowrap">1 week ago</span></div><div class="row-item"><span class="dot" style="background:var(--success)"></span>
+          <div style="flex:1">Completed Web Basics course</div>
+          <span class="faint" style="font-size:12px;white-space:nowrap">2 weeks ago</span></div></div></div>
+    <div class="card card-pad" style="margin-top:16px"><h3>Achievements</h3>
+      <p class="sub">Badges and certificates</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <span class="badge badge-success">Problem Solver</span>
+        <span class="badge badge-success">Team Player</span>
+        <span class="badge badge-success">Perfect Month</span>
+        <span class="badge badge-info">Robotics Workshop certificate</span>
+        <span class="badge badge-info">Contest runner-up</span>
+      </div>
+      <div style="margin-top:16px">
+        <div style="display:flex;justify-content:space-between">
+          <span>Progress to Gold tier</span><b class="num">1,042 / 1,200 pts</b></div>
+        <div class="progress" style="margin-top:6px"><i style="width:87%"></i></div>
+      </div></div>
+  </div>
+  <div>
+    <div class="card card-pad"><h3>Details</h3>
+      <div class="row-item"><div style="flex:1" class="muted">Email</div><b>demo@ictclub.example</b></div>
+      <div class="row-item"><div style="flex:1" class="muted">Phone</div><b>+880 1XXX-XXXXXX</b></div>
+      <div class="row-item"><div style="flex:1" class="muted">Class</div><b>Class 10 · A · Roll 12</b></div>
+      <div class="row-item"><div style="flex:1" class="muted">Joined</div><b>Jan 2024</b></div>
+      <div class="row-item"><div style="flex:1" class="muted">Mentor</div><b>Dr. Kamrul Hasan</b></div>
+    </div>
+    <div class="card card-pad" style="margin-top:16px"><h3>Links</h3>
+      <div class="row-item"><i data-lucide="github" style="width:17px;height:17px;color:var(--muted)"></i>
+        <div style="flex:1">GitHub</div><a href="#" data-demo-action="GitHub link">Open</a></div>
+      <div class="row-item"><i data-lucide="globe" style="width:17px;height:17px;color:var(--muted)"></i>
+        <div style="flex:1">Portfolio</div><a href="#" data-demo-action="Portfolio link">Open</a></div>
+      <div class="row-item"><i data-lucide="linkedin" style="width:17px;height:17px;color:var(--muted)"></i>
+        <div style="flex:1">LinkedIn</div><a href="#" data-demo-action="LinkedIn link">Open</a></div>
+    </div>
+  </div>
 </div>
 <form class="card card-pad rise rise-1" style="max-width:640px;margin-top:18px"
       onsubmit="event.preventDefault();toast('Saved — demo only, nothing was sent')">
@@ -46,7 +119,20 @@
           <button type="button" class="btn btn-sm" :class="on ? 'btn-primary' : ''"
                   @click="on=!on;toast(on?'Turned on — demo':'Turned off — demo')"
                   x-text="on ? 'On' : 'Off'"></button></div><div class="row-item" x-data="{on:true}">
+          <div style="flex:1"><b>Show on public members page</b><div class="muted" style="font-size:12.5px">Name, class and position only</div></div>
+          <button type="button" class="btn btn-sm" :class="on ? 'btn-primary' : ''"
+                  @click="on=!on;toast(on?'Turned on — demo':'Turned off — demo')"
+                  x-text="on ? 'On' : 'Off'"></button></div><div class="row-item" x-data="{on:true}">
           <div style="flex:1"><b>Email notifications</b><div class="muted" style="font-size:12.5px">Get club updates by email</div></div>
+          <button type="button" class="btn btn-sm" :class="on ? 'btn-primary' : ''"
+                  @click="on=!on;toast(on?'Turned on — demo':'Turned off — demo')"
+                  x-text="on ? 'On' : 'Off'"></button></div></div>
+<div class="card card-pad rise rise-1" style="max-width:640px;margin-top:18px"><h3>Security</h3><div class="row-item" x-data="{on:false}">
+          <div style="flex:1"><b>Two-factor authentication</b><div class="muted" style="font-size:12.5px">Extra sign-in protection</div></div>
+          <button type="button" class="btn btn-sm" :class="on ? 'btn-primary' : ''"
+                  @click="on=!on;toast(on?'Turned on — demo':'Turned off — demo')"
+                  x-text="on ? 'On' : 'Off'"></button></div><div class="row-item" x-data="{on:true}">
+          <div style="flex:1"><b>Login alerts</b><div class="muted" style="font-size:12.5px">Email me about new sign-ins</div></div>
           <button type="button" class="btn btn-sm" :class="on ? 'btn-primary' : ''"
                   @click="on=!on;toast(on?'Turned on — demo':'Turned off — demo')"
                   x-text="on ? 'On' : 'Off'"></button></div></div>
