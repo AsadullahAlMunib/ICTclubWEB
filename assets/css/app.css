@@ -512,3 +512,17 @@ html[data-density="compact"] .tbl td,html[data-density="compact"] .tbl th{paddin
 .wizard-steps span{flex:1;min-width:70px;text-align:center;font-size:12px;font-weight:650;color:var(--muted);padding:8px 4px;border-bottom:3px solid var(--border)}
 .wizard-steps span.on{color:var(--primary);border-color:var(--primary)}
 @media(prefers-reduced-motion:reduce){.slide-over{transition:none}}
+
+/* ===== P3: feed, resources, chat, rating ===== */
+.feed-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.feed-filters button{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;font-weight:650;cursor:pointer}
+.feed-filters button[aria-pressed="true"]{background:var(--primary);color:#fff;border-color:var(--primary)}
+.res-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.chat{display:flex;flex-direction:column;gap:10px;max-height:420px;overflow:auto;padding:4px}
+.msg{max-width:78%;padding:10px 14px;border-radius:16px;background:var(--surface-2);align-self:flex-start}
+.msg.mine{background:var(--primary);color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
+.msg:not(.mine){border-bottom-left-radius:6px}
+.msg time{display:block;font-size:11px;opacity:.75;margin-top:4px}
+.stars{display:flex;gap:4px}
+.stars button{background:none;border:none;font-size:28px;line-height:1;cursor:pointer;color:var(--border);padding:2px}
+.stars button.on{color:#f59e0b}

@@ -1,0 +1,10 @@
+[
+ {"title":"Quiz question bank (30 questions)","category":"Practice","type":"JSON","file":"data/quiz.json","note":"The same questions used by the member quiz"},
+ {"title":"Club events data","category":"Data","type":"JSON","file":"data/events.json","note":"Published and pending club events"},
+ {"title":"Blog posts data","category":"Data","type":"JSON","file":"data/blog.json","note":"All published blog articles"},
+ {"title":"Courses data","category":"Learning","type":"JSON","file":"data/courses.json","note":"Course list with teachers and progress"},
+ {"title":"Projects data","category":"Learning","type":"JSON","file":"data/projects.json","note":"Member projects and completion status"},
+ {"title":"Notices data","category":"Data","type":"JSON","file":"data/notices.json","note":"Club notices by audience"},
+ {"title":"Attendance records","category":"Data","type":"JSON","file":"data/attendance.json","note":"12 months of attendance percentages"},
+ {"title":"Finance records","category":"Data","type":"JSON","file":"data/finance.json","note":"12 months of income and expense"}
+]

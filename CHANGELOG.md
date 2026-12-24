@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0 - 2026-12-24
+- Premium design P3: activity feed with filters (derived from JSON),
+  searchable/filterable resource library with real file downloads,
+  support conversation UI and star-rating feedback (both clearly
+  on-device only). Full audit: 154 page-views at 375/1280 light/dark,
+  zero overflow, zero page errors, zero broken links.
+
 ## 1.1.0 - 2026-12-24
 - Premium design P2: topbar notification/profile panels, theme
   slide-over (appearance, accent, density; persisted), gallery
