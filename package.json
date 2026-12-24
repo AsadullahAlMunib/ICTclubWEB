@@ -7,8 +7,7 @@
     "build:css": "tailwindcss -i assets/css/tailwind-input.css -o assets/css/tailwind.css --minify",
     "build:seed": "node data/build-seed.mjs",
     "build": "npm run build:css && npm run build:seed && eleventy && node scripts/sync-root.mjs",
-    "serve": "eleventy --serve",
-    "test": "node --test backend/tests/*.test.js"
+    "serve": "eleventy --serve"
   },
   "devDependencies": {
     "@11ty/eleventy": "3.0.0",

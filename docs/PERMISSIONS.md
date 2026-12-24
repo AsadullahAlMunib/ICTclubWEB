@@ -35,7 +35,7 @@ Rules that always apply:
 - Alumni contact details appear only with that alumnus's consent.
 - Member → Alumni transition keeps history, badges and certificates.
 
-The machine-readable matrix lives in `backend/src/permissions.js`.
+This table is the reference; the static site shows each role its own menu.
 
 ## Content audiences (Phase 1)
 
@@ -44,4 +44,4 @@ The API filters by role — Guest sees public only, Alumni sees public +
 alumni (never members-only), Member/Teacher see public + members,
 Moderator/Admin see all. Event registration checks the audience too.
 Teacher and Moderator both hold `event:register`, matching the table
-above (reconciled with `backend/src/permissions.js` on 2026-12-24).
+above.

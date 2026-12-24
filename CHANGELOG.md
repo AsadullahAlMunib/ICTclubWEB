@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.0] - 2026-12-24
+
+Static-only decision: the site stays on GitHub Pages, so the
+Cloudflare Worker + D1 backend was removed from the repo (archived
+outside it). Menu pruning done (13 unrealistic admin pages removed).
+Lighthouse 95/100/100/100 after icon subsetting and lazy loading.
+
 ## [0.8.0] - 2026-12-24
 
 Remaining items 1-2: data volumes and Lighthouse.

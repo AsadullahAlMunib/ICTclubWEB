@@ -9,7 +9,6 @@ deploys from the branch root.
 - `npm run build` — Tailwind CSS (minified, ~58 KB, replaces the
   287 KB browser runtime), data seed, Eleventy, sync HTML to root
 - `npm run serve` — local dev server
-- `npm test` — backend tests
 
 ## Structure
 - `src/_includes/layouts/` — public, dashboard and bare layouts
