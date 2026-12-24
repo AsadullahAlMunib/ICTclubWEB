@@ -22,5 +22,61 @@
     "status": "Completed",
     "slug": "solar-weather-station",
     "description": "A solar-powered station logging temperature, humidity and rain, with a live dashboard."
+  },
+  {
+    "title": "Library Book Finder",
+    "team": "Team Pixel \u00b7 3 members",
+    "progress": 65,
+    "status": "In progress",
+    "slug": "library-book-finder",
+    "description": "Library Book Finder \u2014 built by ICT Club members."
+  },
+  {
+    "title": "Class Routine App",
+    "team": "Team Orbit \u00b7 4 members",
+    "progress": 40,
+    "status": "In progress",
+    "slug": "class-routine-app",
+    "description": "Class Routine App \u2014 built by ICT Club members."
+  },
+  {
+    "title": "Smart Dustbin",
+    "team": "Team Nova \u00b7 3 members",
+    "progress": 100,
+    "status": "Completed",
+    "slug": "smart-dustbin",
+    "description": "Smart Dustbin \u2014 built by ICT Club members."
+  },
+  {
+    "title": "Exam Seat Planner",
+    "team": "Team Alpha \u00b7 4 members",
+    "progress": 75,
+    "status": "In progress",
+    "slug": "exam-seat-planner",
+    "description": "Exam Seat Planner \u2014 built by ICT Club members."
+  },
+  {
+    "title": "Plant Watering System",
+    "team": "Team Green \u00b7 3 members",
+    "progress": 30,
+    "status": "In progress",
+    "slug": "plant-watering-system",
+    "description": "Plant Watering System \u2014 built by ICT Club members."
+  },
+  {
+    "title": "Club Notice Board App",
+    "team": "Team Pixel \u00b7 2 members",
+    "progress": 90,
+    "status": "In progress",
+    "slug": "club-notice-board-app",
+    "description": "Club Notice Board App \u2014 built by ICT Club members."
+  },
+  {
+    "title": "Traffic Light Simulator",
+    "team": "Team Circuit \u00b7 4 members",
+    "progress": 100,
+    "status": "Completed",
+    "slug": "traffic-light-simulator",
+    "description": "Traffic Light Simulator \u2014 built by ICT Club members."
   }
 ]

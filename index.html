@@ -8,7 +8,8 @@
 <meta name="description" content="ICT Club — Learn, build, and grow together.">
 <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/tailwind.css">
-<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/fonts.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="assets/css/fonts.css"></noscript>
 <link rel="stylesheet" href="assets/css/app.css">
 <meta property="og:title" content="ICT Club · ICT Club">
 <meta property="og:description" content="ICT Club — Learn, build, and grow together.">
@@ -39,7 +40,7 @@
     </nav>
     <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
       <button class="icon-btn" onclick="toggleTheme()" aria-label="Toggle theme"><i data-lucide="moon"></i></button>
-      <button class="btn" data-lang-toggle onclick="toggleLanguage()" aria-label="Switch language">বাংলা</button>
+      <button class="btn" data-lang-toggle onclick="toggleLanguage()" title="Switch language / ভাষা বদলান">বাংলা</button>
       <a class="btn" href="login.html">Log in</a>
       <a class="btn btn-primary" href="join.html">Join us</a>
       <button class="icon-btn pub-menu-btn" onclick="togglePublicMenu(this)"
@@ -75,9 +76,9 @@
             <span class="avatar" style="width:32px;height:32px;font-size:11px">FR</span>
             <span class="avatar" style="width:32px;height:32px;font-size:11px;background:var(--success-bg);color:var(--success)">NJ</span>
             <span class="avatar" style="width:32px;height:32px;font-size:11px;background:var(--warning-bg);color:var(--warning)">TA</span>
-            <span class="avatar" style="width:32px;height:32px;font-size:11px;background:#fff1e5;color:#c25e08">SA</span>
+            <span class="avatar" style="width:32px;height:32px;font-size:11px;background:#fff1e5;color:#9a4a06">SA</span>
           </span>
-          <span class="muted" style="font-size:13px"><b style="color:var(--text)">148 members</b> and 62 alumni already in</span>
+          <span class="muted" style="font-size:13px"><b style="color:var(--text)">60 members</b> and 15 alumni already in</span>
         </div>
       </div>
       <article class="card featured-project rise rise-3">
@@ -103,16 +104,16 @@
     </div>
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4 rise rise-4" style="margin-top:52px;text-align:left">
       <div class="card card-pad metric"><span class="icon-tile tile-blue"><i data-lucide="users"></i></span>
-        <div class="value num mt-10"><span data-count="148">0</span></div>
+        <div class="value num mt-10"><span data-count="60">0</span></div>
         <div class="hint">Active members across 6 classes</div></div>
       <div class="card card-pad metric"><span class="icon-tile tile-green"><i data-lucide="graduation-cap"></i></span>
-        <div class="value num mt-10"><span data-count="62">0</span></div>
+        <div class="value num mt-10"><span data-count="15">0</span></div>
         <div class="hint">Alumni connected as mentors</div></div>
       <div class="card card-pad metric"><span class="icon-tile tile-orange"><i data-lucide="folder-kanban"></i></span>
-        <div class="value num mt-10"><span data-count="23">0</span></div>
+        <div class="value num mt-10"><span data-count="10">0</span></div>
         <div class="hint">Projects completed — robotics, web, AI</div></div>
       <div class="card card-pad metric"><span class="icon-tile tile-amber"><i data-lucide="calendar-days"></i></span>
-        <div class="value num mt-10"><span data-count="18">0</span></div>
+        <div class="value num mt-10"><span data-count="12">0</span></div>
         <div class="hint">Events this year, workshops and contests</div></div>
     </div>
   </section>
@@ -249,24 +250,34 @@ if (window.lucide) lucide.createIcons();
 </footer>
 
 <script src="assets/js/vendor/alpine.min.js" defer></script>
-<script src="assets/js/vendor/lucide.min.js"></script>
-<script src="assets/js/demo-data.js"></script>
-<script src="assets/js/data-layer.js"></script>
-<script src="assets/js/layout.js"></script>
-<script src="assets/js/app.js"></script>
-<script src="assets/js/crud.js"></script>
-<script src="assets/js/forms.js"></script>
-<script src="assets/js/vendor/qrcode.min.js"></script>
-<script src="assets/js/vendor/html5-qrcode.min.js"></script>
-<script src="assets/js/vendor/marked.min.js"></script>
-<script src="assets/js/vendor/purify.min.js"></script>
-<script src="assets/js/i18n.js"></script>
-<script src="assets/js/palette.js"></script>
-<script src="assets/js/qr.js"></script>
+<script defer src="assets/js/vendor/lucide.min.js"></script>
+<script defer src="assets/js/demo-data.js"></script>
+<script defer src="assets/js/data-layer.js"></script>
+<script defer src="assets/js/layout.js"></script>
+<script defer src="assets/js/app.js"></script>
+<script defer src="assets/js/crud.js"></script>
+<script defer src="assets/js/forms.js"></script>
+<script defer src="assets/js/vendor/qrcode.min.js"></script>
+<script defer src="assets/js/i18n.js"></script>
+<script defer src="assets/js/palette.js"></script>
+<script defer src="assets/js/qr.js"></script>
 <script>
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   navigator.serviceWorker.register('sw.js').catch(function () {});
 }
+</script>
+<script>
+// Lazy-load heavy vendor libraries only on pages that need them.
+(function () {
+  var need = [];
+  if (location.pathname.includes('qr-attendance')) need.push('html5-qrcode.min.js');
+  if (location.pathname.includes('blog')) need.push('marked.min.js', 'purify.min.js');
+  need.forEach(function (f) {
+    var s = document.createElement('script');
+    s.src = 'assets/js/vendor/' + f;
+    document.body.appendChild(s);
+  });
+})();
 </script>
 
 </body>

@@ -22,6 +22,148 @@ window.DEMO = {
       "color": "var(--accent)"
     }
   ],
+  "alumni": [
+    {
+      "name": "Ariful Akter",
+      "batch": 2018,
+      "field": "Engineering",
+      "mentor": true
+    },
+    {
+      "name": "Nusrat Chowdhury",
+      "batch": 2019,
+      "field": "Teaching",
+      "mentor": true
+    },
+    {
+      "name": "Mehedi Hossain",
+      "batch": 2020,
+      "field": "Software",
+      "mentor": true
+    },
+    {
+      "name": "Ayesha Khatun",
+      "batch": 2021,
+      "field": "Design",
+      "mentor": true
+    },
+    {
+      "name": "Sabbir Uddin",
+      "batch": 2022,
+      "field": "Medicine",
+      "mentor": true
+    },
+    {
+      "name": "Ruma Ali",
+      "batch": 2023,
+      "field": "Design",
+      "mentor": true
+    },
+    {
+      "name": "Fahim Mia",
+      "batch": 2024,
+      "field": "Teaching",
+      "mentor": true
+    },
+    {
+      "name": "Tania Sarker",
+      "batch": 2018,
+      "field": "Teaching",
+      "mentor": true
+    },
+    {
+      "name": "Shakil Barua",
+      "batch": 2019,
+      "field": "Engineering",
+      "mentor": false
+    },
+    {
+      "name": "Priya Das",
+      "batch": 2020,
+      "field": "Engineering",
+      "mentor": false
+    },
+    {
+      "name": "Hasibul Mahmud",
+      "batch": 2021,
+      "field": "Medicine",
+      "mentor": false
+    },
+    {
+      "name": "Shirin Khan",
+      "batch": 2022,
+      "field": "Engineering",
+      "mentor": false
+    },
+    {
+      "name": "Ashraful Rahim",
+      "batch": 2023,
+      "field": "Teaching",
+      "mentor": false
+    },
+    {
+      "name": "Roksana Karim",
+      "batch": 2024,
+      "field": "Teaching",
+      "mentor": false
+    },
+    {
+      "name": "Sajid Begum",
+      "batch": 2018,
+      "field": "Software",
+      "mentor": false
+    }
+  ],
+  "attendance": [
+    {
+      "month": "Jan",
+      "percent": 91
+    },
+    {
+      "month": "Feb",
+      "percent": 92
+    },
+    {
+      "month": "Mar",
+      "percent": 79
+    },
+    {
+      "month": "Apr",
+      "percent": 81
+    },
+    {
+      "month": "May",
+      "percent": 79
+    },
+    {
+      "month": "Jun",
+      "percent": 90
+    },
+    {
+      "month": "Jul",
+      "percent": 88
+    },
+    {
+      "month": "Aug",
+      "percent": 81
+    },
+    {
+      "month": "Sep",
+      "percent": 85
+    },
+    {
+      "month": "Oct",
+      "percent": 84
+    },
+    {
+      "month": "Nov",
+      "percent": 84
+    },
+    {
+      "month": "Dec",
+      "percent": 92
+    }
+  ],
   "blog": [
     {
       "title": "How to build your first website",
@@ -46,6 +188,102 @@ window.DEMO = {
       "tag": "AI",
       "slug": "a-gentle-path-into-learning-ai",
       "body": "You do not need heavy maths to begin. Start with small projects, learn how models learn from data, and build up step by step."
+    },
+    {
+      "title": "Getting started with Python",
+      "author": "Tanvir Ahmed",
+      "when": "2 weeks ago",
+      "tag": "Web",
+      "slug": "getting-started-with-python",
+      "body": "Getting started with Python: notes and lessons from ICT Club members, with examples you can try at home."
+    },
+    {
+      "title": "What we learned at the programming contest",
+      "author": "Nusrat Jahan",
+      "when": "3 weeks ago",
+      "tag": "AI",
+      "slug": "what-we-learned-at-the-programming-contest",
+      "body": "What we learned at the programming contest: notes and lessons from ICT Club members, with examples you can try at home."
+    },
+    {
+      "title": "Arduino basics for beginners",
+      "author": "Mehedi Hasan",
+      "when": "4 weeks ago",
+      "tag": "Robotics",
+      "slug": "arduino-basics-for-beginners",
+      "body": "Arduino basics for beginners: notes and lessons from ICT Club members, with examples you can try at home."
+    },
+    {
+      "title": "How Git helps team projects",
+      "author": "Farhana Rahman",
+      "when": "5 weeks ago",
+      "tag": "Tutorial",
+      "slug": "how-git-helps-team-projects",
+      "body": "How Git helps team projects: notes and lessons from ICT Club members, with examples you can try at home."
+    },
+    {
+      "title": "Design tips for school projects",
+      "author": "Sakibul Islam",
+      "when": "6 weeks ago",
+      "tag": "Tutorial",
+      "slug": "design-tips-for-school-projects",
+      "body": "Design tips for school projects: notes and lessons from ICT Club members, with examples you can try at home."
+    },
+    {
+      "title": "Our science fair journey",
+      "author": "Ariful Rahman",
+      "when": "7 weeks ago",
+      "tag": "AI",
+      "slug": "our-science-fair-journey",
+      "body": "Our science fair journey: notes and lessons from ICT Club members, with examples you can try at home."
+    },
+    {
+      "title": "Introduction to databases",
+      "author": "Farhana Hossain",
+      "when": "8 weeks ago",
+      "tag": "AI",
+      "slug": "introduction-to-databases",
+      "body": "Introduction to databases: notes and lessons from ICT Club members, with examples you can try at home."
+    },
+    {
+      "title": "Staying safe online",
+      "author": "Tanvir Hasan",
+      "when": "9 weeks ago",
+      "tag": "Event Report",
+      "slug": "staying-safe-online",
+      "body": "Staying safe online: notes and lessons from ICT Club members, with examples you can try at home."
+    },
+    {
+      "title": "From idea to prototype",
+      "author": "Nusrat Ali",
+      "when": "10 weeks ago",
+      "tag": "Tutorial",
+      "slug": "from-idea-to-prototype",
+      "body": "From idea to prototype: notes and lessons from ICT Club members, with examples you can try at home."
+    },
+    {
+      "title": "Learning touch typing",
+      "author": "Mehedi Ahmed",
+      "when": "11 weeks ago",
+      "tag": "Event Report",
+      "slug": "learning-touch-typing",
+      "body": "Learning touch typing: notes and lessons from ICT Club members, with examples you can try at home."
+    },
+    {
+      "title": "Math behind programming",
+      "author": "Sharmin Uddin",
+      "when": "12 weeks ago",
+      "tag": "Web",
+      "slug": "math-behind-programming",
+      "body": "Math behind programming: notes and lessons from ICT Club members, with examples you can try at home."
+    },
+    {
+      "title": "Interview: an alumni software engineer",
+      "author": "Rakibul Islam",
+      "when": "13 weeks ago",
+      "tag": "Tutorial",
+      "slug": "interview-an-alumni-software-engineer",
+      "body": "Interview: an alumni software engineer: notes and lessons from ICT Club members, with examples you can try at home."
     }
   ],
   "chart": {
@@ -80,6 +318,40 @@ window.DEMO = {
     "institution": "ICT Club",
     "timezone": "Asia/Dhaka"
   },
+  "committee": [
+    {
+      "name": "Tanvir Ahmed",
+      "role": "President"
+    },
+    {
+      "name": "Nusrat Jahan",
+      "role": "Vice President"
+    },
+    {
+      "name": "Mehedi Hasan",
+      "role": "General Secretary"
+    },
+    {
+      "name": "Farhana Rahman",
+      "role": "Treasurer"
+    },
+    {
+      "name": "Sakibul Islam",
+      "role": "Organizing Secretary"
+    },
+    {
+      "name": "Ariful Rahman",
+      "role": "Technical Lead"
+    },
+    {
+      "name": "Farhana Hossain",
+      "role": "Media Lead"
+    },
+    {
+      "name": "Tanvir Hasan",
+      "role": "Event Lead"
+    }
+  ],
   "courses": [
     {
       "title": "Python Programming Basics",
@@ -98,6 +370,36 @@ window.DEMO = {
       "teacher": "Mr. Tanvir Ahmed",
       "students": 29,
       "progress": 85
+    },
+    {
+      "title": "Python Basics",
+      "teacher": "Dr. Kamrul Hasan",
+      "lessons": 7,
+      "status": "Running"
+    },
+    {
+      "title": "Web Development",
+      "teacher": "Nusrat Jahan",
+      "lessons": 13,
+      "status": "Running"
+    },
+    {
+      "title": "Competitive Programming",
+      "teacher": "Arif Chowdhury",
+      "lessons": 7,
+      "status": "Running"
+    },
+    {
+      "title": "AI Foundations",
+      "teacher": "Dr. Kamrul Hasan",
+      "lessons": 14,
+      "status": "Running"
+    },
+    {
+      "title": "Database Basics",
+      "teacher": "Sharmin Akter",
+      "lessons": 8,
+      "status": "Running"
     }
   ],
   "events": [
@@ -140,6 +442,86 @@ window.DEMO = {
       "tag": "Showcase",
       "slug": "annual-project-showcase",
       "description": "Every team demos what they built this year. Families and alumni are welcome."
+    },
+    {
+      "title": "Python Bootcamp: Day 1",
+      "tag": "Workshop",
+      "date": "10 Jan, 10:00 AM",
+      "venue": "ICT Lab",
+      "seats": "32 / 40",
+      "status": "published",
+      "slug": "python-bootcamp-day-1",
+      "description": "Python Bootcamp: Day 1 at ICT Club — hands-on session, all members welcome."
+    },
+    {
+      "title": "Web Design Basics",
+      "tag": "Workshop",
+      "date": "17 Jan, 3:00 PM",
+      "venue": "ICT Lab",
+      "seats": "21 / 35",
+      "status": "published",
+      "slug": "web-design-basics",
+      "description": "Web Design Basics at ICT Club — hands-on session, all members welcome."
+    },
+    {
+      "title": "Science Fair Preparation",
+      "tag": "Session",
+      "date": "24 Jan, 2:00 PM",
+      "venue": "Auditorium",
+      "seats": "18 / 50",
+      "status": "published",
+      "slug": "science-fair-preparation",
+      "description": "Science Fair Preparation at ICT Club — hands-on session, all members welcome."
+    },
+    {
+      "title": "Git and GitHub Session",
+      "tag": "Workshop",
+      "date": "31 Jan, 3:00 PM",
+      "venue": "ICT Lab",
+      "seats": "26 / 40",
+      "status": "published",
+      "slug": "git-and-github-session",
+      "description": "Git and GitHub Session at ICT Club — hands-on session, all members welcome."
+    },
+    {
+      "title": "Arduino Sensors Lab",
+      "tag": "Workshop",
+      "date": "07 Feb, 10:00 AM",
+      "venue": "ICT Lab",
+      "seats": "15 / 30",
+      "status": "published",
+      "slug": "arduino-sensors-lab",
+      "description": "Arduino Sensors Lab at ICT Club — hands-on session, all members welcome."
+    },
+    {
+      "title": "National ICT Olympiad Practice",
+      "tag": "Contest",
+      "date": "14 Feb, 9:00 AM",
+      "venue": "Auditorium",
+      "seats": "44 / 60",
+      "status": "published",
+      "slug": "national-ict-olympiad-practice",
+      "description": "National ICT Olympiad Practice at ICT Club — hands-on session, all members welcome."
+    },
+    {
+      "title": "Girls in Tech Talk",
+      "tag": "Seminar",
+      "date": "21 Feb, 3:00 PM",
+      "venue": "Auditorium",
+      "seats": "30 / 80",
+      "status": "published",
+      "slug": "girls-in-tech-talk",
+      "description": "Girls in Tech Talk at ICT Club — hands-on session, all members welcome."
+    },
+    {
+      "title": "Annual General Meeting",
+      "tag": "Meeting",
+      "date": "28 Feb, 4:00 PM",
+      "venue": "Auditorium",
+      "seats": "52 / 70",
+      "status": "published",
+      "slug": "annual-general-meeting",
+      "description": "Annual General Meeting at ICT Club — hands-on session, all members welcome."
     }
   ],
   "exams": [
@@ -154,6 +536,212 @@ window.DEMO = {
       "when": "2 Jan",
       "questions": 15,
       "status": "draft"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Who can join ICT Club?",
+      "a": "Any student of the institution, no prior experience needed."
+    },
+    {
+      "q": "When are sessions held?",
+      "a": "Weekly sessions plus workshops and contests through the year."
+    },
+    {
+      "q": "Do I need a laptop?",
+      "a": "No. The ICT Lab computers and club kits are available in sessions."
+    },
+    {
+      "q": "How are projects chosen?",
+      "a": "Teams propose ideas; teachers and moderators approve and mentor."
+    },
+    {
+      "q": "Are there certificates?",
+      "a": "Yes — verifiable certificates with QR codes for events and courses."
+    }
+  ],
+  "finance": [
+    {
+      "month": "Jan",
+      "income": 4148,
+      "expense": 4956
+    },
+    {
+      "month": "Feb",
+      "income": 4503,
+      "expense": 3781
+    },
+    {
+      "month": "Mar",
+      "income": 6789,
+      "expense": 3546
+    },
+    {
+      "month": "Apr",
+      "income": 3617,
+      "expense": 5130
+    },
+    {
+      "month": "May",
+      "income": 7508,
+      "expense": 2302
+    },
+    {
+      "month": "Jun",
+      "income": 3414,
+      "expense": 5928
+    },
+    {
+      "month": "Jul",
+      "income": 3120,
+      "expense": 2264
+    },
+    {
+      "month": "Aug",
+      "income": 4936,
+      "expense": 2862
+    },
+    {
+      "month": "Sep",
+      "income": 6329,
+      "expense": 5478
+    },
+    {
+      "month": "Oct",
+      "income": 6943,
+      "expense": 3251
+    },
+    {
+      "month": "Nov",
+      "income": 6285,
+      "expense": 1980
+    },
+    {
+      "month": "Dec",
+      "income": 4348,
+      "expense": 4604
+    }
+  ],
+  "gallery": [
+    {
+      "title": "Club moment 1",
+      "kind": "Showcase",
+      "hue": "#b45309"
+    },
+    {
+      "title": "Club moment 2",
+      "kind": "Contest",
+      "hue": "#047857"
+    },
+    {
+      "title": "Club moment 3",
+      "kind": "Showcase",
+      "hue": "#e11d63"
+    },
+    {
+      "title": "Club moment 4",
+      "kind": "Contest",
+      "hue": "#047857"
+    },
+    {
+      "title": "Club moment 5",
+      "kind": "Showcase",
+      "hue": "#047857"
+    },
+    {
+      "title": "Club moment 6",
+      "kind": "Showcase",
+      "hue": "#b45309"
+    },
+    {
+      "title": "Club moment 7",
+      "kind": "Showcase",
+      "hue": "#4f46e5"
+    },
+    {
+      "title": "Club moment 8",
+      "kind": "Contest",
+      "hue": "#e11d63"
+    },
+    {
+      "title": "Club moment 9",
+      "kind": "Workshop",
+      "hue": "#047857"
+    },
+    {
+      "title": "Club moment 10",
+      "kind": "Workshop",
+      "hue": "#b45309"
+    },
+    {
+      "title": "Club moment 11",
+      "kind": "Contest",
+      "hue": "#b45309"
+    },
+    {
+      "title": "Club moment 12",
+      "kind": "Contest",
+      "hue": "#4f46e5"
+    },
+    {
+      "title": "Club moment 13",
+      "kind": "Workshop",
+      "hue": "#4f46e5"
+    },
+    {
+      "title": "Club moment 14",
+      "kind": "Contest",
+      "hue": "#4f46e5"
+    },
+    {
+      "title": "Club moment 15",
+      "kind": "Workshop",
+      "hue": "#047857"
+    },
+    {
+      "title": "Club moment 16",
+      "kind": "Workshop",
+      "hue": "#b45309"
+    },
+    {
+      "title": "Club moment 17",
+      "kind": "Contest",
+      "hue": "#047857"
+    },
+    {
+      "title": "Club moment 18",
+      "kind": "Showcase",
+      "hue": "#e11d63"
+    },
+    {
+      "title": "Club moment 19",
+      "kind": "Contest",
+      "hue": "#b45309"
+    },
+    {
+      "title": "Club moment 20",
+      "kind": "Showcase",
+      "hue": "#e11d63"
+    },
+    {
+      "title": "Club moment 21",
+      "kind": "Showcase",
+      "hue": "#0e7490"
+    },
+    {
+      "title": "Club moment 22",
+      "kind": "Contest",
+      "hue": "#4f46e5"
+    },
+    {
+      "title": "Club moment 23",
+      "kind": "Workshop",
+      "hue": "#0e7490"
+    },
+    {
+      "title": "Club moment 24",
+      "kind": "Session",
+      "hue": "#0e7490"
     }
   ],
   "members": [
@@ -196,6 +784,391 @@ window.DEMO = {
       "pos": "Member",
       "att": 64,
       "status": "suspended"
+    },
+    {
+      "name": "Ariful Rahman",
+      "class": "Class 12 · A",
+      "position": "Member",
+      "status": "Active",
+      "points": 145
+    },
+    {
+      "name": "Farhana Hossain",
+      "class": "Class 12 · C",
+      "position": "Member",
+      "status": "Active",
+      "points": 370
+    },
+    {
+      "name": "Tanvir Hasan",
+      "class": "Class 8 · B",
+      "position": "Member",
+      "status": "Active",
+      "points": 874
+    },
+    {
+      "name": "Nusrat Ali",
+      "class": "Class 7 · A",
+      "position": "Member",
+      "status": "Active",
+      "points": 724
+    },
+    {
+      "name": "Mehedi Ahmed",
+      "class": "Class 10 · A",
+      "position": "Member",
+      "status": "Active",
+      "points": 150
+    },
+    {
+      "name": "Sharmin Uddin",
+      "class": "Class 7 · B",
+      "position": "Member",
+      "status": "Active",
+      "points": 358
+    },
+    {
+      "name": "Rakibul Islam",
+      "class": "Class 11 · A",
+      "position": "Member",
+      "status": "Active",
+      "points": 694
+    },
+    {
+      "name": "Ayesha Sarker",
+      "class": "Class 8 · D",
+      "position": "Member",
+      "status": "Active",
+      "points": 345
+    },
+    {
+      "name": "Sabbir Chowdhury",
+      "class": "Class 10 · C",
+      "position": "Member",
+      "status": "Active",
+      "points": 948
+    },
+    {
+      "name": "Fatema Mia",
+      "class": "Class 7 · B",
+      "position": "Member",
+      "status": "Active",
+      "points": 834
+    },
+    {
+      "name": "Naimul Akter",
+      "class": "Class 10 · C",
+      "position": "Member",
+      "status": "Active",
+      "points": 404
+    },
+    {
+      "name": "Ruma Das",
+      "class": "Class 8 · B",
+      "position": "Member",
+      "status": "Active",
+      "points": 1100
+    },
+    {
+      "name": "Fahim Khatun",
+      "class": "Class 9 · A",
+      "position": "Member",
+      "status": "Active",
+      "points": 214
+    },
+    {
+      "name": "Sadia Barua",
+      "class": "Class 10 · A",
+      "position": "Member",
+      "status": "Active",
+      "points": 487
+    },
+    {
+      "name": "Imran Hossain",
+      "class": "Class 9 · C",
+      "position": "Member",
+      "status": "Active",
+      "points": 946
+    },
+    {
+      "name": "Tania Khan",
+      "class": "Class 7 · D",
+      "position": "Member",
+      "status": "Active",
+      "points": 669
+    },
+    {
+      "name": "Shakil Ali",
+      "class": "Class 7 · D",
+      "position": "Member",
+      "status": "Active",
+      "points": 200
+    },
+    {
+      "name": "Mim Mahmud",
+      "class": "Class 11 · C",
+      "position": "Member",
+      "status": "Active",
+      "points": 969
+    },
+    {
+      "name": "Rifat Uddin",
+      "class": "Class 12 · C",
+      "position": "Member",
+      "status": "Active",
+      "points": 711
+    },
+    {
+      "name": "Priya Karim",
+      "class": "Class 8 · A",
+      "position": "Member",
+      "status": "Active",
+      "points": 166
+    },
+    {
+      "name": "Hasibul Sarker",
+      "class": "Class 12 · B",
+      "position": "Member",
+      "status": "Active",
+      "points": 911
+    },
+    {
+      "name": "Anika Rahim",
+      "class": "Class 9 · A",
+      "position": "Member",
+      "status": "Active",
+      "points": 995
+    },
+    {
+      "name": "Mahmudul Mia",
+      "class": "Class 8 · A",
+      "position": "Member",
+      "status": "Active",
+      "points": 509
+    },
+    {
+      "name": "Shirin Sultana",
+      "class": "Class 9 · D",
+      "position": "Member",
+      "status": "Active",
+      "points": 770
+    },
+    {
+      "name": "Ashraful Das",
+      "class": "Class 9 · B",
+      "position": "Member",
+      "status": "Active",
+      "points": 499
+    },
+    {
+      "name": "Laboni Begum",
+      "class": "Class 9 · B",
+      "position": "Member",
+      "status": "Active",
+      "points": 806
+    },
+    {
+      "name": "Kamrul Barua",
+      "class": "Class 9 · A",
+      "position": "Member",
+      "status": "Active",
+      "points": 743
+    },
+    {
+      "name": "Roksana Rahman",
+      "class": "Class 12 · B",
+      "position": "Member",
+      "status": "Active",
+      "points": 666
+    },
+    {
+      "name": "Sajid Khan",
+      "class": "Class 12 · B",
+      "position": "Member",
+      "status": "Active",
+      "points": 287
+    },
+    {
+      "name": "Nasrin Hasan",
+      "class": "Class 10 · D",
+      "position": "Member",
+      "status": "Active",
+      "points": 396
+    },
+    {
+      "name": "Nafis Mahmud",
+      "class": "Class 12 · B",
+      "position": "Member",
+      "status": "Active",
+      "points": 821
+    },
+    {
+      "name": "Khadija Ahmed",
+      "class": "Class 9 · A",
+      "position": "Member",
+      "status": "Active",
+      "points": 354
+    },
+    {
+      "name": "Tahmid Karim",
+      "class": "Class 7 · C",
+      "position": "Member",
+      "status": "Active",
+      "points": 530
+    },
+    {
+      "name": "Sumaiya Islam",
+      "class": "Class 9 · A",
+      "position": "Member",
+      "status": "Active",
+      "points": 336
+    },
+    {
+      "name": "Arman Rahim",
+      "class": "Class 11 · C",
+      "position": "Member",
+      "status": "Active",
+      "points": 337
+    },
+    {
+      "name": "Farzana Chowdhury",
+      "class": "Class 12 · D",
+      "position": "Member",
+      "status": "Active",
+      "points": 525
+    },
+    {
+      "name": "Rony Sultana",
+      "class": "Class 12 · D",
+      "position": "Member",
+      "status": "Active",
+      "points": 266
+    },
+    {
+      "name": "Dilruba Akter",
+      "class": "Class 9 · B",
+      "position": "Member",
+      "status": "Active",
+      "points": 372
+    },
+    {
+      "name": "Sumon Begum",
+      "class": "Class 12 · C",
+      "position": "Member",
+      "status": "Active",
+      "points": 884
+    },
+    {
+      "name": "Monira Khatun",
+      "class": "Class 11 · D",
+      "position": "Member",
+      "status": "Active",
+      "points": 1039
+    },
+    {
+      "name": "Palash Rahman",
+      "class": "Class 11 · D",
+      "position": "Member",
+      "status": "Active",
+      "points": 490
+    },
+    {
+      "name": "Shapla Hossain",
+      "class": "Class 8 · B",
+      "position": "Member",
+      "status": "Active",
+      "points": 641
+    },
+    {
+      "name": "Biplob Hasan",
+      "class": "Class 10 · A",
+      "position": "Member",
+      "status": "Active",
+      "points": 893
+    },
+    {
+      "name": "Rina Ali",
+      "class": "Class 7 · A",
+      "position": "Member",
+      "status": "Active",
+      "points": 276
+    },
+    {
+      "name": "Anik Ahmed",
+      "class": "Class 12 · B",
+      "position": "Member",
+      "status": "Active",
+      "points": 931
+    },
+    {
+      "name": "Kakoli Uddin",
+      "class": "Class 12 · D",
+      "position": "Member",
+      "status": "Active",
+      "points": 730
+    },
+    {
+      "name": "Sourav Islam",
+      "class": "Class 7 · D",
+      "position": "Member",
+      "status": "Active",
+      "points": 510
+    },
+    {
+      "name": "Bristy Sarker",
+      "class": "Class 11 · D",
+      "position": "Member",
+      "status": "Active",
+      "points": 661
+    },
+    {
+      "name": "Dipok Chowdhury",
+      "class": "Class 9 · A",
+      "position": "Member",
+      "status": "Active",
+      "points": 816
+    },
+    {
+      "name": "Taslima Mia",
+      "class": "Class 12 · A",
+      "position": "Member",
+      "status": "Active",
+      "points": 818
+    },
+    {
+      "name": "Rasel Akter",
+      "class": "Class 11 · C",
+      "position": "Member",
+      "status": "Active",
+      "points": 907
+    },
+    {
+      "name": "Afroza Das",
+      "class": "Class 12 · C",
+      "position": "Member",
+      "status": "Active",
+      "points": 234
+    },
+    {
+      "name": "Mamun Khatun",
+      "class": "Class 9 · D",
+      "position": "Member",
+      "status": "Active",
+      "points": 281
+    },
+    {
+      "name": "Jesmin Barua",
+      "class": "Class 10 · A",
+      "position": "Member",
+      "status": "Active",
+      "points": 1096
+    },
+    {
+      "name": "Jahid Hossain",
+      "class": "Class 12 · C",
+      "position": "Member",
+      "status": "Active",
+      "points": 632
     }
   ],
   "notices": [
@@ -216,6 +1189,41 @@ window.DEMO = {
       "when": "2 days ago",
       "audience": "All members",
       "pinned": false
+    },
+    {
+      "title": "New member orientation on Saturday",
+      "when": "This week",
+      "audience": "members"
+    },
+    {
+      "title": "Lab closed during exam week",
+      "when": "This week",
+      "audience": "members"
+    },
+    {
+      "title": "Project showcase submissions open",
+      "when": "This week",
+      "audience": "members"
+    },
+    {
+      "title": "Bring your ID card for QR attendance",
+      "when": "This week",
+      "audience": "members"
+    },
+    {
+      "title": "Programming contest team registration",
+      "when": "This week",
+      "audience": "members"
+    },
+    {
+      "title": "Alumni mentoring session this month",
+      "when": "This week",
+      "audience": "members"
+    },
+    {
+      "title": "Library resource corner updated",
+      "when": "This week",
+      "audience": "members"
     }
   ],
   "projects": [
@@ -242,6 +1250,62 @@ window.DEMO = {
       "status": "Completed",
       "slug": "solar-weather-station",
       "description": "A solar-powered station logging temperature, humidity and rain, with a live dashboard."
+    },
+    {
+      "title": "Library Book Finder",
+      "team": "Team Pixel · 3 members",
+      "progress": 65,
+      "status": "In progress",
+      "slug": "library-book-finder",
+      "description": "Library Book Finder — built by ICT Club members."
+    },
+    {
+      "title": "Class Routine App",
+      "team": "Team Orbit · 4 members",
+      "progress": 40,
+      "status": "In progress",
+      "slug": "class-routine-app",
+      "description": "Class Routine App — built by ICT Club members."
+    },
+    {
+      "title": "Smart Dustbin",
+      "team": "Team Nova · 3 members",
+      "progress": 100,
+      "status": "Completed",
+      "slug": "smart-dustbin",
+      "description": "Smart Dustbin — built by ICT Club members."
+    },
+    {
+      "title": "Exam Seat Planner",
+      "team": "Team Alpha · 4 members",
+      "progress": 75,
+      "status": "In progress",
+      "slug": "exam-seat-planner",
+      "description": "Exam Seat Planner — built by ICT Club members."
+    },
+    {
+      "title": "Plant Watering System",
+      "team": "Team Green · 3 members",
+      "progress": 30,
+      "status": "In progress",
+      "slug": "plant-watering-system",
+      "description": "Plant Watering System — built by ICT Club members."
+    },
+    {
+      "title": "Club Notice Board App",
+      "team": "Team Pixel · 2 members",
+      "progress": 90,
+      "status": "In progress",
+      "slug": "club-notice-board-app",
+      "description": "Club Notice Board App — built by ICT Club members."
+    },
+    {
+      "title": "Traffic Light Simulator",
+      "team": "Team Circuit · 4 members",
+      "progress": 100,
+      "status": "Completed",
+      "slug": "traffic-light-simulator",
+      "description": "Traffic Light Simulator — built by ICT Club members."
     }
   ],
   "quiz": [
@@ -547,14 +1611,16 @@ window.DEMO = {
     }
   ],
   "stats": {
-    "members": 148,
-    "alumni": 62,
-    "eventsThisMonth": 6,
+    "members": 60,
+    "alumni": 15,
+    "projects": 10,
+    "events": 12,
+    "blogPosts": 15,
+    "notices": 10,
+    "courses": 8,
+    "eventsThisMonth": 4,
     "attendance": 86,
-    "pendingJoins": 9,
-    "pendingApprovals": 14,
-    "projects": 23,
-    "courses": 8
+    "pendingJoins": 9
   },
   "users": {
     "admin": {

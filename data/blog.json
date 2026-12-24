@@ -22,5 +22,101 @@
     "tag": "AI",
     "slug": "a-gentle-path-into-learning-ai",
     "body": "You do not need heavy maths to begin. Start with small projects, learn how models learn from data, and build up step by step."
+  },
+  {
+    "title": "Getting started with Python",
+    "author": "Tanvir Ahmed",
+    "when": "2 weeks ago",
+    "tag": "Web",
+    "slug": "getting-started-with-python",
+    "body": "Getting started with Python: notes and lessons from ICT Club members, with examples you can try at home."
+  },
+  {
+    "title": "What we learned at the programming contest",
+    "author": "Nusrat Jahan",
+    "when": "3 weeks ago",
+    "tag": "AI",
+    "slug": "what-we-learned-at-the-programming-contest",
+    "body": "What we learned at the programming contest: notes and lessons from ICT Club members, with examples you can try at home."
+  },
+  {
+    "title": "Arduino basics for beginners",
+    "author": "Mehedi Hasan",
+    "when": "4 weeks ago",
+    "tag": "Robotics",
+    "slug": "arduino-basics-for-beginners",
+    "body": "Arduino basics for beginners: notes and lessons from ICT Club members, with examples you can try at home."
+  },
+  {
+    "title": "How Git helps team projects",
+    "author": "Farhana Rahman",
+    "when": "5 weeks ago",
+    "tag": "Tutorial",
+    "slug": "how-git-helps-team-projects",
+    "body": "How Git helps team projects: notes and lessons from ICT Club members, with examples you can try at home."
+  },
+  {
+    "title": "Design tips for school projects",
+    "author": "Sakibul Islam",
+    "when": "6 weeks ago",
+    "tag": "Tutorial",
+    "slug": "design-tips-for-school-projects",
+    "body": "Design tips for school projects: notes and lessons from ICT Club members, with examples you can try at home."
+  },
+  {
+    "title": "Our science fair journey",
+    "author": "Ariful Rahman",
+    "when": "7 weeks ago",
+    "tag": "AI",
+    "slug": "our-science-fair-journey",
+    "body": "Our science fair journey: notes and lessons from ICT Club members, with examples you can try at home."
+  },
+  {
+    "title": "Introduction to databases",
+    "author": "Farhana Hossain",
+    "when": "8 weeks ago",
+    "tag": "AI",
+    "slug": "introduction-to-databases",
+    "body": "Introduction to databases: notes and lessons from ICT Club members, with examples you can try at home."
+  },
+  {
+    "title": "Staying safe online",
+    "author": "Tanvir Hasan",
+    "when": "9 weeks ago",
+    "tag": "Event Report",
+    "slug": "staying-safe-online",
+    "body": "Staying safe online: notes and lessons from ICT Club members, with examples you can try at home."
+  },
+  {
+    "title": "From idea to prototype",
+    "author": "Nusrat Ali",
+    "when": "10 weeks ago",
+    "tag": "Tutorial",
+    "slug": "from-idea-to-prototype",
+    "body": "From idea to prototype: notes and lessons from ICT Club members, with examples you can try at home."
+  },
+  {
+    "title": "Learning touch typing",
+    "author": "Mehedi Ahmed",
+    "when": "11 weeks ago",
+    "tag": "Event Report",
+    "slug": "learning-touch-typing",
+    "body": "Learning touch typing: notes and lessons from ICT Club members, with examples you can try at home."
+  },
+  {
+    "title": "Math behind programming",
+    "author": "Sharmin Uddin",
+    "when": "12 weeks ago",
+    "tag": "Web",
+    "slug": "math-behind-programming",
+    "body": "Math behind programming: notes and lessons from ICT Club members, with examples you can try at home."
+  },
+  {
+    "title": "Interview: an alumni software engineer",
+    "author": "Rakibul Islam",
+    "when": "13 weeks ago",
+    "tag": "Tutorial",
+    "slug": "interview-an-alumni-software-engineer",
+    "body": "Interview: an alumni software engineer: notes and lessons from ICT Club members, with examples you can try at home."
   }
 ]

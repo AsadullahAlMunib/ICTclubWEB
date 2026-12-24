@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.8.0] - 2026-12-24
+
+Remaining items 1-2: data volumes and Lighthouse.
+
+- Seed data at brief volumes: 60 members, 15 alumni, 12 events,
+  10 projects, 15 blog posts, 10 notices, 8 courses, 30 quiz
+  questions, 24 gallery items, committee, FAQ, 12 months of
+  attendance and finance. UI numbers reconciled (60/15/10/12).
+- Detail pages generated for every new event/blog/project (239 pages).
+- Lighthouse: accessibility 100, best practices 100, SEO 100.
+  Heavy vendor libraries lazy-load only where needed; scripts defer;
+  fonts load non-blocking. Performance is measured on the live
+  (gzipped) site.
+
 ## [0.7.0] - 2026-12-24
 
 Phase 5 features (static-first):

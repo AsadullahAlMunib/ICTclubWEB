@@ -1,10 +1,12 @@
 {
-  "members": 148,
-  "alumni": 62,
-  "eventsThisMonth": 6,
+  "members": 60,
+  "alumni": 15,
+  "projects": 10,
+  "events": 12,
+  "blogPosts": 15,
+  "notices": 10,
+  "courses": 8,
+  "eventsThisMonth": 4,
   "attendance": 86,
-  "pendingJoins": 9,
-  "pendingApprovals": 14,
-  "projects": 23,
-  "courses": 8
+  "pendingJoins": 9
 }

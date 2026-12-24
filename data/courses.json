@@ -16,5 +16,35 @@
     "teacher": "Mr. Tanvir Ahmed",
     "students": 29,
     "progress": 85
+  },
+  {
+    "title": "Python Basics",
+    "teacher": "Dr. Kamrul Hasan",
+    "lessons": 7,
+    "status": "Running"
+  },
+  {
+    "title": "Web Development",
+    "teacher": "Nusrat Jahan",
+    "lessons": 13,
+    "status": "Running"
+  },
+  {
+    "title": "Competitive Programming",
+    "teacher": "Arif Chowdhury",
+    "lessons": 7,
+    "status": "Running"
+  },
+  {
+    "title": "AI Foundations",
+    "teacher": "Dr. Kamrul Hasan",
+    "lessons": 14,
+    "status": "Running"
+  },
+  {
+    "title": "Database Basics",
+    "teacher": "Sharmin Akter",
+    "lessons": 8,
+    "status": "Running"
   }
 ]

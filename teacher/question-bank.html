@@ -8,7 +8,8 @@
 <meta name="description" content="ICT Club — Learn, build, and grow together.">
 <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/tailwind.css">
-<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/fonts.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="../assets/css/fonts.css"></noscript>
 <link rel="stylesheet" href="../assets/css/app.css">
 <meta property="og:title" content="Question Bank · ICT Club">
 <meta property="og:description" content="ICT Club — Learn, build, and grow together.">
@@ -44,24 +45,34 @@
   </div>
 </div>
 <script src="../assets/js/vendor/alpine.min.js" defer></script>
-<script src="../assets/js/vendor/lucide.min.js"></script>
-<script src="../assets/js/demo-data.js"></script>
-<script src="../assets/js/data-layer.js"></script>
-<script src="../assets/js/layout.js"></script>
-<script src="../assets/js/app.js"></script>
-<script src="../assets/js/crud.js"></script>
-<script src="../assets/js/forms.js"></script>
-<script src="../assets/js/vendor/qrcode.min.js"></script>
-<script src="../assets/js/vendor/html5-qrcode.min.js"></script>
-<script src="../assets/js/vendor/marked.min.js"></script>
-<script src="../assets/js/vendor/purify.min.js"></script>
-<script src="../assets/js/i18n.js"></script>
-<script src="../assets/js/palette.js"></script>
-<script src="../assets/js/qr.js"></script>
+<script defer src="../assets/js/vendor/lucide.min.js"></script>
+<script defer src="../assets/js/demo-data.js"></script>
+<script defer src="../assets/js/data-layer.js"></script>
+<script defer src="../assets/js/layout.js"></script>
+<script defer src="../assets/js/app.js"></script>
+<script defer src="../assets/js/crud.js"></script>
+<script defer src="../assets/js/forms.js"></script>
+<script defer src="../assets/js/vendor/qrcode.min.js"></script>
+<script defer src="../assets/js/i18n.js"></script>
+<script defer src="../assets/js/palette.js"></script>
+<script defer src="../assets/js/qr.js"></script>
 <script>
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   navigator.serviceWorker.register('../sw.js').catch(function () {});
 }
+</script>
+<script>
+// Lazy-load heavy vendor libraries only on pages that need them.
+(function () {
+  var need = [];
+  if (location.pathname.includes('qr-attendance')) need.push('html5-qrcode.min.js');
+  if (location.pathname.includes('blog')) need.push('marked.min.js', 'purify.min.js');
+  need.forEach(function (f) {
+    var s = document.createElement('script');
+    s.src = '../assets/js/vendor/' + f;
+    document.body.appendChild(s);
+  });
+})();
 </script>
 
 </body>

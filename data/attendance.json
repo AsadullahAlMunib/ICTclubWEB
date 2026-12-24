@@ -1,0 +1,50 @@
+[
+  {
+    "month": "Jan",
+    "percent": 91
+  },
+  {
+    "month": "Feb",
+    "percent": 92
+  },
+  {
+    "month": "Mar",
+    "percent": 79
+  },
+  {
+    "month": "Apr",
+    "percent": 81
+  },
+  {
+    "month": "May",
+    "percent": 79
+  },
+  {
+    "month": "Jun",
+    "percent": 90
+  },
+  {
+    "month": "Jul",
+    "percent": 88
+  },
+  {
+    "month": "Aug",
+    "percent": 81
+  },
+  {
+    "month": "Sep",
+    "percent": 85
+  },
+  {
+    "month": "Oct",
+    "percent": 84
+  },
+  {
+    "month": "Nov",
+    "percent": 84
+  },
+  {
+    "month": "Dec",
+    "percent": 92
+  }
+]

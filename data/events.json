@@ -38,5 +38,85 @@
     "tag": "Showcase",
     "slug": "annual-project-showcase",
     "description": "Every team demos what they built this year. Families and alumni are welcome."
+  },
+  {
+    "title": "Python Bootcamp: Day 1",
+    "tag": "Workshop",
+    "date": "10 Jan, 10:00 AM",
+    "venue": "ICT Lab",
+    "seats": "32 / 40",
+    "status": "published",
+    "slug": "python-bootcamp-day-1",
+    "description": "Python Bootcamp: Day 1 at ICT Club \u2014 hands-on session, all members welcome."
+  },
+  {
+    "title": "Web Design Basics",
+    "tag": "Workshop",
+    "date": "17 Jan, 3:00 PM",
+    "venue": "ICT Lab",
+    "seats": "21 / 35",
+    "status": "published",
+    "slug": "web-design-basics",
+    "description": "Web Design Basics at ICT Club \u2014 hands-on session, all members welcome."
+  },
+  {
+    "title": "Science Fair Preparation",
+    "tag": "Session",
+    "date": "24 Jan, 2:00 PM",
+    "venue": "Auditorium",
+    "seats": "18 / 50",
+    "status": "published",
+    "slug": "science-fair-preparation",
+    "description": "Science Fair Preparation at ICT Club \u2014 hands-on session, all members welcome."
+  },
+  {
+    "title": "Git and GitHub Session",
+    "tag": "Workshop",
+    "date": "31 Jan, 3:00 PM",
+    "venue": "ICT Lab",
+    "seats": "26 / 40",
+    "status": "published",
+    "slug": "git-and-github-session",
+    "description": "Git and GitHub Session at ICT Club \u2014 hands-on session, all members welcome."
+  },
+  {
+    "title": "Arduino Sensors Lab",
+    "tag": "Workshop",
+    "date": "07 Feb, 10:00 AM",
+    "venue": "ICT Lab",
+    "seats": "15 / 30",
+    "status": "published",
+    "slug": "arduino-sensors-lab",
+    "description": "Arduino Sensors Lab at ICT Club \u2014 hands-on session, all members welcome."
+  },
+  {
+    "title": "National ICT Olympiad Practice",
+    "tag": "Contest",
+    "date": "14 Feb, 9:00 AM",
+    "venue": "Auditorium",
+    "seats": "44 / 60",
+    "status": "published",
+    "slug": "national-ict-olympiad-practice",
+    "description": "National ICT Olympiad Practice at ICT Club \u2014 hands-on session, all members welcome."
+  },
+  {
+    "title": "Girls in Tech Talk",
+    "tag": "Seminar",
+    "date": "21 Feb, 3:00 PM",
+    "venue": "Auditorium",
+    "seats": "30 / 80",
+    "status": "published",
+    "slug": "girls-in-tech-talk",
+    "description": "Girls in Tech Talk at ICT Club \u2014 hands-on session, all members welcome."
+  },
+  {
+    "title": "Annual General Meeting",
+    "tag": "Meeting",
+    "date": "28 Feb, 4:00 PM",
+    "venue": "Auditorium",
+    "seats": "52 / 70",
+    "status": "published",
+    "slug": "annual-general-meeting",
+    "description": "Annual General Meeting at ICT Club \u2014 hands-on session, all members welcome."
   }
 ]

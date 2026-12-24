@@ -1,7 +1,7 @@
 [
   {
     "name": "Tanvir Ahmed",
-    "cls": "Class 10 · A",
+    "cls": "Class 10 \u00b7 A",
     "roll": "12",
     "pos": "Member",
     "att": 92,
@@ -9,7 +9,7 @@
   },
   {
     "name": "Nusrat Jahan",
-    "cls": "Class 10 · B",
+    "cls": "Class 10 \u00b7 B",
     "roll": "05",
     "pos": "Moderator",
     "att": 97,
@@ -17,7 +17,7 @@
   },
   {
     "name": "Mehedi Hasan",
-    "cls": "Class 9 · A",
+    "cls": "Class 9 \u00b7 A",
     "roll": "21",
     "pos": "Member",
     "att": 78,
@@ -25,7 +25,7 @@
   },
   {
     "name": "Farhana Rahman",
-    "cls": "Class 10 · A",
+    "cls": "Class 10 \u00b7 A",
     "roll": "03",
     "pos": "President",
     "att": 99,
@@ -33,10 +33,395 @@
   },
   {
     "name": "Sakibul Islam",
-    "cls": "Class 8 · C",
+    "cls": "Class 8 \u00b7 C",
     "roll": "17",
     "pos": "Member",
     "att": 64,
     "status": "suspended"
+  },
+  {
+    "name": "Ariful Rahman",
+    "class": "Class 12 \u00b7 A",
+    "position": "Member",
+    "status": "Active",
+    "points": 145
+  },
+  {
+    "name": "Farhana Hossain",
+    "class": "Class 12 \u00b7 C",
+    "position": "Member",
+    "status": "Active",
+    "points": 370
+  },
+  {
+    "name": "Tanvir Hasan",
+    "class": "Class 8 \u00b7 B",
+    "position": "Member",
+    "status": "Active",
+    "points": 874
+  },
+  {
+    "name": "Nusrat Ali",
+    "class": "Class 7 \u00b7 A",
+    "position": "Member",
+    "status": "Active",
+    "points": 724
+  },
+  {
+    "name": "Mehedi Ahmed",
+    "class": "Class 10 \u00b7 A",
+    "position": "Member",
+    "status": "Active",
+    "points": 150
+  },
+  {
+    "name": "Sharmin Uddin",
+    "class": "Class 7 \u00b7 B",
+    "position": "Member",
+    "status": "Active",
+    "points": 358
+  },
+  {
+    "name": "Rakibul Islam",
+    "class": "Class 11 \u00b7 A",
+    "position": "Member",
+    "status": "Active",
+    "points": 694
+  },
+  {
+    "name": "Ayesha Sarker",
+    "class": "Class 8 \u00b7 D",
+    "position": "Member",
+    "status": "Active",
+    "points": 345
+  },
+  {
+    "name": "Sabbir Chowdhury",
+    "class": "Class 10 \u00b7 C",
+    "position": "Member",
+    "status": "Active",
+    "points": 948
+  },
+  {
+    "name": "Fatema Mia",
+    "class": "Class 7 \u00b7 B",
+    "position": "Member",
+    "status": "Active",
+    "points": 834
+  },
+  {
+    "name": "Naimul Akter",
+    "class": "Class 10 \u00b7 C",
+    "position": "Member",
+    "status": "Active",
+    "points": 404
+  },
+  {
+    "name": "Ruma Das",
+    "class": "Class 8 \u00b7 B",
+    "position": "Member",
+    "status": "Active",
+    "points": 1100
+  },
+  {
+    "name": "Fahim Khatun",
+    "class": "Class 9 \u00b7 A",
+    "position": "Member",
+    "status": "Active",
+    "points": 214
+  },
+  {
+    "name": "Sadia Barua",
+    "class": "Class 10 \u00b7 A",
+    "position": "Member",
+    "status": "Active",
+    "points": 487
+  },
+  {
+    "name": "Imran Hossain",
+    "class": "Class 9 \u00b7 C",
+    "position": "Member",
+    "status": "Active",
+    "points": 946
+  },
+  {
+    "name": "Tania Khan",
+    "class": "Class 7 \u00b7 D",
+    "position": "Member",
+    "status": "Active",
+    "points": 669
+  },
+  {
+    "name": "Shakil Ali",
+    "class": "Class 7 \u00b7 D",
+    "position": "Member",
+    "status": "Active",
+    "points": 200
+  },
+  {
+    "name": "Mim Mahmud",
+    "class": "Class 11 \u00b7 C",
+    "position": "Member",
+    "status": "Active",
+    "points": 969
+  },
+  {
+    "name": "Rifat Uddin",
+    "class": "Class 12 \u00b7 C",
+    "position": "Member",
+    "status": "Active",
+    "points": 711
+  },
+  {
+    "name": "Priya Karim",
+    "class": "Class 8 \u00b7 A",
+    "position": "Member",
+    "status": "Active",
+    "points": 166
+  },
+  {
+    "name": "Hasibul Sarker",
+    "class": "Class 12 \u00b7 B",
+    "position": "Member",
+    "status": "Active",
+    "points": 911
+  },
+  {
+    "name": "Anika Rahim",
+    "class": "Class 9 \u00b7 A",
+    "position": "Member",
+    "status": "Active",
+    "points": 995
+  },
+  {
+    "name": "Mahmudul Mia",
+    "class": "Class 8 \u00b7 A",
+    "position": "Member",
+    "status": "Active",
+    "points": 509
+  },
+  {
+    "name": "Shirin Sultana",
+    "class": "Class 9 \u00b7 D",
+    "position": "Member",
+    "status": "Active",
+    "points": 770
+  },
+  {
+    "name": "Ashraful Das",
+    "class": "Class 9 \u00b7 B",
+    "position": "Member",
+    "status": "Active",
+    "points": 499
+  },
+  {
+    "name": "Laboni Begum",
+    "class": "Class 9 \u00b7 B",
+    "position": "Member",
+    "status": "Active",
+    "points": 806
+  },
+  {
+    "name": "Kamrul Barua",
+    "class": "Class 9 \u00b7 A",
+    "position": "Member",
+    "status": "Active",
+    "points": 743
+  },
+  {
+    "name": "Roksana Rahman",
+    "class": "Class 12 \u00b7 B",
+    "position": "Member",
+    "status": "Active",
+    "points": 666
+  },
+  {
+    "name": "Sajid Khan",
+    "class": "Class 12 \u00b7 B",
+    "position": "Member",
+    "status": "Active",
+    "points": 287
+  },
+  {
+    "name": "Nasrin Hasan",
+    "class": "Class 10 \u00b7 D",
+    "position": "Member",
+    "status": "Active",
+    "points": 396
+  },
+  {
+    "name": "Nafis Mahmud",
+    "class": "Class 12 \u00b7 B",
+    "position": "Member",
+    "status": "Active",
+    "points": 821
+  },
+  {
+    "name": "Khadija Ahmed",
+    "class": "Class 9 \u00b7 A",
+    "position": "Member",
+    "status": "Active",
+    "points": 354
+  },
+  {
+    "name": "Tahmid Karim",
+    "class": "Class 7 \u00b7 C",
+    "position": "Member",
+    "status": "Active",
+    "points": 530
+  },
+  {
+    "name": "Sumaiya Islam",
+    "class": "Class 9 \u00b7 A",
+    "position": "Member",
+    "status": "Active",
+    "points": 336
+  },
+  {
+    "name": "Arman Rahim",
+    "class": "Class 11 \u00b7 C",
+    "position": "Member",
+    "status": "Active",
+    "points": 337
+  },
+  {
+    "name": "Farzana Chowdhury",
+    "class": "Class 12 \u00b7 D",
+    "position": "Member",
+    "status": "Active",
+    "points": 525
+  },
+  {
+    "name": "Rony Sultana",
+    "class": "Class 12 \u00b7 D",
+    "position": "Member",
+    "status": "Active",
+    "points": 266
+  },
+  {
+    "name": "Dilruba Akter",
+    "class": "Class 9 \u00b7 B",
+    "position": "Member",
+    "status": "Active",
+    "points": 372
+  },
+  {
+    "name": "Sumon Begum",
+    "class": "Class 12 \u00b7 C",
+    "position": "Member",
+    "status": "Active",
+    "points": 884
+  },
+  {
+    "name": "Monira Khatun",
+    "class": "Class 11 \u00b7 D",
+    "position": "Member",
+    "status": "Active",
+    "points": 1039
+  },
+  {
+    "name": "Palash Rahman",
+    "class": "Class 11 \u00b7 D",
+    "position": "Member",
+    "status": "Active",
+    "points": 490
+  },
+  {
+    "name": "Shapla Hossain",
+    "class": "Class 8 \u00b7 B",
+    "position": "Member",
+    "status": "Active",
+    "points": 641
+  },
+  {
+    "name": "Biplob Hasan",
+    "class": "Class 10 \u00b7 A",
+    "position": "Member",
+    "status": "Active",
+    "points": 893
+  },
+  {
+    "name": "Rina Ali",
+    "class": "Class 7 \u00b7 A",
+    "position": "Member",
+    "status": "Active",
+    "points": 276
+  },
+  {
+    "name": "Anik Ahmed",
+    "class": "Class 12 \u00b7 B",
+    "position": "Member",
+    "status": "Active",
+    "points": 931
+  },
+  {
+    "name": "Kakoli Uddin",
+    "class": "Class 12 \u00b7 D",
+    "position": "Member",
+    "status": "Active",
+    "points": 730
+  },
+  {
+    "name": "Sourav Islam",
+    "class": "Class 7 \u00b7 D",
+    "position": "Member",
+    "status": "Active",
+    "points": 510
+  },
+  {
+    "name": "Bristy Sarker",
+    "class": "Class 11 \u00b7 D",
+    "position": "Member",
+    "status": "Active",
+    "points": 661
+  },
+  {
+    "name": "Dipok Chowdhury",
+    "class": "Class 9 \u00b7 A",
+    "position": "Member",
+    "status": "Active",
+    "points": 816
+  },
+  {
+    "name": "Taslima Mia",
+    "class": "Class 12 \u00b7 A",
+    "position": "Member",
+    "status": "Active",
+    "points": 818
+  },
+  {
+    "name": "Rasel Akter",
+    "class": "Class 11 \u00b7 C",
+    "position": "Member",
+    "status": "Active",
+    "points": 907
+  },
+  {
+    "name": "Afroza Das",
+    "class": "Class 12 \u00b7 C",
+    "position": "Member",
+    "status": "Active",
+    "points": 234
+  },
+  {
+    "name": "Mamun Khatun",
+    "class": "Class 9 \u00b7 D",
+    "position": "Member",
+    "status": "Active",
+    "points": 281
+  },
+  {
+    "name": "Jesmin Barua",
+    "class": "Class 10 \u00b7 A",
+    "position": "Member",
+    "status": "Active",
+    "points": 1096
+  },
+  {
+    "name": "Jahid Hossain",
+    "class": "Class 12 \u00b7 C",
+    "position": "Member",
+    "status": "Active",
+    "points": 632
   }
 ]

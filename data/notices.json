@@ -16,5 +16,40 @@
     "when": "2 days ago",
     "audience": "All members",
     "pinned": false
+  },
+  {
+    "title": "New member orientation on Saturday",
+    "when": "This week",
+    "audience": "members"
+  },
+  {
+    "title": "Lab closed during exam week",
+    "when": "This week",
+    "audience": "members"
+  },
+  {
+    "title": "Project showcase submissions open",
+    "when": "This week",
+    "audience": "members"
+  },
+  {
+    "title": "Bring your ID card for QR attendance",
+    "when": "This week",
+    "audience": "members"
+  },
+  {
+    "title": "Programming contest team registration",
+    "when": "This week",
+    "audience": "members"
+  },
+  {
+    "title": "Alumni mentoring session this month",
+    "when": "This week",
+    "audience": "members"
+  },
+  {
+    "title": "Library resource corner updated",
+    "when": "This week",
+    "audience": "members"
   }
 ]

@@ -1,0 +1,34 @@
+[
+  {
+    "name": "Tanvir Ahmed",
+    "role": "President"
+  },
+  {
+    "name": "Nusrat Jahan",
+    "role": "Vice President"
+  },
+  {
+    "name": "Mehedi Hasan",
+    "role": "General Secretary"
+  },
+  {
+    "name": "Farhana Rahman",
+    "role": "Treasurer"
+  },
+  {
+    "name": "Sakibul Islam",
+    "role": "Organizing Secretary"
+  },
+  {
+    "name": "Ariful Rahman",
+    "role": "Technical Lead"
+  },
+  {
+    "name": "Farhana Hossain",
+    "role": "Media Lead"
+  },
+  {
+    "name": "Tanvir Hasan",
+    "role": "Event Lead"
+  }
+]

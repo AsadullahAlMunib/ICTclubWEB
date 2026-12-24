@@ -1,0 +1,62 @@
+[
+  {
+    "month": "Jan",
+    "income": 4148,
+    "expense": 4956
+  },
+  {
+    "month": "Feb",
+    "income": 4503,
+    "expense": 3781
+  },
+  {
+    "month": "Mar",
+    "income": 6789,
+    "expense": 3546
+  },
+  {
+    "month": "Apr",
+    "income": 3617,
+    "expense": 5130
+  },
+  {
+    "month": "May",
+    "income": 7508,
+    "expense": 2302
+  },
+  {
+    "month": "Jun",
+    "income": 3414,
+    "expense": 5928
+  },
+  {
+    "month": "Jul",
+    "income": 3120,
+    "expense": 2264
+  },
+  {
+    "month": "Aug",
+    "income": 4936,
+    "expense": 2862
+  },
+  {
+    "month": "Sep",
+    "income": 6329,
+    "expense": 5478
+  },
+  {
+    "month": "Oct",
+    "income": 6943,
+    "expense": 3251
+  },
+  {
+    "month": "Nov",
+    "income": 6285,
+    "expense": 1980
+  },
+  {
+    "month": "Dec",
+    "income": 4348,
+    "expense": 4604
+  }
+]
