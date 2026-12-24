@@ -1,6 +1,6 @@
-# Menu pruning proposal (Phase 4, awaiting owner decision)
+# Menu pruning proposal (Phase 4, done 2026-12-24)
 
-Nothing removed yet. These Admin options are unrealistic for a school
+Removed from menu and repo on the owner's instruction. These Admin options are unrealistic for a school
 ICT club on a free static + Workers stack and mostly duplicate others:
 
 | Menu | Why propose removing |
