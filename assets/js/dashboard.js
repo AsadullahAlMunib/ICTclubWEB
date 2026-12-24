@@ -12,8 +12,10 @@
   const taka = (n) => "৳" + n.toLocaleString("en-IN");
   const trend = (series) => {
     if (!series || series.length < 2) return "";
-    const d = series[series.length - 1] - series[series.length - 2];
-    const pct = series[series.length - 2] ? Math.round(Math.abs(d) / series[series.length - 2] * 100) : 0;
+    const prev = series.slice(-4, -1);
+    const base = prev.reduce((a, v) => a + v, 0) / prev.length;
+    const d = series[series.length - 1] - base;
+    const pct = base ? Math.round(Math.abs(d) / Math.abs(base) * 100) : 0;
     return `<span class="trend ${d >= 0 ? "up" : "down"}">${d >= 0 ? "▲" : "▼"} ${pct}%</span>`;
   };
   const spark = (series, color) => {
@@ -52,7 +54,7 @@
     <div class="faint fs-125">${esc(a.when || a.time || "")}</div></li>`).join("")}</ul>`;
   const grid4 = (cards) => `<div class="grid grid-cols-2 xl:grid-cols-4 gap-4" style="margin:20px 0">${cards.join("")}</div>`;
   const attSeries = D.attendance.map(x => x.percent);
-  const finSeries = D.finance.map(x => x.income - x.expense);
+  const finSeries = D.finance.reduce((a, x) => [...a, (a[a.length-1]||0) + x.income - x.expense], []);
   let html = "";
 
   if (role === "admin") {
@@ -95,7 +97,7 @@
         </div>`;
   } else if (role === "teacher") {
     const mine = D.courses.filter(c => c.teacher === D.users.teacher.name);
-    const students = mine.reduce((a, c) => a + c.students, 0);
+    const students = mine.reduce((a, c) => a + (c.students || 0), 0);
     html = head("Teacher Dashboard", "Your courses, students and grading",
       `<a class="btn btn-primary" href="courses.html">My courses</a>`)
       + grid4([
@@ -105,14 +107,14 @@
         metric("Exams", D.exams.length, null, "#b45309", "scheduled assessments")])
       + `<div class="grid lg:grid-cols-3 gap-4">
           <section class="card card-pad lg:col-span-2"><h3>Course progress</h3>
-            ${mine.length ? mine.map(c => `<div class="row-item"><div class="u-flex1"><b>${esc(c.title)}</b><div class="faint fs-125">${c.students} students</div>
-              <div class="progress" style="margin-top:6px"><span style="width:${c.progress}%"></span></div></div><b class="num">${c.progress}%</b></div>`).join("") : `<div class="empty-state">No courses assigned yet.</div>`}
+            ${mine.length ? mine.map(c => `<div class="row-item"><div class="u-flex1"><b>${esc(c.title)}</b><div class="faint fs-125">${c.students ? c.students + " students" : (c.lessons ? c.lessons + " lessons" : "")}${c.status ? " · " + esc(c.status) : ""}</div>
+              ${c.progress != null ? `<div class="progress" style="margin-top:6px"><span style="width:${c.progress}%"></span></div>` : ""}</div>${c.progress != null ? `<b class="num">${c.progress}%</b>` : ""}</div>`).join("") : `<div class="empty-state">No courses assigned yet.</div>`}
           </section>
           <section class="card card-pad"><h3>Attendance</h3><div style="margin-top:14px">${ring(attAvg, "Club average", "last 12 months")}</div></section>
         </div>`;
   } else if (role === "member") {
     const me = D.members.find(m => m.name === D.users.member.name);
-    const myCourses = D.courses.slice(0, 3);
+    const myCourses = D.courses.filter(c => c.progress != null).slice(0, 3);
     const courseAvg = Math.round(myCourses.reduce((a, c) => a + c.progress, 0) / myCourses.length);
     html = head("My Dashboard", "Your learning, events and achievements",
       `<a class="btn btn-primary" href="events.html">Browse events</a>`)

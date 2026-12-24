@@ -112,8 +112,12 @@
       <button class="icon-btn collapse-btn" onclick="toggleSidebar()" aria-label="Collapse sidebar"><i data-lucide="sidebar"></i></button>
       <button class="icon-btn" onclick="toggleTheme()" aria-label="Toggle theme">
         <i data-lucide="moon"></i></button>
-      <a class="icon-btn" href="notifications.html" aria-label="Notifications">
-        <i data-lucide="bell"></i></a>
+      <button class="icon-btn" data-panel="theme" aria-label="Theme settings" aria-haspopup="true"><i data-lucide="palette"></i></button>
+      <button class="icon-btn" data-panel="notifications" aria-label="Notifications" aria-haspopup="true">
+        <i data-lucide="bell"></i><span class="dot-badge" aria-hidden="true"></span></button>
+      <button class="icon-btn" data-panel="profile" aria-label="Profile menu" aria-haspopup="true">
+        <span class="avatar" style="width:30px;height:30px;font-size:11px">${user.initials}</span></button>
+      <div id="topbar-panel"></div>
     </header>`;
   }
 

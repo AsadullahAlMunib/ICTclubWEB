@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0 - 2026-12-24
+- Premium design P2: topbar notification/profile panels, theme
+  slide-over (appearance, accent, density; persisted), gallery
+  lightbox (keyboard + touch swipe), interactive calendar month view
+  with event details, 3-step Join wizard with validation, review and
+  saved-application success. Trend chips now compare against the
+  previous 3-month average; balance sparkline shows cumulative balance.
+
 ## 1.0.0 - 2026-12-24
 - Premium design P1: data-computed role dashboards (sparkline metric
   cards, progress rings, timelines, membership card), sidebar count

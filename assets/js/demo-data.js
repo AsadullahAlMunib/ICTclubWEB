@@ -24,6 +24,12 @@ window.DEMO = {
   ],
   "alumni": [
     {
+      "name": "Sharmin Akter",
+      "batch": 2021,
+      "field": "Software Engineering",
+      "mentor": true
+    },
+    {
       "name": "Ariful Akter",
       "batch": 2018,
       "field": "Engineering",
@@ -105,12 +111,6 @@ window.DEMO = {
       "name": "Roksana Karim",
       "batch": 2024,
       "field": "Teaching",
-      "mentor": false
-    },
-    {
-      "name": "Sajid Begum",
-      "batch": 2018,
-      "field": "Software",
       "mentor": false
     }
   ],
