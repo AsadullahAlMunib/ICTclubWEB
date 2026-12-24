@@ -1,13 +1,13 @@
-/* ICT Club design system — Cloudflare-style minimal, light + dark.
+/* ICT Club design system — Indigo Violet palette, light + dark.
    Tokens first, then components. Tailwind utilities handle layout spacing. */
 :root{
-  --bg:#f6f7f9; --surface:#ffffff; --surface-2:#eef1f5;
-  --border:#dfe3ea; --text:#1c2530; --muted:#525b66; --faint:#6a7482;
-  --accent:#f6821f; --primary:#0b5cad; --primary-hover:#094e92;
+  --bg:#f6f6fb; --surface:#ffffff; --surface-2:#eeeef6;
+  --border:#e0e0ef; --text:#1d1b33; --muted:#55536e; --faint:#6d6a85;
+  --accent:#e11d63; --primary:#4f46e5; --primary-hover:#4338ca;
   --success:#137333; --success-bg:#e6f4ea;
   --warning:#8a5a00; --warning-bg:#fef3c7;
   --danger:#b3261e; --danger-bg:#fdecea;
-  --info:#0b5cad; --info-bg:#e8f1fb;
+  --info:#4f46e5; --info-bg:#e6e5fb;
   --radius:8px; --radius-sm:6px; --radius-lg:12px;
   --shadow:0 1px 2px rgba(16,24,40,.05);
   --shadow-lg:0 12px 32px rgba(16,24,40,.14);
@@ -15,13 +15,13 @@
   --font:"Inter","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 html[data-theme="dark"]{
-  --bg:#0f141a; --surface:#171e27; --surface-2:#1f2935;
-  --border:#2a3542; --text:#e8edf3; --muted:#a7b2c0; --faint:#8b98a8;
-  --primary:#3b8fe0; --primary-hover:#5aa5e8;
+  --bg:#12101f; --surface:#1b1930; --surface-2:#262240;
+  --border:#342f52; --text:#eceaf7; --muted:#b3aed0; --faint:#948fb3;
+  --accent:#f472b6; --primary:#818cf8; --primary-hover:#a5b4fc;
   --success:#5fc98a; --success-bg:#14301f;
   --warning:#e3b341; --warning-bg:#33270d;
   --danger:#f28b82; --danger-bg:#3a1a18;
-  --info:#7ab5ec; --info-bg:#16283d;
+  --info:#a5b4fc; --info-bg:#26224a;
   --shadow:0 1px 2px rgba(0,0,0,.35);
   --shadow-lg:0 12px 32px rgba(0,0,0,.5);
 }

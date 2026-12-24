@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#f6f7f9"/>
-  <rect x="90" y="150" width="92" height="92" rx="20" fill="#f6821f"/>
+  <rect width="1200" height="630" fill="#f6f6fb"/>
+  <rect x="90" y="150" width="92" height="92" rx="20" fill="#e11d63"/>
   <text x="136" y="218" font-family="Arial, sans-serif" font-size="56" font-weight="800"
         fill="#ffffff" text-anchor="middle">I</text>
   <text x="90" y="340" font-family="Arial, sans-serif" font-size="84" font-weight="800" fill="#1c2530">ICT Club</text>
   <text x="90" y="410" font-family="Arial, sans-serif" font-size="40" fill="#525b66">Learn, build, and grow together.</text>
-  <rect x="90" y="470" width="120" height="8" rx="4" fill="#0b5cad"/>
+  <rect x="90" y="470" width="120" height="8" rx="4" fill="#4f46e5"/>
 </svg>

@@ -4,8 +4,8 @@
   "description": "Learn, build, and grow together.",
   "start_url": "index.html",
   "display": "standalone",
-  "background_color": "#f6f7f9",
-  "theme_color": "#0b5cad",
+  "background_color": "#f6f6fb",
+  "theme_color": "#4f46e5",
   "icons": [
     { "src": "assets/images/logo.svg", "sizes": "any", "type": "image/svg+xml" }
   ]
