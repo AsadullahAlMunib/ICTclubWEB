@@ -534,5 +534,5 @@ html[data-density="compact"] .tbl td,html[data-density="compact"] .tbl th{paddin
   radial-gradient(circle at 78% 68%, rgba(225,29,99,.16) 0 40px, transparent 41px),
   radial-gradient(circle at 62% 22%, rgba(79,70,229,.18) 0 30px, transparent 31px)}
 
-.hero-3d{height:340px;margin-top:8px;pointer-events:none}
-@media(max-width:640px){.hero-3d{height:230px}}
+.hero-3d{height:270px;margin-top:8px;pointer-events:none}
+@media(max-width:640px){.hero-3d{height:200px}}
