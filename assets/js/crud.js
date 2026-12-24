@@ -189,24 +189,30 @@
       });
     });
 
-    // pagination, 10 per page
-    let page = 0;
+    // pagination: numbered pages, entries selector, showing range
+    let page = 0, perPage = 10;
     const pagesEl = bar.querySelector(".crud-pages");
     function paginate() {
       const rows = [...tbody.querySelectorAll("tr")].filter((tr) => !tr.dataset.filtered);
-      const total = Math.max(1, Math.ceil(rows.length / 10));
-      page = Math.min(page, total - 1);
+      const total = Math.max(1, Math.ceil(rows.length / perPage));
+      page = Math.max(0, Math.min(page, total - 1));
       [...tbody.querySelectorAll("tr")].forEach((tr) => { tr.style.display = "none"; });
-      rows.slice(page * 10, page * 10 + 10).forEach((tr) => { tr.style.display = ""; });
-      pagesEl.innerHTML = total > 1
-        ? `<button class="btn btn-sm" data-crud-prev ${page === 0 ? "disabled" : ""}>Prev</button>
-           <span class="faint fs-125"> ${page + 1} / ${total} </span>
-           <button class="btn btn-sm" data-crud-next ${page >= total - 1 ? "disabled" : ""}>Next</button>`
-        : "";
-      const prev = pagesEl.querySelector("[data-crud-prev]");
-      const next = pagesEl.querySelector("[data-crud-next]");
-      if (prev) prev.addEventListener("click", () => { page--; paginate(); });
-      if (next) next.addEventListener("click", () => { page++; paginate(); });
+      rows.slice(page * perPage, page * perPage + perPage).forEach((tr) => { tr.style.display = ""; });
+      const from = rows.length ? page * perPage + 1 : 0;
+      const to = Math.min(rows.length, page * perPage + perPage);
+      let nums = "";
+      for (let i = 0; i < total; i++) {
+        if (total > 7 && i > 1 && i < total - 2 && Math.abs(i - page) > 1) { if (!nums.endsWith("…")) nums += "<span aria-hidden=\"true\">…</span>"; continue; }
+        nums += `<button data-crud-page="${i}" ${i === page ? 'aria-current="page"' : ""} aria-label="Page ${i + 1}">${i + 1}</button>`;
+      }
+      pagesEl.innerHTML = `<span class="pager"><span class="showing">Showing ${from} to ${to} of ${rows.length} records</span>
+        <label class="faint fs-125">Show <select data-crud-per aria-label="Entries per page">${[10,25,50].map(n=>`<option ${n===perPage?"selected":""}>${n}</option>`).join("")}</select></label>
+        <button data-crud-prev ${page === 0 ? "disabled" : ""}>Prev</button>${nums}
+        <button data-crud-next ${page >= total - 1 ? "disabled" : ""}>Next</button></span>`;
+      pagesEl.querySelector("[data-crud-prev]").addEventListener("click", () => { page--; paginate(); });
+      pagesEl.querySelector("[data-crud-next]").addEventListener("click", () => { page++; paginate(); });
+      pagesEl.querySelectorAll("[data-crud-page]").forEach(b => b.addEventListener("click", () => { page = +b.dataset.crudPage; paginate(); }));
+      pagesEl.querySelector("[data-crud-per]").addEventListener("change", (e) => { perPage = +e.target.value; page = 0; paginate(); });
     }
     table._crud.paginate = paginate;
     paginate();

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0 - 2026-12-24
+- Premium design P1: data-computed role dashboards (sparkline metric
+  cards, progress rings, timelines, membership card), sidebar count
+  badges + collapsible rail, breadcrumbs, numbered pagination with
+  entries selector, design system doc. Fixed Lucide subset icon shim.
+
 ## [0.9.0] - 2026-12-24
 
 Static-only decision: the site stays on GitHub Pages, so the

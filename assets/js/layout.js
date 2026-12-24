@@ -70,11 +70,11 @@
   const prefix = body.dataset.prefix || ""; // "" at root, "../" in role folders
 
   function sidebarHTML() {
+    const dyn = { "registration-requests.html": (window.DEMO&&DEMO.stats.pendingJoins)||"", "approvals.html": ((window.DEMO&&DEMO.stats.pendingJoins)||0) + ((window.DEMO&&DEMO.events.filter(e=>e.status==="pending").length)||0) || "" };
     const groups = (MENUS[role] || []).map(([group, items]) =>
-      `<p class="nav-group">${group}</p>` + items.map(([href, icon, label, count]) =>
-        `<a href="${href}" class="${href === page ? "active" : ""}">
+      `<p class="nav-group">${group}</p>` + items.map(([href, icon, label, count]) => { count = dyn[href] !== undefined ? dyn[href] : count; return `<a href="${href}" class="${href === page ? "active" : ""}">
            <i data-lucide="${icon}"></i><span>${label}</span>
-           ${count ? `<span class="count num">${count}</span>` : ""}</a>`).join("")
+           ${count ? `<span class="count num">${count}</span>` : ""}</a>`; }).join("")
     ).join("");
     return `
     <aside class="sidebar" aria-label="Sidebar">
@@ -105,10 +105,11 @@
     <header class="topbar">
       <button class="icon-btn menu-btn" onclick="document.body.classList.toggle('nav-open')"
               aria-label="Open menu"><i data-lucide="menu"></i></button>
-      <div class="crumbs">Home / <b>${title}</b></div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Dashboard</a> <span aria-hidden="true">/</span> <b aria-current="page">${title}</b></nav>
       <div class="search"><i data-lucide="search"></i>
         <input type="search" placeholder="Search…" aria-label="Search"></div>
       
+      <button class="icon-btn collapse-btn" onclick="toggleSidebar()" aria-label="Collapse sidebar"><i data-lucide="sidebar"></i></button>
       <button class="icon-btn" onclick="toggleTheme()" aria-label="Toggle theme">
         <i data-lucide="moon"></i></button>
       <a class="icon-btn" href="notifications.html" aria-label="Notifications">
@@ -121,7 +122,15 @@
     document.documentElement.dataset.theme = next;
     try { localStorage.setItem("ict-theme", next); } catch (e) {}
   };
+  window.toggleSidebar = function () {
+    const on = document.body.classList.toggle("sidebar-collapsed");
+    try { localStorage.setItem("ict-sidebar", on ? "collapsed" : "open"); } catch (e) {}
+  };
   try {
+    if (localStorage.getItem("ict-sidebar") === "collapsed") document.body.classList.add("sidebar-collapsed");
+    const density = localStorage.getItem("ict-density");
+    if (density) document.documentElement.dataset.density = density;
+    ["--primary","--accent"].forEach(function(v){ const c = localStorage.getItem("ict-colour:" + v); if (c) document.documentElement.style.setProperty(v, c); });
     const saved = localStorage.getItem("ict-theme");
     if (saved) document.documentElement.dataset.theme = saved;
   } catch (e) {}
