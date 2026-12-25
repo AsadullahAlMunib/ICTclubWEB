@@ -99,7 +99,7 @@
         renderer.setSize(w, h, false);
         camera.aspect = w / h; camera.updateProjectionMatrix();
         // Aspect-aware scale: keep objects modest on narrow screens.
-        const s = Math.max(0.6, Math.min(0.92, camera.aspect / 3.0));
+        const s = Math.max(0.38, Math.min(0.62, camera.aspect / 2.6));
         group.scale.setScalar(s);
         group.position.x = 0;
         group.userData.baseY = 0.15; group.position.y = group.userData.baseY;

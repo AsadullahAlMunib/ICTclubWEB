@@ -6,7 +6,8 @@ prefix: ""
 permalink: "index.html"
 ---
 <main id="main">
-  <section class="hero pub-wrap" style="position:relative">
+  <section class="hero pub-wrap" style="position:relative;overflow:hidden">
+    <div data-3d="hero" aria-hidden="true" style="position:absolute;inset:0;opacity:.38;pointer-events:none"></div>
     <div class="hero-grid" style="position:relative;z-index:1">
       <div>
         <span class="eyebrow rise">ICT Club · Est. for curious minds</span>
@@ -50,8 +51,7 @@ permalink: "index.html"
         </div>
       </article>
     </div>
-    <div data-3d="hero" aria-hidden="true" class="hero-3d"></div>
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 rise rise-4" style="margin-top:8px;text-align:left">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 rise rise-4" style="margin-top:52px;text-align:left;position:relative;z-index:1">
       <div class="card card-pad metric"><span class="icon-tile tile-blue"><i data-lucide="users"></i></span>
         <div class="value num mt-10"><span data-count="60">0</span></div>
         <div class="hint">Active members across 6 classes</div></div>
