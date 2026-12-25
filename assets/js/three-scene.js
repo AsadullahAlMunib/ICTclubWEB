@@ -74,10 +74,11 @@
 
       if (kind === "hero") {
         // Minimal floating geometric composition.
-        const layout = [["torus", P.a, -1.7, 0.35, 0, 0.95], ["sphere", P.c, 0.1, -0.55, 0.4, 0.55],
-           ["cube", P.b, 1.55, 0.5, -0.3, 0.8], ["ring", P.b, 2.6, -0.6, -0.8, 0.9],
-           ["sphere", P.a, -2.8, -0.7, -0.6, 0.4], ["icosa", P.c, 0.95, 0.95, -1.0, 0.45]];
-        (mobile ? layout.slice(0, 4) : layout).forEach(([g2, c, x, y, z, sc]) => {
+        const layout = [["torus", P.a, -2.6, 0.45, -0.6, 0.8], ["sphere", P.c, -1.6, -0.65, 0.3, 0.42],
+           ["cube", P.b, -0.7, 0.75, -1.0, 0.55], ["ring", P.b, 0.3, -0.35, -0.4, 0.95],
+           ["sphere", P.a, 1.25, 0.6, 0.2, 0.5], ["icosa", P.c, 2.05, -0.7, -0.8, 0.5],
+           ["torus", P.b, 2.8, 0.55, -1.2, 0.6], ["sphere", P.b, -3.0, -0.8, -1.0, 0.3]];
+        (mobile ? layout.filter((_,i)=>i%2===0) : layout).forEach(([g2, c, x, y, z, sc]) => {
           const mesh = new THREE.Mesh(geo(g2), mat(c));
           mesh.position.set(x, y, z); mesh.scale.setScalar(sc);
           mesh.userData.rs = 0.12; add(mesh, 0.13);
@@ -98,7 +99,7 @@
         renderer.setSize(w, h, false);
         camera.aspect = w / h; camera.updateProjectionMatrix();
         // Aspect-aware scale: keep objects modest on narrow screens.
-        const s = Math.max(0.85, Math.min(1.05, camera.aspect / 2.6));
+        const s = Math.max(0.6, Math.min(0.92, camera.aspect / 3.0));
         group.scale.setScalar(s);
         group.position.x = 0;
         group.userData.baseY = 0.15; group.position.y = group.userData.baseY;
