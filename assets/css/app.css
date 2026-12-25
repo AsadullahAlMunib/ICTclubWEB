@@ -536,3 +536,12 @@ html[data-density="compact"] .tbl td,html[data-density="compact"] .tbl th{paddin
 
 .hero-3d{height:235px;margin-top:8px;pointer-events:none}
 @media(max-width:640px){.hero-3d{height:185px}}
+
+/* 3D icon tiles */
+.icon-tile{transform:perspective(300px) rotateX(8deg) rotateY(-10deg);
+ box-shadow:3px 4px 0 rgba(29,27,51,.14),6px 8px 14px rgba(79,70,229,.16);
+ transition:transform .25s ease,box-shadow .25s ease}
+.card:hover .icon-tile,.icon-tile:hover{transform:perspective(300px) rotateX(0) rotateY(0) translateY(-2px);
+ box-shadow:1px 2px 0 rgba(29,27,51,.12),3px 6px 12px rgba(79,70,229,.18)}
+.icon-tile svg{filter:drop-shadow(1.5px 2px 0 rgba(29,27,51,.18))}
+@media(prefers-reduced-motion:reduce){.icon-tile{transition:none}}
