@@ -56,3 +56,24 @@ if(mb) mb.onclick=()=>document.body.classList.toggle('open');
     })();
   }catch(e){/* WebGL unavailable: CSS background remains */}
 })();
+
+// Toast notifications
+window.toast=function(msg){
+  let t=document.getElementById('toast');
+  if(!t){t=document.createElement('div');t.id='toast';
+    t.style.cssText='position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);'+
+    'background:#26224a;color:#fff;border:1px solid #37326b;border-radius:14px;padding:13px 20px;'+
+    'font-weight:700;box-shadow:0 18px 36px rgba(0,0,0,.5);transition:.3s;z-index:50';
+    document.body.appendChild(t);}
+  t.textContent=msg;t.style.transform='translateX(-50%)';
+  setTimeout(()=>t.style.transform='translateX(-50%) translateY(80px)',2400);
+};
+// Live table search (adds a search box above the first table)
+const tbl=document.querySelector('table');
+if(tbl){
+  const inp=document.createElement('input');
+  inp.placeholder='🔍 Search…';inp.style.cssText='max-width:320px;margin-bottom:14px';
+  tbl.closest('.card').before(inp);
+  inp.oninput=()=>{const q=inp.value.toLowerCase();
+    tbl.querySelectorAll('tr').forEach((r,i)=>{if(i)r.style.display=r.textContent.toLowerCase().includes(q)?'':'none'});};
+}

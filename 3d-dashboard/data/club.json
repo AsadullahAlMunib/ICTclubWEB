@@ -1,0 +1,28 @@
+{
+  "club": "ICT Club",
+  "members": 60,
+  "alumni": 15,
+  "projects": 10,
+  "events": 12,
+  "attendance": 86,
+  "pages": [
+    "index.html",
+    "members.html",
+    "events.html",
+    "projects.html",
+    "courses.html",
+    "analytics.html",
+    "profile.html",
+    "settings.html",
+    "notices.html",
+    "gallery.html",
+    "blog.html",
+    "attendance.html",
+    "finance.html",
+    "certificates.html",
+    "quiz.html",
+    "resources.html",
+    "support.html",
+    "login.html"
+  ]
+}
