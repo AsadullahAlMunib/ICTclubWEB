@@ -22,7 +22,7 @@ if(mb) mb.onclick=()=>document.body.classList.toggle('open');
 (async()=>{
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   try{
-    const THREE=await import('./three.module.min.js');
+    const THREE=await import(new URL('three.module.min.js',document.querySelector('script[src$="app.js"]').src));
     const host=document.getElementById('bg3d');
     const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
     renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));
