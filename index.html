@@ -60,19 +60,19 @@
 <main id="main">
   <section class="hero pub-wrap" style="position:relative;overflow:hidden">
     <div data-3d="hero" aria-hidden="true" style="position:absolute;inset:0;opacity:.38;pointer-events:none"></div>
-    <div class="hero-grid" style="position:relative;z-index:1">
+    <div style="position:relative;z-index:1;text-align:center;max-width:780px;margin:0 auto;padding-top:26px">
       <div>
         <span class="eyebrow rise">ICT Club · Est. for curious minds</span>
-        <h1 class="rise rise-1">Learn, build, and<br>grow together</h1>
-        <p class="rise rise-2">Programming, robotics, AI and web development — at ICT Club we
+        <h1 class="rise rise-1" style="margin-left:auto;margin-right:auto">Learn, build, and grow together</h1>
+        <p class="rise rise-2" style="max-width:620px;margin-left:auto;margin-right:auto">Programming, robotics, AI and web development — at ICT Club we
           learn by doing, build real projects and compete together.</p>
-        <div class="rise rise-3" style="display:flex;gap:10px;margin-top:28px;flex-wrap:wrap">
+        <div class="rise rise-3" style="display:flex;gap:10px;margin-top:28px;flex-wrap:wrap;justify-content:center">
           <a class="btn btn-primary" href="join.html" style="min-height:46px;padding:11px 24px">
             <i data-lucide="user-plus"></i>Become a member</a>
           <a class="btn" href="events.html" style="min-height:46px;padding:11px 24px">
             <i data-lucide="calendar-days"></i>Upcoming events</a>
         </div>
-        <div class="rise rise-4" style="display:flex;align-items:center;gap:12px;margin-top:26px">
+        <div class="rise rise-4" style="display:flex;align-items:center;gap:12px;margin-top:26px;justify-content:center">
           <span class="avatar-stack">
             <span class="avatar" style="width:32px;height:32px;font-size:11px">FR</span>
             <span class="avatar" style="width:32px;height:32px;font-size:11px;background:var(--success-bg);color:var(--success)">NJ</span>
@@ -82,7 +82,22 @@
           <span class="muted" style="font-size:13px"><b style="color:var(--text)">60 members</b> and 15 alumni already in</span>
         </div>
       </div>
-      <article class="card featured-project rise rise-3">
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 rise rise-4" style="margin-top:52px;text-align:left;position:relative;z-index:1">
+      <div class="card card-pad metric"><span class="icon-tile tile-blue"><i data-lucide="users"></i></span>
+        <div class="value num mt-10"><span data-count="60">0</span></div>
+        <div class="hint">Active members across 6 classes</div></div>
+      <div class="card card-pad metric"><span class="icon-tile tile-green"><i data-lucide="graduation-cap"></i></span>
+        <div class="value num mt-10"><span data-count="15">0</span></div>
+        <div class="hint">Alumni connected as mentors</div></div>
+      <div class="card card-pad metric"><span class="icon-tile tile-orange"><i data-lucide="folder-kanban"></i></span>
+        <div class="value num mt-10"><span data-count="10">0</span></div>
+        <div class="hint">Projects completed — robotics, web, AI</div></div>
+      <div class="card card-pad metric"><span class="icon-tile tile-amber"><i data-lucide="calendar-days"></i></span>
+        <div class="value num mt-10"><span data-count="12">0</span></div>
+        <div class="hint">Events this year, workshops and contests</div></div>
+    </div>
+      <article class="card featured-project rise rise-3" style="position:relative;z-index:1;max-width:860px;margin:26px auto 0;text-align:left">
         <svg viewBox="0 0 560 300" role="img" aria-label="Illustration of the Smart Attendance QR project" style="display:block;width:100%;height:auto">
           <rect width="560" height="300" fill="#1d1b33"/>
           <circle cx="450" cy="72" r="42" fill="#e11d63"/>
@@ -102,21 +117,7 @@
           <p style="margin:14px 0 0"><b>Team Alpha · 4 members · Completed</b></p>
         </div>
       </article>
-    </div>
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 rise rise-4" style="margin-top:52px;text-align:left;position:relative;z-index:1">
-      <div class="card card-pad metric"><span class="icon-tile tile-blue"><i data-lucide="users"></i></span>
-        <div class="value num mt-10"><span data-count="60">0</span></div>
-        <div class="hint">Active members across 6 classes</div></div>
-      <div class="card card-pad metric"><span class="icon-tile tile-green"><i data-lucide="graduation-cap"></i></span>
-        <div class="value num mt-10"><span data-count="15">0</span></div>
-        <div class="hint">Alumni connected as mentors</div></div>
-      <div class="card card-pad metric"><span class="icon-tile tile-orange"><i data-lucide="folder-kanban"></i></span>
-        <div class="value num mt-10"><span data-count="10">0</span></div>
-        <div class="hint">Projects completed — robotics, web, AI</div></div>
-      <div class="card card-pad metric"><span class="icon-tile tile-amber"><i data-lucide="calendar-days"></i></span>
-        <div class="value num mt-10"><span data-count="12">0</span></div>
-        <div class="hint">Events this year, workshops and contests</div></div>
-    </div>
+
   </section>
 
 
