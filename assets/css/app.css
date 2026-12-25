@@ -545,3 +545,13 @@ html[data-density="compact"] .tbl td,html[data-density="compact"] .tbl th{paddin
  box-shadow:1px 2px 0 rgba(29,27,51,.12),3px 6px 12px rgba(79,70,229,.18)}
 .icon-tile svg{filter:drop-shadow(1.5px 2px 0 rgba(29,27,51,.18))}
 @media(prefers-reduced-motion:reduce){.icon-tile{transition:none}}
+
+/* Mobile navbar fit */
+@media(max-width:640px){
+ .pub-nav .pub-wrap{gap:8px!important}
+ .pub-nav .pub-login{display:none}
+ .pub-nav .btn{padding:7px 11px;font-size:13px;white-space:nowrap}
+ .pub-nav [data-lang-toggle]{padding:7px 9px}
+ .pub-nav .icon-btn{width:36px;height:36px;flex:none}
+ .pub-nav b.fs-16{font-size:15px}
+}
