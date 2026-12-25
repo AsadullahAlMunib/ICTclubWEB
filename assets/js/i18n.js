@@ -53,7 +53,7 @@
     });
     document.documentElement.lang = toBn ? "bn" : "en";
     document.querySelectorAll("[data-lang-toggle]").forEach((b) => {
-      b.textContent = toBn ? "EN" : "বাংলা";
+      b.setAttribute("aria-label", toBn ? "Switch to English" : "বাংলায় বদলান");
     });
   }
   window.toggleLanguage = function () {
@@ -63,6 +63,6 @@
   };
   document.addEventListener("DOMContentLoaded", () => {
     if (lang === "bn") translate(true);
-    else document.querySelectorAll("[data-lang-toggle]").forEach((b) => { b.textContent = "বাংলা"; });
+    
   });
 })();
