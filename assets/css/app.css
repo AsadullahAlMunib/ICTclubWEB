@@ -555,3 +555,4 @@ html[data-density="compact"] .tbl td,html[data-density="compact"] .tbl th{paddin
  .pub-nav .icon-btn{width:36px;height:36px;flex:none}
  .pub-nav b.fs-16{font-size:15px}
 }
+@media(max-width:640px){.pub-wrap{padding-left:16px;padding-right:16px}}
