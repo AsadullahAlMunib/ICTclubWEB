@@ -549,7 +549,7 @@ html[data-density="compact"] .tbl td,html[data-density="compact"] .tbl th{paddin
 /* Mobile navbar fit */
 @media(max-width:640px){
  .pub-nav .pub-wrap{gap:8px!important}
- .pub-nav .pub-login{display:none}
+ .pub-nav .pub-login,.pub-nav .pub-join{display:none}
  .pub-nav .btn{padding:7px 11px;font-size:13px;white-space:nowrap}
  .pub-nav [data-lang-toggle]{padding:7px 9px}
  .pub-nav .icon-btn{width:36px;height:36px;flex:none}
