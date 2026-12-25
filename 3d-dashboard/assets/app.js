@@ -85,3 +85,15 @@ if(tbl){
   inp.oninput=()=>{const q=inp.value.toLowerCase();
     tbl.querySelectorAll('tr').forEach((r,i)=>{if(i)r.style.display=r.textContent.toLowerCase().includes(q)?'':'none'});};
 }
+
+// Drawer scrim: tap outside to close on mobile
+const scrim=document.createElement('div');
+scrim.style.cssText='position:fixed;inset:0;background:rgba(10,8,25,.55);z-index:15;opacity:0;pointer-events:none;transition:.25s';
+document.querySelector('.shell').prepend(scrim);
+scrim.onclick=()=>document.body.classList.remove('open');
+new MutationObserver(()=>{
+  const open=document.body.classList.contains('open');
+  scrim.style.opacity=open?'1':'0';
+  scrim.style.pointerEvents=open?'auto':'none';
+}).observe(document.body,{attributes:true,attributeFilter:['class']});
+addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('open')});

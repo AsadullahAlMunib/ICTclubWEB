@@ -1,6 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Notices · ICT Club 3D</title>
+<script>try{var t=localStorage.getItem('ict3d-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="assets/style.css"></head><body>
 <div id="bg3d" aria-hidden="true"></div>
 <div class="shell"><aside>
@@ -9,7 +10,7 @@
 <div class="topbar"><button class="btn ghost menu-btn">☰</button>
 <div><h1>Notices</h1><p>ICT Club — learn, build, and grow together</p></div><div class="sp"></div>
 <button class="btn ghost" onclick="toggleTheme3d()" aria-label="Toggle theme">🌓</button>
-<button class="btn ghost">🔔</button><button class="btn">+ New</button></div>
+<button class="btn ghost" aria-label="Notifications" onclick="toast('No new notifications')">🔔</button><button class="btn" onclick="toast('Create form coming in full version')">+ New</button></div>
 <div class="grid g4"><div class="card"><div class="tile i">👥</div><div class="value">60</div><div class="hint">Active members</div></div><div class="card"><div class="tile v">📅</div><div class="value">12</div><div class="hint">Events this year</div></div><div class="card"><div class="tile r">🗂️</div><div class="value">10</div><div class="hint">Projects</div></div><div class="card"><div class="tile g">✅</div><div class="value">86%</div><div class="hint">Attendance</div></div></div>
 <h2 class="sec">Notices</h2>
 <div class="card" style="overflow-x:auto"><table><tr><th>Name</th><th>Date</th><th>Status</th></tr><tr><td>Notices item 1</td><td>4 Jan</td><td><span class="tag a">Pending</span></td></tr><tr><td>Notices item 2</td><td>11 Jan</td><td><span class="tag">Open</span></td></tr><tr><td>Notices item 3</td><td>28 Dec</td><td><span class="tag g">Active</span></td></tr><tr><td>Notices item 4</td><td>4 Jan</td><td><span class="tag a">Pending</span></td></tr><tr><td>Notices item 5</td><td>11 Jan</td><td><span class="tag">Open</span></td></tr></table></div>
