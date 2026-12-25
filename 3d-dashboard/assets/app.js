@@ -1,4 +1,12 @@
 
+// Light/dark theme (persisted)
+window.toggleTheme3d=function(){
+  const h=document.documentElement;
+  const next=h.dataset.theme==='light'?'dark':'light';
+  h.dataset.theme=next; try{localStorage.setItem('ict3d-theme',next)}catch(e){}
+};
+try{const t=localStorage.getItem('ict3d-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
+
 // 3D tilt on cards + sidebar toggle
 document.querySelectorAll('.card').forEach(c=>{
   c.addEventListener('pointermove',e=>{

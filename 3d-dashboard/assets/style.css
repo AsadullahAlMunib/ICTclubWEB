@@ -70,3 +70,14 @@ label{font-size:13px;color:var(--muted);font-weight:600;display:block;margin:0 0
  .g4{grid-template-columns:repeat(2,1fr)}table{font-size:13.5px}th,td{padding:10px 7px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .grid>*{min-width:0}main{min-width:0}
+
+html[data-theme="light"]{--bg:#f4f4fb;--panel:#ffffff;--panel2:#eceafd;--line:#d9d7ec;
+--text:#1d1b33;--muted:#55517a}
+html[data-theme="light"] body{background:var(--bg)}
+html[data-theme="light"] aside{background:rgba(255,255,255,.78)}
+html[data-theme="light"] .card{background:linear-gradient(160deg,#fff,#f1f0fc);
+ box-shadow:0 16px 30px rgba(79,70,229,.14),inset 0 1px 0 #fff}
+html[data-theme="light"] input,html[data-theme="light"] select{background:#fff;box-shadow:inset 0 2px 5px rgba(29,27,51,.08)}
+html[data-theme="light"] .bar{background:#e3e1f5;box-shadow:inset 0 2px 5px rgba(29,27,51,.15)}
+html[data-theme="light"] .ring b{background:#fff}
+html[data-theme="light"] nav a.active{color:#fff}
